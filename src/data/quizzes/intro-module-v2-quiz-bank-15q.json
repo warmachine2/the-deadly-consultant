@@ -1,0 +1,208 @@
+{
+  "quizId": "intro-module-v2-roadmap-v5",
+  "quizTitle": "Introduction Module V2 - Orientation, How to Learn & Roadmap v5",
+  "module": "Level 0 - Module #1 (Executive Orientation)",
+  "questionsPerAttempt": 10,
+  "totalPoolSize": 15,
+  "masteryThresholdPercent": 90,
+  "randomizeQuestionOrder": true,
+  "randomizeOptionOrder": true,
+  "showImmediateExplanationBeforeNext": true,
+  "questions": [
+    {
+      "id": "IM2-Q01",
+      "pillar": "Mentorship Pact & Weekly Rhythm",
+      "question": "How does mentorship and weekly accountability work inside the Accelerator while you work toward your contract?",
+      "options": [
+        "Connect at least once a week (via voice-note updates, 1-on-1s, or small group calls), message Hassan directly on WhatsApp whenever you hit a roadblock, commit 15 focused hours/week if working full-time, and hit 90%+ on module quizzes",
+        "Wait silently until you finish 100% of the program in 6 months before ever messaging Hassan or asking for help",
+        "Watch videos passively on 2x speed with no notes, no exercises, and no weekly check-ins",
+        "Study only 1 hour per month and skip resume/interview iterations until after passing all three exams"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: You are never left alone in a faceless cohort - you have direct WhatsApp access to clear roadblocks fast and a weekly connection rhythm, paired with your end of the pact: 15 focused hours/week (if working full-time), handwritten notes where required, exercises, and 90% quiz mastery. WHY WRONG OPTIONS FAIL: Staying silent when stuck wastes weeks, passive watching without execution builds zero competence, and 15 hrs/week is the 90-day sprint baseline."
+    },
+    {
+      "id": "IM2-Q02",
+      "pillar": "Level 0 - Pivot & Corporate Tax Math",
+      "question": "Why do banks and enterprise companies willingly pay incorporated PM consultants roughly double a salaried employee - and what is our minimum monthly rate hygiene standard?",
+      "options": [
+        "Projects are temporary endeavors (start and end dates) so enterprises avoid permanent payroll bloat; your corporation gets paid first ($65-$120+/hr), deducts business expenses (6%-15% effective tax vs. 40%-50% payroll tax), and $10,000/mo net is our minimum hygiene standard (before hopping to $15k-$18k+/mo at 6 months)",
+        "Enterprises pay contractors less than salaried staff, so you should target $3,500/mo full-time payroll roles permanently",
+        "You must wait until you can manage 40 people on Day 1 before applying to any PCO, PMO Analyst, Junior PM, or Scrum Master contract",
+        "Salaried employees pay 0% tax whereas incorporated consultants lose 60% before expenses"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Temporary project budgets favor incorporated contractors over permanent headcount; billing through a corporation unlocks legitimate operating write-offs and 6%-15% effective tax bands. You can enter via delivery-support contracts (PCO, PMO Analyst, Jr. PM, Scrum Master) around $8k-$12k/mo ($10k/mo net hygiene target) and execute a 6-month hop to $15k-$18k+/mo. WHY WRONG OPTIONS FAIL: Waiting to lead 40 people on Day 1 delays entry, and payroll employees get taxed 40%-50% at source before touching a dollar."
+    },
+    {
+      "id": "IM2-Q03",
+      "pillar": "Level 0 - T-Shaped Stack & Hammer's Law",
+      "question": "What are the THREE layers of our 'T-Shaped Consultant Stack' - and how does 'Hammer's Law' let you beat a PM with 10 years of legacy experience?",
+      "options": [
+        "Frontline Domain Fluency + a $60,000 Technical Portfolio (VisionPPM + Jira AI Bots) + Triple Certifications; and Hammer's Law states that 6 months of mastery on next-generation tools cleanly beats 10 years of experience on outdated legacy tools",
+        "A generic university degree + a 35-hour PMP bootcamp + smooth small talk; and Hammer's Law says tenure always beats modern tooling",
+        "Memorizing textbook definitions in a bubble with zero technical or portfolio proof",
+        "Learning how to write 1990s Excel VBA macros and manual Visio flowcharts slower than incumbents"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Traditional bootcamps fail because they teach PM in a bubble with zero domain or tool mastery. Stacking domain fluency, a $60k VisionPPM/AI-Jira portfolio, and 3 credentials makes hiring managers feel foolish saying no - and 6 months mastering Power Query, Power BI, and AI Jira orchestration runs circles around 10-year veterans stuck in manual Excel/Visio. WHY WRONG OPTIONS FAIL: Theory-in-a-bubble and legacy tools leave you indistinguishable from hundreds of generic applicants."
+    },
+    {
+      "id": "IM2-Q04",
+      "pillar": "How to Learn - Getting In-State",
+      "question": "Before starting a deep study block (especially after an 8-hour workday), what is the exact 'Get In-State' protocol and why does it work?",
+      "options": [
+        "Exercise is a precursor to dopamine and dopamine drives focus: do ~15 mins of HIIT (5-min max-incline walk warm-up, then 2-3 cycles toggling brisk walk 3.0-3.5 and 1.8 recovery to hit near-max HR ~220−age, or stairs/burpees) + a 15-min shower ending with 10s ice-cold, then study phone-off with zero podcasts or lyrical music",
+        "Drink three energy drinks, keep YouTube podcasts playing in the background, and check WhatsApp every 5 minutes for 8 hours",
+        "Do 60 minutes of low-heart-rate 120 BPM steady-state strolling while scrolling social media",
+        "Skip warming up or exercising completely and try to brute-force 6 hours of reading while exhausted"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Your brain consumes ~20% of your oxygen; spiking heart rate to near-max (~160-180+ BPM via max-incline walking, stairs, or burpees) floods the brain with oxygen/dopamine, and the 10-second cold blast spikes dopamine/adrenaline further - unlocking 4-6 hours of trench-deep single-task focus (no podcasts/lyrics competing for verbal processing). WHY WRONG OPTIONS FAIL: Studying cold after work triggers cheap phone-dopamine hunting, steady-state cardio wastes time without the vascular/dopamine surge, and podcasts split cognitive bandwidth."
+    },
+    {
+      "id": "IM2-Q05",
+      "pillar": "How to Learn - White Binder & Repetition",
+      "question": "What is Step 2 of 'How to Learn' regarding note-taking and repetition?",
+      "options": [
+        "Handwrite notes in a white 3-hole binder (with clear cover + dividers) to beat human 'goldfish memory' - read core module notes 2-3 times minimum now to move fast and land your contract, then 10-20 times on the specific domain your live contract demands",
+        "Never write anything by hand because reading a slide deck once locks 100% of it into permanent memory",
+        "Type random unorganized notes across 20 loose sticky notes and throw them away after watching a video",
+        "Delay applying to any jobs for 2 years until you have read every optional bonus note 50 times"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Just like Faraday, da Vinci, Nikola Tesla, and machine-learning training loops, deep neural retention comes from handwritten synthesis + repetition. Doing 2-3 passes now gets you certified and hired fast; doing 10-20 passes on your contract's specific workstream wires executive-grade mastery into your nervous system. WHY WRONG OPTIONS FAIL: One-pass passive watching loses to 'goldfish memory' within days, while perfectionist stalling delays contract income."
+    },
+    {
+      "id": "IM2-Q06",
+      "pillar": "Level 0 - High Performance Execution",
+      "question": "In High Performance Execution (Level 0), what three metrics live in the 7×54 Keystone Habit Matrix, how should you handle your current day job, and how do you avoid task-switching drag?",
+      "options": [
+        "Track Exercise (sets or HIIT mins), Focus Hours, and Reading Minutes; keep your current full-time job smooth and 'uneventful' while studying 15 hrs/week; use a written Chief Goal + TDL + Activity Log to resume instantly; and reject all 'Side Quest / Lady in the Red Dress' shiny objects",
+        "Start two side businesses at the same time, over-volunteer for unpaid overtime at your day job, and multitask across 5 tabs",
+        "Track only social media hours and switch tasks every 15 minutes without writing an activity log",
+        "Quit studying whenever a week gets busy instead of checking your 7×54 tracker"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Inspired by Michael Phelps's 6-year training sheet, the 7×54 matrix keeps Exercise, Focus Hours, and Reading visible all year. Keeping your current job reliably 'uneventful' protects your evening bandwidth, logging your Activity Log eliminates 4-hour re-entry drag after work, and ruthless serial focus prevents the Side Quest Curse from turning a 90-day sprint into a 2-year stall. WHY WRONG OPTIONS FAIL: Shiny side quests and unlogged task-switching are the #1 killers of 90-day pivots."
+    },
+    {
+      "id": "IM2-Q07",
+      "pillar": "Level 0 - Enterprise Consultant's Oath",
+      "question": "What does 'Tacit Approval' mean under the Enterprise Consultant's Oath (and the graduation coin's 'Solutio inventur / Fortitudo est divinam')?",
+      "options": [
+        "Staying silent when your frameworks reveal a broken process or looming failure equals silently approving it - courage is scarcer than IQ, so a true professional respectfully speaks up, flags the truth, and guides the client toward a solution",
+        "Agreeing with every bad stakeholder idea so nobody ever feels uncomfortable in meetings",
+        "Waiting until after a project fails in production to say 'I knew that wouldn't work'",
+        "Arguing rudely over trivial personal preferences unrelated to project risk"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Clients pay $10k-$18k+/mo for objective guidance, not passive bystanders. Refusing to grant tacit approval - paired with relentless problem-solving ('a solution will be found') - is what separates senior consultants from order-takers. WHY WRONG OPTIONS FAIL: Silent nodding lets projects walk off cliffs, hindsight blame adds zero value, and ego arguments violate Demonstrate Respect."
+    },
+    {
+      "id": "IM2-Q08",
+      "pillar": "Level 0 - Consulting Knowledge I",
+      "question": "Why does the Introduction Module compare enterprise Agile banks and tech orgs to an ancient 'Palimpsest' scroll - and how do we prepare you for it?",
+      "options": [
+        "Because enterprises scraped off Waterfall and wrote Agile on top, yet Waterfall fiscal budgets and executive gates still bleed through - so beyond the Waterfall Consulting Bible ('Master of Done'), you learn 160+ Scrum Anti-Patterns (e.g., stopping 500-ticket backlogs, 'talkative chicken' exec standup hijacks, and 100%-utilization burnout via a 20% slack buffer)",
+        "Because banks run 100% textbook Scrum where a 20-minute read of the Scrum Guide solves every problem",
+        "Because Waterfall no longer exists anywhere in financial institutions or executive steering committees",
+        "Because developer teams work best at 100% utilization with zero slack buffer and executives running daily standups"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Real enterprises are messy hybrids where Waterfall program governance collides with 2-week Agile sprints. Training as an operational diagnostician across both Waterfall (Master of Done + Informal Authority + OPA templates) and 160+ Agile failure modes stops you from drowning on a chaotic hybrid contract. WHY WRONG OPTIONS FAIL: The 20-minute Scrum Guide alone leaves massive blind spots in hybrid enterprise politics, and 100% utilization guarantees burnout and gridlock."
+    },
+    {
+      "id": "IM2-Q09",
+      "pillar": "Level 0 - AI Tool Knowledge & RACI Lock",
+      "question": "Why won't AI replace the Project Manager ('The RACI Lock'), and how does our Autonomous Team Structure 3.0 (Morpheus + Class-2 Bots) operate on Jira?",
+      "options": [
+        "Algorithms cannot be subpoenaed under SOX/OSFI audits so a human must hold 'A' (Accountable) like a Building Safety Inspector; Morpheus holds 1 Jira seat multiplexing Class-2 bots via labels through Two RFR gates (Bot QA proof → Human Sign-Off), splits past the Rule of 10 (quadratic O(n²) comms), runs the 'Ralph Wiggum Loop' handoff before spin-down, and falls back to JQL/XML exports behind bank firewalls",
+        "Give 30 uncoordinated bots paid Jira seats so they chat freely with each other and close tickets to Done with zero human review",
+        "If a bank firewall blocks external bot connections, AI cannot be used for backlog audits or RAID summaries at all",
+        "Chatbots can legally sign off on SOX/OSFI compliance audits with no human PM in the loop"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Jira is the enterprise System of Record ('if there isn't a Jira ticket, it didn't happen'). One Class-1 Scrum Master seat (Morpheus) routes labeled tickets to Class-2 workers, enforces proof-of-work QA before Human Sign-Off, respects quadratic O(n²) communication limits via the Rule of 10 + Ralph Wiggum markdown handoffs, and uses JQL → XML/CSV exports into internal bank LLMs (like Copilot) when firewalls block direct bots. WHY WRONG OPTIONS FAIL: Uncapped multi-bot chatter burns tokens quadratically, and removing human RACI accountability violates enterprise audit law."
+    },
+    {
+      "id": "IM2-Q10",
+      "pillar": "Level 1 - Core PM & PMO Tooling",
+      "question": "In Level 1 (Enterprise Tools), why do we repeat each tutorial 2-3 times, what killed fragile Excel VBA scripts, and why is C.Croft's Dynamic Slicer Gantt Chart called 'photographic memory'?",
+      "options": [
+        "Repeating tutorials 2-3× locks muscle memory for Day 1; Cross-SharePoint Power Query auto-syncs multi-PM spreadsheets without VBA; and the Dynamic Slicer Gantt filters tasks + vacations by role/person instantly in live meetings (backed by 50+ WPM typing or AI voice-to-text so Jira/Gantt stay updated live)",
+        "Do each tutorial half-way once, write custom VBA macros for every spreadsheet, and update Jira two weeks after meetings from memory",
+        "C.Croft's Gantt Chart is only for graphic designers and cannot track vacations or role bottlenecks",
+        "Typing speed and live board updates don't matter because PMs never capture action items during fast meetings"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Just like doing hard engineering problems 3 times, repeating each Level 1 build 2-3× makes you 10× faster on the job. Power Query links 10+ SharePoint project sheets into a live master schedule, while the Dynamic Slicer Gantt lets you answer ambush executive capacity questions in seconds - provided you capture updates live (≥50 WPM or voice-to-text). WHY WRONG OPTIONS FAIL: Leaving meetings without live capture drops critical specs, and manual VBA breaks constantly across shared drives."
+    },
+    {
+      "id": "IM2-Q11",
+      "pillar": "Level 1 - VisionPPM & Executive Soft Skills",
+      "question": "What enterprise problem does our flagship $60,000 portfolio asset 'VisionPPM' solve, how do you build it in a weekend, and what is our #1 executive email formatting rule?",
+      "options": [
+        "It replaces siloed PM Excel sheets across 100-1,000+ resources with one single-source-of-truth Demand & BI OS (MS Project Cloud + Power BI/Power Query/DAX) - you build Screen 1 manually for true mastery then deploy the multi-screen pack with AI; and in emails, high-density Tables beat indented bullet walls so execs read updates in 5 seconds",
+        "It takes 200 manual hours of coding from scratch, and executives prefer 25-bullet three-level indented paragraphs over tables",
+        "VisionPPM is a simple to-do app with no budget variance, FTE-vs-contractor tracking, or FY heat maps",
+        "You copy screenshots without building Screen 1 manually, so you cannot explain Power Query or DAX in interviews"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Boutique consultancies charge $60k+ for MS Project Cloud + Power BI demand-management systems that unify resource heat maps and FTE/contractor variances for SLT intake meetings. Building Screen 1 manually gives you real DAX/PQ mastery while AI finishes the full pack in a weekend - and pairing that with crisp executive tables, Inbox-Zero rules, Scheduled Send, and 20×5 focus blocks makes you operate like a $20k/mo pro. WHY WRONG OPTIONS FAIL: Wall-of-bullets emails get ignored by executives, and skipping manual Screen 1 leaves you hollow in technical interviews."
+    },
+    {
+      "id": "IM2-Q12",
+      "pillar": "Level 1 - Tech Foundations, VSM & Product Mgmt",
+      "question": "Why must a PM understand technical architecture (CI/CD, IaC/Cloud, ETL Data Pipelines where Phase 3 Data Prep = 80% of AI time, and Value Stream Mapping) - and how do Product Management + Elon's Algorithm fix Agile's biggest flaw?",
+      "options": [
+        "Like managing a restaurant kitchen, knowing architecture stops busy engineers from bluffing estimates; VSM exposes 3-week approval wait queues instead of blaming 4-hour coding; and Product Mgmt + Elon's Algorithm (deleting 80% of useless scope first) cure Agile's 'Feature Factory' trap of counting velocity outputs instead of stakeholder outcomes",
+        "PMs must personally write all production CI/CD and ETL code while ignoring whether stakeholders actually use the shipped features",
+        "Yelling at developers to type faster fixes a 3-week ticket lead time caused by steering-committee approval delays",
+        "Shipping 100 unused features (high velocity points) is always better than shipping 1 high-impact feature clients love"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Knowledge is the substrate of communication - understanding software delivery, cloud IaC, and ETL data guardrails earns instant engineer respect. Meanwhile, VSM targets real lead-time bottlenecks (waiting queues), and combining Waterfall (program), Agile (dev), and Product Management + Elon's deletion algorithm ensures you deliver business outcomes rather than an unused Agile 'feature factory.' WHY WRONG OPTIONS FAIL: Optimizing 4 hours of coding when 3 weeks sit in approval queues misses the bottleneck completely."
+    },
+    {
+      "id": "IM2-Q13",
+      "pillar": "Level 2 - Certifications Fast Track",
+      "question": "How does Level 2's 'Reverse Study Method' get you certified in weeks instead of a year - and do you have to finish all 3 certifications before applying to $10k+/mo contracts?",
+      "options": [
+        "We start directly from exam question banks, handwriting why right answers are right and wrong answers are wrong in your white binder and reading them 3× (2-day/8h PSM I sprint; Week-1 assisted PMP app + ~60h/2,000 handwritten Qs + 10h mocks at 82%+; then PMI-CPMAI) - and PSM I + PMP are enough to land $10k+/mo roles while finishing CPMAI on your first contract",
+        "Read dry 800-page PMBOK textbooks cover-to-cover for 12 months before touching a single practice question, and never apply until all 3 certs are framed",
+        "Skip the PMP application because analyst, engineering, or operations experience never counts toward PMI's 3-year/5-year project requirement",
+        "Memorize answer letters without writing why wrong choices fail"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Separating real-world skillset (Levels 0-1) from exam sprinting (Level 2) lets multiple-choice question banks guide you straight to exam patterns in ~4-5 weeks at 15 hrs/week - and 60%-80% of corporate analyst/tech/ops work translates cleanly into PMI's PMP application in Week 1. Landing your first $10k+/mo contract with PSM I + PMP and knocking out CPMAI before your 6-month hop maximizes ROI. WHY WRONG OPTIONS FAIL: Textbook-first reading drags for a year, and delaying job applications after PSM I + PMP leaves months of contract income on the table."
+    },
+    {
+      "id": "IM2-Q14",
+      "pillar": "Level 3 - Master Pitch & <48h Contract Pipeline",
+      "question": "In Level 3, how do you avoid getting eliminated by random interview Q&A trivia - and how does the 24-48 Hour Freshness Rule work on our 19-Source Job Board?",
+      "options": [
+        "Take control of the frame in the first 30 seconds ('Before we begin, can I tell you a bit about myself?') to deliver your rehearsed 10-minute Master Pitch (weaving Waterfall, Agile anti-patterns, Dynamic Gantt, VisionPPM & Jira bots) before pivoting to their team's live challenges; and submit 15+ targeted applications/week to roles <48 hours old before recruiters lock their 3-5 candidate shortlist",
+        "Give 20-second answers and let the panel grill you with 10 random accounting/trivia questions, while applying only to 2-week-old LinkedIn job posts",
+        "Record your 3-minute VisionPPM + Morpheus voiceover demo before building VisionPPM or setting up your Jira board",
+        "Apply to 1 job a month regardless of how old the posting is"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: Letting a 3-person panel play firing-squad trivia means 2 blanked questions cost you the offer; steering the first 10 minutes with a stacked story-driven Master Pitch (drilled 20× out loud) shifts the rest of the call into a peer consulting discussion about their active work. Pairing that with 15+ weekly applications inside the <48-hour agency shortlist window across 19 sources turns interviews into math. WHY WRONG OPTIONS FAIL: Stale >5-day postings already have full shortlists, and reactive trivia interviews surrender your authority."
+    },
+    {
+      "id": "IM2-Q15",
+      "pillar": "Level 3 - First 90 Days & Day-1 Action Items",
+      "question": "What are your FOUR immediate Day-1 setup actions right after finishing this Introduction Module - and how do you handle your First 90 Days once you land the contract?",
+      "options": [
+        "Today: 1) Print Roadmap v5 in color for your wall, 2) Get your white 3-hole binder + dividers/paper, 3) Get great pens you enjoy writing with, 4) Lock your 15-min HIIT setup (treadmill/stairs/burpees). On contract: 'mute your colors' (no politics/spotlight), transcribe meetings + study 10h of Jira XML exports, and run Week-1 1-on-1 stakeholder pain-point interviews + current-vs-target VSM",
+        "Today: Buy 15 extra books and start a side project. On contract: Argue with executives in Week 1 and skip stakeholder 1-on-1s",
+        "Today: Skip printing Roadmap v5 and wait a month to buy a binder. On contract: Wing meetings without recording or reading past Jira tickets",
+        "Today: Listen on audio only without ever looking at Roadmap v5"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHY RIGHT IS RIGHT: 75% of climbing Everest is won in base-camp preparation: Roadmap v5 on your wall, white binder + smooth pens on your desk, and your HIIT trigger ready today. Once hired, Robert Greene's Apprenticeship rule ('mute your colors,' study 10h of historical Jira XML tickets for structure & red flags, and run Week-1 1-on-1 pain-point interviews across QA/SysOps/Dev/Data leads + VSM) cements quiet, unshakeable authority. WHY WRONG OPTIONS FAIL: Delaying basic setup creates friction on Module 1, and grabbing political spotlight in Week 1 triggers antibodies."
+    }
+  ]
+}

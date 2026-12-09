@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarCheck } from "lucide-react";
 import { JOB_BOARD_PATH } from "@/lib/jobBoardGate";
 import { useJobBoardUnlocked } from "@/hooks/useJobBoardUnlocked";
 
@@ -131,14 +131,23 @@ const HeroSection = () => {
               Reserve My Free Workshop Spot
             </span>
             <span className="text-sm md:text-base font-bold text-white/95">
-              How Pros (3+ Yrs Exp) Land $10k–$18k/mo Data &amp; AI Orchestration PM Contracts in 90 Days
+              How Pros (3+ Yrs Exp) Land $10k-$18k/mo Data &amp; AI Orchestration PM Contracts in 90 Days
             </span>
             <span className="text-xs sm:text-sm md:text-base italic text-white/85">
-              Without starting over—by projectizing your past experience, building a live Power BI/PPM portfolio, and getting triple-certified.
+              Without starting over - by projectizing your past experience, building a live Power BI/PPM portfolio, and getting triple-certified.
             </span>
             <span className="text-xs md:text-sm text-white/60">
               Includes the 90-day roadmap when you register.
             </span>
+          </Link>
+
+          <Link
+            to="/book-session"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm md:text-base volumetric-glass-button border-2 border-[#F4C903] text-[#F4C903] hover:text-white cta-glow-pulse-gentle transition-all cursor-pointer group"
+          >
+            <CalendarCheck className="w-4 h-4 md:w-5 md:h-5 shrink-0" />
+            <span>3+ Yrs Exp? Book a Free 15-Min 1-on-1 Strategy Session</span>
+            <ArrowRight className="w-4 h-4 md:w-5 md:h-5 shrink-0 transition-transform group-hover:translate-x-1" />
           </Link>
 
           <Link

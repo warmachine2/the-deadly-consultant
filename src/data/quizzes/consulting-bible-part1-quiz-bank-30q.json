@@ -1,0 +1,403 @@
+{
+  "quizId": "pm-consulting-bible-part-1-waterfall",
+  "quizTitle": "PM Consulting Bible - Part 1: Waterfall Blueprint",
+  "module": "Level 0 - Module #4",
+  "questionsPerAttempt": 20,
+  "totalPoolSize": 30,
+  "masteryThresholdPercent": 90,
+  "randomizeQuestionOrder": true,
+  "randomizeOptionOrder": true,
+  "showImmediateExplanationBeforeNext": true,
+  "questions": [
+    {
+        "id": "CB1-Q01",
+        "pillar": "Foundations & Trenches",
+        "question": "According to the PM Consulting Bible, what are the two equally weighted pillars in the core Project Success formula?",
+        "options": [
+            "People (50%) + Process (50%)",
+            "Tools (50%) + Technical Coding (50%)",
+            "Formal Executive Title (50%) + Strict Micromanagement (50%)",
+            "Slide Decks (50%) + Budget Buffers (50%)"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Repeatable project delivery requires managing both Process (Initiate, Plan, Execute, Monitor & Control, Close) and People (inspiring stakeholders and team members through Informal Authority) - weighted 50/50. WHY WRONG OPTIONS FAIL: Tools and slide decks are supporting artifacts, not the engine; technical coding belongs to engineers rather than the PM governance layer; and relying on formal titles or micromanagement alienates cross-functional contributors who do not formally report to you."
+    },
+    {
+        "id": "CB1-Q02",
+        "pillar": "Foundations & Trenches",
+        "question": "Why does relying on 'Formal Authority' (giving orders based on title) usually fail for an external PM Consultant?",
+        "options": [
+            "Project team members are typically 'volunteer knowledge workers' who report to their own functional or tech leads, not to the PM consultant",
+            "Enterprise compliance rules legally prohibit external consultants from scheduling team meetings",
+            "Waterfall projects do not assign a single Project Manager to oversee deliverables",
+            "Stakeholders prefer when nobody tracks deadlines or holds contributors accountable"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: In enterprise consulting, engineers, analysts, and QA specialists report to their own department or technology leads - not to you. Because you lack positional power over their pay or reviews, you must earn voluntary pull via Informal Authority. WHY WRONG OPTIONS FAIL: Consultants are expected to run meetings and drive accountability, and Waterfall explicitly relies on clear PM leadership - just anchored in earned influence rather than title-driven commands."
+    },
+    {
+        "id": "CB1-Q03",
+        "pillar": "Foundations & Trenches",
+        "question": "What are the THREE defining characteristics of a truly successful project in the Consulting Bible?",
+        "options": [
+            "Meets defined expectations (with upfront metrics), optimizes resources accurately, and builds team morale for future projects",
+            "Ships with zero change requests, avoids executive status meetings, and cuts QA testing time in half",
+            "Uses the newest cloud tools available, maximizes developer overtime, and expands scope mid-project",
+            "Finishes ahead of schedule at any human cost, eliminates documentation, and disbands the team immediately"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: A project wins only when it hits measurable business outcomes agreed upfront, estimates and allocates frontline resources realistically, and leaves the team energized rather than burned out ('don't kill the golden goose'). WHY WRONG OPTIONS FAIL: Burning out the team ('killing the goose for the golden egg'), skipping QA/documentation, or allowing uncontrolled mid-project scope expansion destroys long-term delivery capacity and reputation."
+    },
+    {
+        "id": "CB1-Q04",
+        "pillar": "Foundations & Trenches",
+        "question": "When starting a brand-new consulting contract, how should you apply the PM Machine / process-overhaul rules during your first 90 days?",
+        "options": [
+            "Follow the 90-day apprenticeship rule: keep a low profile, learn the organization's existing landscape and OPAs first, and do not immediately overhaul their processes on Day 1",
+            "Announce on Week 1 that the client's current framework is broken and replace all templates immediately",
+            "Refuse to run status meetings until executives sign off on a brand-new Enterprise PM Framework",
+            "Automate every team workflow with scripts during your first week before interviewing stakeholders"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Stepping into a new client and immediately attacking their established processes triggers political resistance before you have earned trust or understood context. Observe, deliver reliably inside their Enterprise PM Framework (OPAs) during the 90-day apprenticeship window, and optimize thoughtfully once Informal Authority is established. WHY WRONG OPTIONS FAIL: Overhauling or automating blindly in Week 1 violates both stakeholder respect and the Systems Algorithm rule against automating before understanding."
+    },
+    {
+        "id": "CB1-Q05",
+        "pillar": "PM Machine (Systems Algorithm)",
+        "question": "In 'Project Management as a Machine (The Systems View),' what is the consultant PM's ultimate high-leverage focus?",
+        "options": [
+            "Engineering and optimizing the 'machine' (cross-functional teams, workflows, cadences, and tools) that produces the deliverable",
+            "Personally writing production code and building database tables whenever developers fall behind",
+            "Creating the longest possible slide decks to impress passive observers",
+            "Acting strictly as a passive note-taker who forwards emails without questioning timelines or blockers"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Building and tuning the factory conveyor belt (clear roles, fast feedback loops, bottleneck removal, clean governance) is harder and far higher-leverage than obsessing over a single isolated output. WHY WRONG OPTIONS FAIL: Taking the keyboard away from engineers breaks role boundaries, bloated decks are theater, and passive order-taking fails the PM's duty to drive outcomes."
+    },
+    {
+        "id": "CB1-Q06",
+        "pillar": "PM Machine (Systems Algorithm)",
+        "question": "Under Rule #1 of the PM Machine Systems Algorithm ('Question Every Requirement'), why must every requirement be pinned to an individual person's name rather than a department?",
+        "options": [
+            "Departments cannot be questioned - knowing the exact person's name lets you challenge whether the spec is truly needed, especially when it came from a smart/senior person nobody dared to question",
+            "So you can publicly blame and shame that individual in group meetings if the project slips",
+            "Because Jira software crashes if a department name is typed into a ticket description",
+            "So Finance can bill internal departments per individual requirement line item"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: 'Legal required this' or 'Risk asked for this' often hides outdated or misunderstood assumptions. Attaching a real human name allows direct, respectful inquiry - and smart/senior stakeholders must be questioned most carefully because teams treat their offhand comments as gospel. WHY WRONG OPTIONS FAIL: Questioning the work is objective engineering due diligence - never public shaming (which destroys Informal Authority) or billing/software trivia."
+    },
+    {
+        "id": "CB1-Q07",
+        "pillar": "PM Machine (Systems Algorithm)",
+        "question": "What is the exact sequence of the core optimization steps in the PM Machine Systems Algorithm, and why does order matter?",
+        "options": [
+            "1) Question requirements → 2) Delete unneeded parts/processes → 3) Simplify & Optimize → 4) Accelerate cycle time → 5) Automate LAST",
+            "1) Automate everything first → 2) Add extra approval gates → 3) Optimize → 4) Question requirements at Closing",
+            "1) Optimize existing steps → 2) Hire more staff → 3) Automate → 4) Delete unused features after launch",
+            "1) Accelerate coding speed → 2) Simplify → 3) Question requirements only if the budget runs out"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Optimizing, speeding up, or automating a deliverable or process that should never exist in the first place is the #1 PM Machine anti-pattern. You must question specs first, cut dead weight (if you don't add back ~10%, you didn't delete enough), simplify what survives, speed it up, and automate last. WHY WRONG OPTIONS FAIL: Automating or optimizing first locks chaos and waste into permanent infrastructure."
+    },
+    {
+        "id": "CB1-Q08",
+        "pillar": "PM Machine (Systems Algorithm)",
+        "question": "Why does Rule #7 of the PM Machine Blueprint instruct a PM Consultant to spend at least 20% of their time directly with technical front-line resources?",
+        "options": [
+            "Front-line engineers are the ones actually building the system - staying close prevents blind spots, surfaces hidden technical traps early, and builds morale",
+            "So the PM can micromanage every line of SQL and dictate variable names to senior engineers",
+            "To bypass the Project Sponsor and approve secret scope additions directly with developers",
+            "Because executive stakeholders do not need status reports once a project enters Execute"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Disconnected 'ivory-tower' PMs get blindsided by integration failures and tech debt. Spending 20% of your time listening to frontline builders keeps your technical pulse sharp without taking over their keyboard. WHY WRONG OPTIONS FAIL: Hovering over variable names is destructive micromanagement, secret scope additions cause scope creep, and executives always require scheduled status transparency."
+    },
+    {
+        "id": "CB1-Q09",
+        "pillar": "PM Machine (Systems Algorithm)",
+        "question": "What does Rule #8 ('Camaraderie Can Be Dangerous') warn PM Consultants against?",
+        "options": [
+            "Letting buddy-buddy social comfort stop you from challenging weak specs, surfacing hard truths, or holding people objectively accountable",
+            "Treating team members with respect or celebrating project wins at the Closing phase",
+            "Collaborating with colleagues when brainstorming a Work Breakdown Structure or Risk Register",
+            "Listening empathetically during one-on-one accountability conversations"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: When wanting to be 'liked as a friend' overrides objectivity, PMs give tacit approval to missed deadlines and flawed assumptions. You must always be warm and respectful - while keeping objective standards on the work itself. WHY WRONG OPTIONS FAIL: Respect, empathetic listening, WBS brainstorming, and Closing celebrations are explicitly endorsed behaviours in the Bible - they build healthy morale without sacrificing objective standards."
+    },
+    {
+        "id": "CB1-Q10",
+        "pillar": "Informal Authority & DLCP",
+        "question": "The Consulting Bible defines a professional PM as 'The Master in the Art of Done.' What does this mean operationally?",
+        "options": [
+            "Whenever an obstacle blocks delivery, you relentlessly remove it - or follow up with the people who can remove it - on a continuous loop until the deliverable truly crosses the finish line",
+            "Marking Jira tickets 'Done' as soon as code is written, even before testing or stakeholder verification",
+            "Doing every technical, QA, and compliance task yourself late at night so you never have to talk to stakeholders",
+            "Waiting until the monthly steering committee meeting to mention a critical-path blocker"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Projects default to drift and stall. A true PM owns momentum: spotting blockers early and persistently engaging the exact owners, vendors, or executives needed to clear the path until verified Done is achieved. WHY WRONG OPTIONS FAIL: Prematurely closing untested work is fake progress, solo heroics don't scale across cross-functional teams, and sitting on critical-path blockers for weeks guarantees schedule slip."
+    },
+    {
+        "id": "CB1-Q11",
+        "pillar": "Informal Authority & DLCP",
+        "question": "In the master equation [Project Success = IPEMC × DLCP], what does DLCP stand for?",
+        "options": [
+            "Demonstrate Respect + Listen First + Clarify Expectations + Practice Accountability",
+            "Design Architecture + Log Tickets + Cut Budget + Publish Slides",
+            "Delegate Tasks + Limit Meetings + Control Vendors + Push Deadlines",
+            "Define Scope + Lock Timelines + Calculate PERT + Penalize Lateness"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: DLCP represents the Four Foundational Behaviours that generate Informal Authority: Demonstrate Respect (straight talk), Listen First (System 2 thinking), Clarify Expectations (shared metrics/alignment), and Practice Accountability (keeping your word and holding the team to theirs). Remember the order: #1-#3 earn you the right to enforce #4 cleanly. WHY WRONG OPTIONS FAIL: The other options list tactical tasks or coercive habits rather than the four human leadership behaviours."
+    },
+    {
+        "id": "CB1-Q12",
+        "pillar": "Informal Authority & DLCP",
+        "question": "Under Foundational Behaviour #2 ('Listen First'), how does applying Daniel Kahneman's 'System 2 thinking' protect a PM Consultant?",
+        "options": [
+            "Instead of jumping to a fast, emotional System 1 snap judgment ('the team is lazy!'), you let people speak without interruption and methodically investigate root causes (unknowns, competing allocations, vendor delays)",
+            "It lets you interrupt stakeholders within 5 seconds so meetings finish twice as fast",
+            "It replaces stakeholder interviews with automated multiple-choice surveys",
+            "It encourages relying on gut intuition rather than verified metrics during kickoff"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: System 1 is fast, automatic, and prone to bias; System 2 is deliberate and analytical. Letting team members explain the full issue without 'not now' interruptions often helps them solve their own roadblock while uncovering real systemic constraints. WHY WRONG OPTIONS FAIL: Interrupting kills morale, surveys miss nuance, and gut intuition ('Unknown Knowns') is a classic bias trap."
+    },
+    {
+        "id": "CB1-Q13",
+        "pillar": "Informal Authority & DLCP",
+        "question": "What is a 'Watermelon PM,' and why must you never become one?",
+        "options": [
+            "A PM whose status reports look 'green' on the outside while the project is secretly 'red' (chaotic and off-track) on the inside - destroying trust when reality inevitably surfaces",
+            "A PM who breaks large epics into small bite-sized Work Breakdown Structure tasks",
+            "A PM who uses green, yellow, and red traffic-light indicators honestly on weekly status reports",
+            "A PM who balances Waterfall executive roadmaps with Agile two-week developer sprints"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Concealing bad news because you hope to 'quietly fix it before anyone notices' is Status Update Anti-Pattern #1. Practicing accountability starts with reporting facts transparently alongside concrete recovery options. WHY WRONG OPTIONS FAIL: WBS decomposition, honest traffic-light reporting, and hybrid Waterfall-Agile delivery are elite PM practices, not anti-patterns."
+    },
+    {
+        "id": "CB1-Q14",
+        "pillar": "Informal Authority & DLCP",
+        "question": "What is the single fastest way a PM Consultant builds personal trust and Informal Authority with a new delivery team?",
+        "options": [
+            "Keeping your own commitments with laser-like focus - doing exactly what you said you would do, when you said you would do it",
+            "Reminding the team of your PMP certification and hourly billing rate during standups",
+            "Saying 'yes' to every extra stakeholder feature request without checking team capacity",
+            "Canceling weekly accountability touchpoints so nobody feels pressured by deadlines"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Nothing earns voluntary respect faster than leading by example - when you clear blockers promptly and honor every promise you make, the team naturally mirrors that standard. WHY WRONG OPTIONS FAIL: Flexing credentials breeds resentment, blindly saying 'yes' overloads the team with scope creep, and skipping weekly cadence causes silent timeline drift."
+    },
+    {
+        "id": "CB1-Q15",
+        "pillar": "Initiate Process Group",
+        "question": "Why is the Initiate Process Group considered the most critical phase where small misunderstandings cause massive downstream failures?",
+        "options": [
+            "Projects are highly sensitive to initial conditions - unclear expectations, missed Key Stakeholders, or vague scope boundaries at the start compound into major rework and scope creep later",
+            "Because 100% of software code must be written and deployed before leaving the Initiate phase",
+            "Because team members cannot be added to a project once the Initiate phase ends",
+            "Because vendor contracts are terminated during the Initiate phase"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Front-loading clarity on 'what success looks like,' who defines success, and what is explicitly IN vs. OUT of scope protects you from getting blindsided months later. WHY WRONG OPTIONS FAIL: Coding happens in Execute, formal team assembly happens in Plan, and vendor contract closure belongs to the Closing phase."
+    },
+    {
+        "id": "CB1-Q16",
+        "pillar": "Initiate Process Group",
+        "question": "When mapping stakeholders on the PMBOK Influence vs. Interest Matrix during Initiate, how should you manage a 'High Influence + Low Interest' stakeholder (such as Finance) versus a 'High Influence + High Interest' stakeholder (such as the Project Sponsor or CIO)?",
+        "options": [
+            "High Influence + Low Interest = Keep Satisfied (concise guardrails/budget alignment without spamming); High Influence + High Interest = Manage Closely",
+            "High Influence + Low Interest = Ignore completely; High Influence + High Interest = Monitor passively once a quarter",
+            "Treat every stakeholder identically by inviting all 40 people to daily technical standups",
+            "Only interview Low Influence + High Interest end-users and skip Finance until project Close"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: High-influence/high-interest leaders (Sponsor, CIO, CISO) define success and must be Managed Closely, while high-influence/low-interest leaders (e.g., Finance) can block funding if surprised so you Keep Them Satisfied without drowning them in daily tech noise. WHY WRONG OPTIONS FAIL: Overlooking Finance risks sudden budget blocks, spamming executives causes frustration, and inviting 40 people to daily standups paralyzes execution."
+    },
+    {
+        "id": "CB1-Q17",
+        "pillar": "Initiate Process Group",
+        "question": "When conducting Key Stakeholder Interviews in the Initiate phase, why should you start with 1-on-1 interviews before holding group sessions, and what 3-step questioning funnel works best?",
+        "options": [
+            "1-on-1s prevent groupthink and surface candid priorities; funnel from 1) Broad open questions ('What does success look like?') → 2) Detailed probes → 3) Closed confirmation ('This is what I heard - did I get it right?')",
+            "Start with a 20-person group debate so the loudest executive wins, asking only yes/no questions",
+            "Send a 50-page technical spec first and assume silence means full approval without meeting anyone",
+            "Interview only the developer team and avoid speaking to executives until UAT"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Group meetings trigger politics and groupthink where quieter decision-makers withhold concerns. Individual 1-on-1s using Open → Detailed → Closed confirmation questions lock in true alignment. WHY WRONG OPTIONS FAIL: Loudest-voice group sessions hide dissenting blockers, silence is never true sign-off, and skipping executive Key SHs guarantees misalignment."
+    },
+    {
+        "id": "CB1-Q18",
+        "pillar": "Initiate Process Group",
+        "question": "What is the capstone artifact of the Initiate phase, and which TWO elements inside it give you the strongest protection against shifting goalposts later?",
+        "options": [
+            "The Approved Project Scope Statement - specifically its explicit 'Exclusions (Out-of-Scope)' section and the formal signatures/approvals of all Key Stakeholders",
+            "An informal verbal handshake with one manager and a list of nice-to-have wishlists",
+            "The final Lessons Learned archive and vendor termination checklist",
+            "A daily standup chat log with no budget or constraint boundaries"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: A polished, distributed Project Scope Statement detailing measurable deliverables, explicit Exclusions, constraints, and Key SH signatures acts as your contractual compass - giving you objective leverage to require a formal PCR whenever new requests arise. WHY WRONG OPTIONS FAIL: Verbal agreements with a single person vanish under pressure, and Lessons Learned/vendor closure happen at project Close."
+    },
+    {
+        "id": "CB1-Q19",
+        "pillar": "Plan Process Group",
+        "question": "How do most large FinTech and enterprise organizations actually run Waterfall and Agile in practice, and how should a sharp PM Consultant adapt?",
+        "options": [
+            "They run a Hybrid model (e.g., Waterfall milestones/governance at the executive roadmap level + Agile 2-week sprints for engineering teams) - so you master both and keep a Dynamic Gantt Chart handy for end-to-end visibility",
+            "100% pure textbook Waterfall with zero Jira boards or sprints anywhere in the bank",
+            "100% pure Agile where executives never ask for target launch dates, budgets, or roadmaps",
+            "Waterfall and Agile cannot coexist on the same project under any circumstances"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Rigidly worshipping one methodology causes 61% of failures; ~68% of enterprises blend Waterfall executive planning (budgets, Q4 targets, regulatory gates) with Agile team sprints. Fluency in both - backed by a Dynamic Gantt view - eliminates the fog between executives and devs. WHY WRONG OPTIONS FAIL: Ideological 'anti-Agile' or 'anti-Waterfall' purism blinds you to how real bank transformations actually operate."
+    },
+    {
+        "id": "CB1-Q20",
+        "pillar": "Plan Process Group",
+        "question": "During Risk Planning, you score risks via [Actual Risk = Impact × Probability] and apply the TAME framework to high-scoring risks (>12). What does TAME stand for?",
+        "options": [
+            "Transfer, Accept, Mitigate, Eliminate",
+            "Track, Assign, Minimize, Escalate",
+            "Test, Automate, Monitor, Execute",
+            "Terminate, Archive, Measure, Estimate"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Every high-priority risk in your Risk Register gets a risk owner and a clear TAME response strategy: Transfer (e.g., insurance/vendor SLA), Accept (acknowledge with contingency), Mitigate (reduce likelihood/impact, like securing a backup API vendor or pre-migration GDPR audit), or Eliminate (remove the root cause). WHY WRONG OPTIONS FAIL: The other acronyms mix general PM verbs rather than the four canonical risk response strategies."
+    },
+    {
+        "id": "CB1-Q21",
+        "pillar": "Plan Process Group",
+        "question": "A critical data-ingestion task has an Optimistic estimate of 10 days, a Most Likely estimate of 15 days, and a Pessimistic estimate of 20 days. Using the PERT formula, what is the Expected Duration - and why do we watch the Critical Path so closely?",
+        "options": [
+            "15 days [(10 + 4×15 + 20) / 6 = 90 / 6]; and Critical Path is the longest chain of Finish-to-Start dependent tasks, meaning any slip on it directly delays the final project end-date",
+            "15 days [(10 + 15 + 20) / 3]; and Critical Path is the list of tasks with the lowest budget cost",
+            "45 days [10 + 15 + 20]; and Critical Path tasks can slip by weeks without affecting launch",
+            "12.5 days [(10 + 15) / 2]; and Critical Path only applies to optional nice-to-have tasks"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: PERT weights Most Likely 4× heavier than the extremes: (O + 4M + P) / 6 = (10 + 60 + 20) / 6 = 15 days. The Critical Path is the longest sequential chain of dependent tasks - zero float - so a 3-day slip on a Critical Path task pushes the entire project launch back 3 days unless mitigated. WHY WRONG OPTIONS FAIL: Simple 3-point averaging ignores PERT's 4/6 weighting on Most Likely, and misunderstanding Critical Path causes fatal schedule blindness."
+    },
+    {
+        "id": "CB1-Q22",
+        "pillar": "Plan Process Group",
+        "question": "When estimating schedules and building a Communication Plan in the Plan phase, what is the crucial distinction between 'Work' and 'Duration' - and how much of a PM Consultant's job is communication?",
+        "options": [
+            "Work is total effort in hours, whereas Duration is calendar business days to finish (accounting for 50% resource allocations, vacations, and dependencies); and 90% of a PM's job is communication",
+            "Work and Duration are 100% identical numbers; and only 10% of a PM's job involves communication",
+            "Work is measured in dollars while Duration is measured in story points; and SHs prefer zero scheduled updates",
+            "Duration ignores holidays and part-time 50% allocations; and executives want raw 500-line Jira logs daily"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: A 40-hour task ('Work') assigned to a data engineer who is only 50% allocated takes 10 business days ('Duration'), not 5 - plus holidays/PTO! And because 90% of consulting PM work is keeping diverse humans aligned, a tailored Communication Plan (brief high-level push updates for execs, detailed task clarity for devs) is mandatory. WHY WRONG OPTIONS FAIL: Confusing effort-hours with calendar days blows up timelines whenever engineers split time across projects."
+    },
+    {
+        "id": "CB1-Q23",
+        "pillar": "Plan Process Group",
+        "question": "When assembling the project team and validating task estimates during Planning, what is the best way to prevent biased estimates and hidden resource overallocation?",
+        "options": [
+            "Confirm real availability % with the PMO/team leads AND the individuals themselves, and validate estimates directly with the frontline skilled people doing the work (using historical lessons learned or simultaneous Planning Poker)",
+            "Estimate every technical task yourself in isolation without asking engineers, and assume everyone is 100% available",
+            "Copy the Project Sponsor's wishful target date and divide backward without checking vacations or competing projects",
+            "Assign tasks only to external vendors so you never have to check internal team skills"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Paper allocations often lie ('Bob is 100% yours' - until you ask and learn Bob is buried on a compliance audit), and solo top-down estimates miss technical complexity. Consulting the builders + using Planning Poker eliminates anchoring bias. WHY WRONG OPTIONS FAIL: Guessing durations without frontline input or ignoring competing project commitments guarantees missed milestones."
+    },
+    {
+        "id": "CB1-Q24",
+        "pillar": "Execute & Monitor/Control",
+        "question": "In the Execute phase (when full Agile daily ceremonies aren't already handling it), how should you run Team Execution (Accountability) Meetings?",
+        "options": [
+            "Never skip the regular weekly ~20-minute huddle; share your own completed commitments first, review the schedule/metrics visibly, and ask each member: 1) What did you do last week? 2) Plans for next week? 3) What roadblocks can we clear?",
+            "Hold a 3-hour unstructured monologue once a month where only the PM speaks",
+            "Wait until someone misses a deadline by a month and then reprimand them in front of the entire group",
+            "Skip meetings completely so developers are 'left alone until launch day'"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: A tight 20-minute weekly cadence creates factory-like rhythm and shared peer accountability. Leading with your own kept commitments earns respect, and parking deep tangents for separate follow-ups keeps the team moving fast. WHY WRONG OPTIONS FAIL: Marathon meetings waste builder capacity, public shaming kills Informal Authority, and 'leaving the team alone' is the Project Abandonment trap."
+    },
+    {
+        "id": "CB1-Q25",
+        "pillar": "Execute & Monitor/Control",
+        "question": "A team member misses their committed weekly deliverables THREE weeks in a row. According to the Consulting Bible's One-on-One Performance Script, how do you handle this?",
+        "options": [
+            "Book a private 1-on-1 with a warm, respectful tone; state calmly that three weeks of misses put the team behind, then wait silently and listen first to uncover root causes (e.g., multi-project overload or tech blockers) and solve or escalate as a resourcing risk",
+            "Call them out harshly in front of the whole team on the Teams call to 'set an example'",
+            "Say nothing for another 6 weeks and hope they magically catch up on their own",
+            "Immediately fire them from the company on the spot without asking what happened"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Ignoring 3 straight misses tells high performers you have zero standards, while public shaming triggers defensiveness and mutiny. A calm, respectful private 1-on-1 ('Three misses in three weeks...') paired with silent active listening uncovers whether they need help, obstacle removal, or formal resource rebaselining with Key SHs. WHY WRONG OPTIONS FAIL: Public anger loses the war for Informal Authority, silence erodes standards, and external PMs don't have unilateral firing power - nor does firing solve a hidden multi-project bottleneck."
+    },
+    {
+        "id": "CB1-Q26",
+        "pillar": "Execute & Monitor/Control",
+        "question": "During Monitor & Control, what are the TWO opposite leadership extremes that cause project failure - and what are the TWO Key Stakeholder Status Update Anti-Patterns to avoid?",
+        "options": [
+            "Extremes: 1) Project Abandonment ('tough love' neglect) vs. 2) Micromanagement (crushing initiative). Anti-Patterns: 1) Hiding/delivering incomplete bad news vs. 2) Only sending updates when things go wrong",
+            "Extremes: Using Excel vs. Using Jira. Anti-Patterns: Sending weekly emails vs. Using Green/Yellow/Red health statuses",
+            "Extremes: Over-documenting risks vs. Under-spending budget. Anti-Patterns: Reviewing OPAs vs. Asking executives for vendor help",
+            "Extremes: Holding kickoffs vs. Holding lessons learned. Anti-Patterns: Sharing metrics dashboards vs. Offering solution options"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Great PMs steer between Abandonment and Micromanagement by monitoring leading metrics openly, and they keep Key SHs calm via consistent scheduled updates that tell the whole truth (good and bad) paired with proposed options - never hiding trouble or going silent until a crisis explodes. WHY WRONG OPTIONS FAIL: Traffic-light status templates, OPAs/EPMF alignment, dashboards, and asking a CTO/Sponsor to nudge a lagging vendor are best practices, not anti-patterns."
+    },
+    {
+        "id": "CB1-Q27",
+        "pillar": "Execute & Monitor/Control",
+        "question": "Case Study Application: Halfway through Execute on a $1.2M, 6-month FinTech mobile banking app, the CISO asks to add SMS Multi-Factor Authentication (MFA) mid-sprint. What is the textbook Consulting Bible response?",
+        "options": [
+            "Stay neutral ('Let's evaluate this'), assess Intent + BTR impact (Budget: +$250K, Timeline: +2 months past Q4, Resources: Azure SMS + API + UAT) via a formal Project Change Request (PCR), present the trade-off transparently to the CISO & Sponsor, and log their decision",
+            "Immediately say 'Yes, we'll squeeze it in for free!' so the CISO likes you, absorbing the 2-month hit silently",
+            "Flatly tell the CISO 'No - read the Scope Statement!' in the sprint review without evaluating security intent or impact",
+            "Tell developers to pause current sprint work and start coding SMS MFA unofficially while keeping it off the status report"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Never say an emotional 'no' OR an uncalculated 'yes.' The PCR process isn't meant to block smart changes - it prices them honestly against BTR (Budget, Timeline, Resources). When Eve showed the CISO and VP that SMS MFA cost +$250K and +2 months (missing Q4), the CISO voluntarily deferred MFA to Phase 2 - and respected Eve as a peer, not a doormat. WHY WRONG OPTIONS FAIL: Uncalculated 'yes' causes catastrophic scope creep, emotional refusal alienates an executive Key SH, and undocumented shadow work destroys schedule integrity."
+    },
+    {
+        "id": "CB1-Q28",
+        "pillar": "Close Process Group & Capstone",
+        "question": "Why is formal execution of the Closing Phase mandatory rather than letting a project simply 'fade out' once users log in?",
+        "options": [
+            "Without formal closure - verifying scope against acceptance criteria, securing Key SH sign-off signatures, capturing Lessons Learned, releasing team resources, and closing vendor contracts/test environments - projects linger, cloud/vendor budgets bleed, and organizational lessons are lost",
+            "Because developers are not paid by HR until a company newsletter article is published",
+            "Because PMI requires at least 4 more months of weekly status meetings after launch",
+            "Because Scope Statements are drafted for the first time during the Closing Phase"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Formal Closing accomplishes three core objectives: 1) Confirm deliverables met scope/metrics, 2) Confirm stakeholder satisfaction with signed closure approval, and 3) Officially release human resources, terminate vendor billing/temporary Azure test environments, archive artifacts in the central repo, and celebrate/publish the win. WHY WRONG OPTIONS FAIL: Scope Statements belong to Initiate, and lingering post-launch meetings are the exact 'zombie project' symptom Closing prevents."
+    },
+    {
+        "id": "CB1-Q29",
+        "pillar": "Close Process Group & Capstone",
+        "question": "When is the smartest time to record entries for the Lessons Learned artifact, and what happens to it during the Closing Phase?",
+        "options": [
+            "Capture insights continuously throughout the project (e.g., during team assembly and PCR handling), then hold a dedicated post-launch Lessons Learned session with the team and archive/share the final report with the PMO repository at Close",
+            "Wait until 6 months after the team has disbanded and guess what went wrong from memory",
+            "Keep Lessons Learned private on your personal desktop so the PMO never sees any project delays",
+            "Only record criticisms of developers and omit quantitative wins or vendor lessons"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Logging lessons as they happen prevents end-of-project amnesia and streamlines Closing; sharing objective wins and mitigations (like 'Pre-provision vendor APIs to avoid a 2-week delay') into the PMO/EDF repository compounds institutional value and elevates your authority. WHY WRONG OPTIONS FAIL: Waiting months loses details, hoarding notes defeats Organizational Process Assets, and blame-focused logs destroy team trust."
+    },
+    {
+        "id": "CB1-Q30",
+        "pillar": "Close Process Group & Capstone",
+        "question": "In Eve's FinSecure Fraud Detection Dashboard Capstone ($1.2M Azure build), how did she structure technical tasks and catch a 5-second latency defect before launch?",
+        "options": [
+            "She aligned the WBS and monitoring with the Data Engineering Life Cycle (Ingestion → Storage → Processing → Transformation → Serving → Monitoring) and ran User Acceptance Testing (UAT) with the fraud analytics team, tuning Azure API Management down from 5s to 1s before sign-off",
+            "She skipped UAT to hit the Q4 date faster and let end-users report latency bugs in production",
+            "She avoided tracking data pipeline uptime metrics because technical monitoring isn't relevant to a PM",
+            "She replaced the Stream-Aligned and Enabling data teams with a single contractor in the final week"
+        ],
+        "correctIndex": 0,
+        "explanation": "WHY RIGHT IS RIGHT: Elite Data & AI PM Consultants bridge business governance with technical architecture - mapping WBS tasks across the Data Engineering Life Cycle (DELC), watching pipeline health via dashboards (99.9% uptime), and running rigorous UAT with real end-users so serving-layer bottlenecks (5s → 1s) are fixed before executive sign-off. WHY WRONG OPTIONS FAIL: Skipping UAT or ignoring pipeline telemetry guarantees embarrassing production failures in front of the CFO and CISO."
+    }
+]
+}

@@ -17,6 +17,7 @@ import AreYouReadyToPivotPage from "./pages/AreYouReadyToPivotPage";
 import FreeWorkshopPage from "./pages/FreeWorkshopPage";
 import SeatIntakePage from "./pages/SeatIntakePage";
 import ResumeModifierPage from "./pages/ResumeModifierPage";
+import QuizzesPage from "./pages/QuizzesPage";
 import FreeWorkshopThankYouPage from "./pages/FreeWorkshopThankYouPage";
 import FreeWorkshopJoinPage from "./pages/FreeWorkshopJoinPage";
 import FreeWorkshopReplayPage from "./pages/FreeWorkshopReplayPage";
@@ -52,7 +53,12 @@ const JobBoardKitGuard = () => {
   const location = useLocation();
   useEffect(() => {
     const path = location.pathname.toLowerCase();
-    const onBoard = JOB_BOARD_PATHS.some((p) => path.includes(p)) || path === "/seat" || path.startsWith("/seat/");
+    const onBoard =
+      JOB_BOARD_PATHS.some((p) => path.includes(p)) ||
+      path === "/seat" ||
+      path.startsWith("/seat/") ||
+      path === "/quizzes" ||
+      path.startsWith("/quizzes/");
     const targets = [document.documentElement, document.body];
     if (!onBoard) {
       targets.forEach((el) => el.classList.remove("job-board-page"));
@@ -106,6 +112,7 @@ const App = () => (
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/proof" element={<ProofPage />} />
             <Route path="/seat" element={<SeatIntakePage />} />
+            <Route path="/quizzes" element={<QuizzesPage />} />
             <Route path="/pm-resume-modifier" element={<ResumeModifierPage />} />
             <Route path="/resume-modifier" element={<Navigate to="/pm-resume-modifier" replace />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

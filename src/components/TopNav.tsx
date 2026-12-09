@@ -91,6 +91,12 @@ const TopNav = ({ onSearchChange, onToggleSidebar }: TopNavProps) => {
                 <Link to="/proof" className="px-4 py-3 text-[#F4C903] hover:text-white hover:bg-white/10 transition-all" onClick={closeMobileMenu}>
                   Student Results
                 </Link>
+                <Link to="/book-session" className="px-4 py-3 text-[#F4C903] hover:text-white hover:bg-white/10 transition-all" onClick={closeMobileMenu}>
+                  Book a Session
+                </Link>
+                <Link to="/quizzes" className="px-4 py-3 text-[#F4C903] hover:text-white hover:bg-white/10 transition-all" onClick={closeMobileMenu}>
+                  Quizzes
+                </Link>
                 <Link to="/about-post" className="px-4 py-3 text-[#F4C903] hover:text-white hover:bg-white/10 transition-all" onClick={closeMobileMenu}>
                   About
                 </Link>
@@ -149,6 +155,16 @@ const TopNav = ({ onSearchChange, onToggleSidebar }: TopNavProps) => {
           <Link to="/proof" className="hidden md:block flex-shrink-0">
             <button className="px-2 py-2 rounded-xl font-semibold text-[10px] 2xl:text-xs transition-colors duration-300 whitespace-nowrap volumetric-glass-button text-[#F4C903] hover:text-white">
               Student Results
+            </button>
+          </Link>
+          <Link to="/book-session" className="hidden md:block flex-shrink-0">
+            <button className="px-2 py-2 rounded-xl font-semibold text-[10px] 2xl:text-xs transition-colors duration-300 whitespace-nowrap volumetric-glass-button border border-[#F4C903]/60 text-[#F4C903] hover:text-white">
+              Book a Session
+            </button>
+          </Link>
+          <Link to="/quizzes" className="hidden md:block flex-shrink-0">
+            <button className="px-2 py-2 rounded-xl font-semibold text-[10px] 2xl:text-xs transition-colors duration-300 whitespace-nowrap volumetric-glass-button text-[#F4C903] hover:text-white">
+              Quizzes
             </button>
           </Link>
           <Link to="/about-post" className="hidden md:block flex-shrink-0">

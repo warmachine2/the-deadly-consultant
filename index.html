@@ -143,7 +143,9 @@
                  p.indexOf('/job-board') !== -1 ||
                  p.indexOf('/jobs') !== -1 ||
                  p === '/seat' ||
-                 p.indexOf('/seat/') === 0;
+                 p.indexOf('/seat/') === 0 ||
+                 p === '/quizzes' ||
+                 p.indexOf('/quizzes/') === 0;
         }
         function shouldSkipKit() {
           return isUnlocked() || isJobBoardPath();
