@@ -1,7 +1,7 @@
 import { Search, Menu } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { isJobBoardUnlocked, JOB_BOARD_PATH } from "@/lib/jobBoardGate";
+import { isJobBoardUnlocked, JOB_BOARD_PATH, openJobBoardModal } from "@/lib/jobBoardGate";
 import { useJobBoardUnlocked } from "@/hooks/useJobBoardUnlocked";
 import {
   Sheet,
@@ -40,14 +40,15 @@ const TopNav = ({ onSearchChange, onToggleSidebar }: TopNavProps) => {
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
   const navigate = useNavigate();
-  // When unlocked, drop the Kit toggle attribute so Kit's own listener never opens the popup.
   const boardUnlocked = useJobBoardUnlocked();
   const handleContractsClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
     if (isJobBoardUnlocked()) {
-      e.preventDefault();
-      e.stopPropagation();
       navigate(JOB_BOARD_PATH);
+      return;
     }
+    openJobBoardModal();
   };
 
   return (
@@ -85,7 +86,7 @@ const TopNav = ({ onSearchChange, onToggleSidebar }: TopNavProps) => {
                 </div>
 
                 {/* Job Board pill */}
-                <a data-formkit-toggle={boardUnlocked ? undefined : "28fef2dc22"} href={boardUnlocked ? JOB_BOARD_PATH : "https://bi-fintech-consultant-academy.kit.com/28fef2dc22"} className="px-4 py-3 text-[#F4C903] hover:text-white hover:bg-white/10 transition-all" onClick={(e) => { closeMobileMenu(); handleContractsClick(e); }}>
+                <a href={JOB_BOARD_PATH} className="px-4 py-3 text-[#F4C903] hover:text-white hover:bg-white/10 transition-all" onClick={(e) => { closeMobileMenu(); handleContractsClick(e); }}>
                   Open PM Contracts
                 </a>
                 <Link to="/proof" className="px-4 py-3 text-[#F4C903] hover:text-white hover:bg-white/10 transition-all" onClick={closeMobileMenu}>
@@ -141,11 +142,11 @@ const TopNav = ({ onSearchChange, onToggleSidebar }: TopNavProps) => {
             </div>
           </Link>
 
-          {/* PM Consulting Job Board Button - Desktop (anchor styled as the button so Kit's click handler targets it directly) */}
+          {/* PM Consulting Job Board Button - Desktop */}
           <a
-            data-formkit-toggle={boardUnlocked ? undefined : "63221ca346"}
-            href={boardUnlocked ? JOB_BOARD_PATH : "https://bi-fintech-consultant-academy.kit.com/63221ca346"}
+            href={JOB_BOARD_PATH}
             onClick={handleContractsClick}
+            data-unlocked={boardUnlocked ? "true" : "false"}
             className="hidden md:flex flex-shrink-0 items-center justify-center px-2 py-2 rounded-xl font-semibold text-[10px] 2xl:text-xs transition-colors duration-300 whitespace-nowrap volumetric-glass-button border-2 border-[#F4C903] text-[#F4C903] hover:text-white cta-glow-pulse"
           >
             Open PM Contracts

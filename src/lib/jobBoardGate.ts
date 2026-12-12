@@ -3,6 +3,13 @@ const KEY = "ztopm_job_board_unlocked";
 export const UNLOCKED_CLASS = "job-board-unlocked";
 export const UNLOCK_TTL_MS = 24 * 60 * 60 * 1000;
 export const UNLOCK_CHANGE_EVENT = "job-board-unlock-change";
+export const OPEN_JOB_BOARD_MODAL_EVENT = "ztopm-open-job-board-modal";
+export const JOB_BOARD_MODAL_DISMISSED_KEY = "ztopm_job_board_modal_dismissed";
+
+export const openJobBoardModal = () => {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent(OPEN_JOB_BOARD_MODAL_EVENT));
+};
 
 const onJobBoardPath = () => {
   const p = window.location.pathname.toLowerCase();

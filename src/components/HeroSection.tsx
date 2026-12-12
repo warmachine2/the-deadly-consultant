@@ -1,26 +1,11 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, CalendarCheck } from "lucide-react";
-import { JOB_BOARD_PATH } from "@/lib/jobBoardGate";
+import { isJobBoardUnlocked, JOB_BOARD_PATH, openJobBoardModal } from "@/lib/jobBoardGate";
 import { useJobBoardUnlocked } from "@/hooks/useJobBoardUnlocked";
 
-const DESKTOP_KIT_UID = "63221ca346";
-const MOBILE_KIT_UID = "28fef2dc22";
-
 const HeroSection = () => {
-  // Unlocked visitors never load Kit, so link them straight to the board.
+  const navigate = useNavigate();
   const unlocked = useJobBoardUnlocked();
-  const [kitUid, setKitUid] = useState(
-    () => (typeof window !== "undefined" && window.innerWidth < 768 ? MOBILE_KIT_UID : DESKTOP_KIT_UID)
-  );
-
-  useEffect(() => {
-    const mql = window.matchMedia("(min-width: 768px)");
-    const apply = () => setKitUid(mql.matches ? DESKTOP_KIT_UID : MOBILE_KIT_UID);
-    apply();
-    mql.addEventListener("change", apply);
-    return () => mql.removeEventListener("change", apply);
-  }, []);
 
   return <section className="volumetric-glass rounded-3xl p-4 md:p-12 mb-0 md:mb-8 hero-bokeh relative overflow-hidden mx-2 md:mx-0">
       {/* Bokeh orbs layer */}
@@ -107,9 +92,17 @@ const HeroSection = () => {
               </g>
             </svg>
             <a
-              data-formkit-toggle={unlocked ? undefined : kitUid}
-              href={unlocked ? JOB_BOARD_PATH : `https://bi-fintech-consultant-academy.kit.com/${kitUid}`}
-              className="flex items-center gap-1 text-xs sm:text-sm md:text-base font-semibold text-white hover:text-[#F4C903] whitespace-nowrap"
+              href={JOB_BOARD_PATH}
+              onClick={(e) => {
+                e.preventDefault();
+                if (isJobBoardUnlocked()) {
+                  navigate(JOB_BOARD_PATH);
+                } else {
+                  openJobBoardModal();
+                }
+              }}
+              data-unlocked={unlocked ? "true" : "false"}
+              className="flex items-center gap-1 text-xs sm:text-sm md:text-base font-semibold text-white hover:text-[#F4C903] whitespace-nowrap cursor-pointer"
             >
               Browse open contracts <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </a>

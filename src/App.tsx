@@ -26,6 +26,7 @@ import SystemStatusPage from "./pages/SystemStatusPage";
 import AuthPage from "./pages/AuthPage";
 import NotFound from "./pages/NotFound";
 import ProofPage from "./pages/ProofPage";
+import JobBoardUnlockModal from "./components/JobBoardUnlockModal";
 
 const queryClient = new QueryClient();
 
@@ -46,8 +47,6 @@ const GoogleAnalytics = () => {
 };
 
 const JOB_BOARD_PATHS = ["/ai-bi-fintech-pm-job-alerts-repo", "/pm-job-board-canada"];
-const KIT_SELECTORS =
-  '.formkit-modal, .formkit-slide-in, [data-uid="63221ca346"], [data-uid="28fef2dc22"], div[id^="formkit-"]';
 
 const JobBoardKitGuard = () => {
   const location = useLocation();
@@ -65,16 +64,6 @@ const JobBoardKitGuard = () => {
       return;
     }
     targets.forEach((el) => el.classList.add("job-board-page", "job-board-unlocked"));
-    const purge = () => {
-      document.querySelectorAll<HTMLElement>(KIT_SELECTORS).forEach((el) => {
-        if (el.tagName === "SCRIPT") return;
-        el.remove();
-      });
-    };
-    purge();
-    const observer = new MutationObserver(purge);
-    observer.observe(document.body, { childList: true, subtree: true });
-    return () => observer.disconnect();
   }, [location.pathname]);
   return null;
 };
@@ -88,6 +77,7 @@ const App = () => (
         <BrowserRouter>
           <GoogleAnalytics />
           <JobBoardKitGuard />
+          <JobBoardUnlockModal />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/2026-bi-fintech-consulting-roadmap-pdf-unlock" element={<RoadmapPage />} />
