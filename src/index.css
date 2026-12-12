@@ -119,7 +119,7 @@ All colors MUST be HSL.
     display: none;
   }
 
-  /* Crisp, luminous constellation tech background - unblurred outside glass panes */
+  /* Crisp, muted deep-ocean constellation tech background - unblurred outside glass panes */
   body::before {
     content: "";
     position: fixed;
@@ -129,11 +129,11 @@ All colors MUST be HSL.
     height: 100%;
     background: url("/tech-background.jpg") no-repeat center center fixed;
     background-size: cover;
-    filter: brightness(1.34) contrast(1.08) saturate(1.28);
+    filter: brightness(0.92) contrast(1.05) saturate(0.82) hue-rotate(-6deg);
     z-index: -4;
   }
 
-  /* Sculpted top-down spotlight + diagonal silk teal/cyan light ribbons (balanced depth, never neon cobalt) */
+  /* Center-polarizing smoked vignette + muted peripheral ocean-teal silk accents (never neon cobalt) */
   body::after {
     content: "";
     position: fixed;
@@ -142,25 +142,25 @@ All colors MUST be HSL.
     width: 100%;
     height: 100%;
     background:
-      radial-gradient(ellipse 46% 34% at 50% 4%, rgba(56, 189, 248, 0.22) 0%, rgba(14, 116, 184, 0.09) 50%, transparent 78%),
-      radial-gradient(ellipse 56% 24% at 22% 34%, rgba(6, 182, 212, 0.20) 0%, rgba(14, 116, 184, 0.06) 52%, transparent 76%),
-      radial-gradient(ellipse 54% 26% at 78% 58%, rgba(56, 189, 248, 0.18) 0%, rgba(14, 116, 184, 0.06) 50%, transparent 76%),
-      radial-gradient(ellipse 48% 28% at 28% 84%, rgba(20, 184, 166, 0.16) 0%, transparent 72%);
+      radial-gradient(ellipse 50% 56% at 50% 45%, rgba(4, 11, 22, 0.46) 0%, rgba(4, 11, 22, 0.20) 48%, transparent 78%),
+      radial-gradient(ellipse 58% 26% at 18% 26%, rgba(36, 138, 168, 0.13) 0%, transparent 72%),
+      radial-gradient(ellipse 54% 28% at 82% 64%, rgba(42, 118, 162, 0.12) 0%, transparent 72%),
+      radial-gradient(ellipse 48% 28% at 26% 84%, rgba(24, 132, 138, 0.10) 0%, transparent 70%);
     opacity: 1;
     z-index: -2;
     pointer-events: none;
   }
 }
 
-/* Global executive navigation bar surface - translucent liquid glass */
+/* Global executive navigation bar surface - translucent smoked liquid glass */
 .topnav-surface {
   background: linear-gradient(180deg, rgba(8, 22, 44, 0.54) 0%, rgba(5, 14, 30, 0.46) 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow:
     0 10px 30px rgba(0, 4, 14, 0.48),
     inset 0 -1px 0 rgba(125, 211, 252, 0.18);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(118%) brightness(0.92);
+  -webkit-backdrop-filter: blur(20px) saturate(118%) brightness(0.92);
 }
 .topnav-nav-link,
 .topnav-menu-btn {
@@ -330,88 +330,88 @@ All colors MUST be HSL.
   .glass {
     background: linear-gradient(
       150deg,
-      rgba(255, 255, 255, 0.10) 0%,
-      rgba(18, 56, 92, 0.16) 40%,
-      rgba(7, 22, 42, 0.24) 100%
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(13, 25, 42, 0.24) 40%,
+      rgba(6, 14, 26, 0.34) 100%
     );
-    backdrop-filter: blur(16px) saturate(185%) brightness(1.06);
-    -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.06);
+    backdrop-filter: blur(16px) saturate(112%) brightness(0.88);
+    -webkit-backdrop-filter: blur(16px) saturate(112%) brightness(0.88);
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow:
       0 22px 48px -12px rgba(0, 4, 14, 0.7),
       inset 0 1.5px 0.5px rgba(255, 255, 255, 0.45),
-      inset 0 -1px 0.5px rgba(125, 211, 252, 0.2);
+      inset 0 -1px 0.5px rgba(186, 224, 242, 0.18);
   }
 
   .glass-strong {
     background: linear-gradient(
       150deg,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(16, 50, 84, 0.26) 40%,
-      rgba(7, 22, 42, 0.36) 100%
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(13, 25, 42, 0.28) 40%,
+      rgba(6, 14, 26, 0.38) 100%
     );
-    backdrop-filter: blur(20px) saturate(185%);
-    -webkit-backdrop-filter: blur(20px) saturate(185%);
+    backdrop-filter: blur(20px) saturate(115%) brightness(0.88);
+    -webkit-backdrop-filter: blur(20px) saturate(115%) brightness(0.88);
     border: 1px solid rgba(255, 255, 255, 0.26);
     box-shadow:
       0 24px 52px -12px rgba(0, 4, 14, 0.74),
       inset 0 1.5px 0.5px rgba(255, 255, 255, 0.5),
-      inset 0 -1px 0.5px rgba(125, 211, 252, 0.22);
+      inset 0 -1px 0.5px rgba(186, 224, 242, 0.2);
   }
 
   .glass-subtle {
     background: linear-gradient(
       150deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(16, 48, 80, 0.12) 45%,
-      rgba(6, 18, 36, 0.18) 100%
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(13, 25, 42, 0.20) 45%,
+      rgba(6, 14, 26, 0.28) 100%
     );
-    backdrop-filter: blur(12px) saturate(175%);
-    -webkit-backdrop-filter: blur(12px) saturate(175%);
+    backdrop-filter: blur(12px) saturate(110%) brightness(0.90);
+    -webkit-backdrop-filter: blur(12px) saturate(110%) brightness(0.90);
     border: 1px solid rgba(255, 255, 255, 0.18);
   }
 
-  /* Multi-depth inner liquid glass sub-card (like Image 1 frosted tile & Image 3 inner dark-glass cards) */
+  /* Multi-depth inner smoked crystal sub-card */
   .liquid-glass-subcard {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(7, 22, 44, 0.26) 45%,
-      rgba(3, 11, 24, 0.36) 100%
+      rgba(255, 255, 255, 0.065) 0%,
+      rgba(9, 20, 36, 0.28) 45%,
+      rgba(4, 10, 22, 0.38) 100%
     );
-    backdrop-filter: blur(12px) saturate(170%);
-    -webkit-backdrop-filter: blur(12px) saturate(170%);
+    backdrop-filter: blur(12px) saturate(110%) brightness(0.88);
+    -webkit-backdrop-filter: blur(12px) saturate(110%) brightness(0.88);
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow:
       0 12px 28px -8px rgba(0, 4, 14, 0.55),
       inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
-      inset 0 -1px 0.5px rgba(125, 211, 252, 0.16);
+      inset 0 -1px 0.5px rgba(186, 224, 242, 0.16);
   }
 
   .hover-lift {
     transition: var(--transition-smooth);
   }
 
-  /* Authentic See-Through Liquid Glass with 3D Refractive Bevel & Depth */
+  /* Authentic See-Through Smoked Crystal Liquid Glass with 3D Refractive Bevel & Depth */
   .volumetric-glass {
     background:
-      radial-gradient(90% 50% at 50% 0%, rgba(56, 189, 248, 0.11) 0%, rgba(14, 165, 233, 0.03) 50%, transparent 76%),
+      radial-gradient(85% 46% at 50% 0%, rgba(255, 255, 255, 0.055) 0%, transparent 72%),
       linear-gradient(
         150deg,
-        rgba(255, 255, 255, 0.09) 0%,
-        rgba(14, 44, 74, 0.16) 38%,
-        rgba(5, 16, 32, 0.28) 100%
+        rgba(255, 255, 255, 0.075) 0%,
+        rgba(13, 25, 42, 0.24) 40%,
+        rgba(6, 14, 26, 0.34) 100%
       );
-    backdrop-filter: blur(15px) saturate(155%) brightness(1.04);
-    -webkit-backdrop-filter: blur(15px) saturate(155%) brightness(1.04);
+    backdrop-filter: blur(16px) saturate(108%) brightness(0.88);
+    -webkit-backdrop-filter: blur(16px) saturate(108%) brightness(0.88);
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow:
-      0 26px 60px -12px rgba(0, 3, 12, 0.78),
+      0 26px 60px -12px rgba(0, 3, 12, 0.80),
       0 10px 24px -6px rgba(0, 6, 18, 0.5),
-      inset 0 1.5px 0.5px rgba(255, 255, 255, 0.52),
+      inset 0 1.5px 0.5px rgba(255, 255, 255, 0.50),
       inset 1px 0 0.5px rgba(255, 255, 255, 0.22),
-      inset 0 18px 38px -16px rgba(125, 225, 255, 0.18),
-      inset 0 -1px 0.5px rgba(125, 211, 252, 0.24),
+      inset 0 18px 38px -16px rgba(200, 232, 248, 0.10),
+      inset 0 -1px 0.5px rgba(186, 224, 242, 0.18),
       inset 0 -20px 36px -18px rgba(0, 6, 18, 0.44);
     position: relative;
     text-shadow: 0 1px 2px rgba(0, 6, 18, 0.45);
@@ -427,11 +427,11 @@ All colors MUST be HSL.
     padding: 1.3px;
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.82) 0%,
-      rgba(140, 232, 255, 0.58) 18%,
-      rgba(56, 189, 248, 0.14) 46%,
-      rgba(56, 189, 248, 0.12) 72%,
-      rgba(165, 238, 255, 0.48) 100%
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(205, 235, 248, 0.44) 20%,
+      rgba(148, 197, 224, 0.12) 48%,
+      rgba(148, 197, 224, 0.10) 74%,
+      rgba(196, 228, 245, 0.38) 100%
     );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
@@ -449,8 +449,8 @@ All colors MUST be HSL.
     inset: 0;
     border-radius: inherit;
     background:
-      radial-gradient(70% 42% at 18% 0%, rgba(255, 255, 255, 0.15) 0%, rgba(125, 225, 255, 0.05) 48%, transparent 76%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 26%, rgba(0, 8, 20, 0.1) 100%);
+      radial-gradient(70% 42% at 18% 0%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 48%, transparent 76%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, transparent 26%, rgba(0, 8, 20, 0.1) 100%);
     pointer-events: none;
     z-index: 1;
   }
@@ -461,39 +461,39 @@ All colors MUST be HSL.
     z-index: 3;
   }
 
-  /* Job Board cards & filters - see-through liquid glass matching global surfaces */
+  /* Job Board cards & filters - see-through smoked crystal matching global surfaces */
   .job-board-navy-card {
     background:
-      radial-gradient(95% 50% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 72%),
+      radial-gradient(85% 46% at 50% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 72%),
       linear-gradient(
         150deg,
-        rgba(255, 255, 255, 0.10) 0%,
-        rgba(18, 56, 94, 0.18) 38%,
-        rgba(7, 22, 44, 0.28) 100%
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(13, 25, 42, 0.24) 40%,
+        rgba(6, 14, 26, 0.34) 100%
       );
   }
 
   .job-board-navy-glass-filter {
     background:
-      radial-gradient(90% 50% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 72%),
+      radial-gradient(85% 46% at 50% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 72%),
       linear-gradient(
         150deg,
-        rgba(255, 255, 255, 0.10) 0%,
-        rgba(18, 56, 94, 0.16) 40%,
-        rgba(7, 22, 44, 0.24) 100%
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(13, 25, 42, 0.24) 40%,
+        rgba(6, 14, 26, 0.34) 100%
       );
   }
 
   body.job-board-theme::before {
-    filter: brightness(1.34) contrast(1.08) saturate(1.28);
+    filter: brightness(0.92) contrast(1.05) saturate(0.82) hue-rotate(-6deg);
   }
 
   body.job-board-theme::after {
     background:
-      radial-gradient(ellipse 48% 36% at 50% 2%, rgba(56, 189, 248, 0.36) 0%, rgba(14, 116, 204, 0.14) 48%, transparent 78%),
-      radial-gradient(ellipse 58% 24% at 22% 34%, rgba(6, 182, 212, 0.26) 0%, rgba(14, 116, 184, 0.08) 52%, transparent 76%),
-      radial-gradient(ellipse 56% 26% at 78% 58%, rgba(56, 189, 248, 0.24) 0%, rgba(29, 78, 216, 0.08) 50%, transparent 76%),
-      radial-gradient(ellipse 48% 28% at 28% 84%, rgba(20, 184, 166, 0.18) 0%, transparent 72%);
+      radial-gradient(ellipse 50% 56% at 50% 45%, rgba(4, 11, 22, 0.46) 0%, rgba(4, 11, 22, 0.20) 48%, transparent 78%),
+      radial-gradient(ellipse 58% 26% at 18% 26%, rgba(36, 138, 168, 0.13) 0%, transparent 72%),
+      radial-gradient(ellipse 54% 28% at 82% 64%, rgba(42, 118, 162, 0.12) 0%, transparent 72%),
+      radial-gradient(ellipse 48% 28% at 26% 84%, rgba(24, 132, 138, 0.10) 0%, transparent 70%);
     opacity: 1;
   }
 
@@ -506,11 +506,11 @@ All colors MUST be HSL.
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Portaled dialogs/popovers sit over page text, so use stronger frost blur while staying glassy */
+  /* Portaled dialogs/popovers sit over page text, so use stronger smoked slate frost while staying glassy */
   [data-radix-portal] .volumetric-glass {
-    background: linear-gradient(150deg, rgba(14, 40, 68, 0.66) 0%, rgba(7, 20, 38, 0.76) 100%);
-    backdrop-filter: blur(26px) saturate(180%);
-    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    background: linear-gradient(150deg, rgba(14, 28, 48, 0.74) 0%, rgba(7, 16, 30, 0.84) 100%);
+    backdrop-filter: blur(26px) saturate(115%) brightness(0.90);
+    -webkit-backdrop-filter: blur(26px) saturate(115%) brightness(0.90);
   }
 
   /* Desktop-only hover effects */
@@ -587,21 +587,21 @@ All colors MUST be HSL.
     }
   }
 
-  /* Clear frosted liquid glass button (like Image 1 icon tile) */
+  /* Clear frosted smoked crystal button */
   .volumetric-glass-button {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(20, 60, 98, 0.18) 50%,
-      rgba(8, 26, 48, 0.28) 100%
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(13, 25, 42, 0.24) 50%,
+      rgba(6, 14, 26, 0.34) 100%
     );
-    backdrop-filter: blur(12px) saturate(175%);
-    -webkit-backdrop-filter: blur(12px) saturate(175%);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(12px) saturate(112%) brightness(0.90);
+    -webkit-backdrop-filter: blur(12px) saturate(112%) brightness(0.90);
+    border: 1px solid rgba(255, 255, 255, 0.26);
     box-shadow:
       0 8px 20px -6px rgba(0, 4, 14, 0.48),
-      inset 0 1.5px 0.5px rgba(255, 255, 255, 0.48),
-      inset 0 -1px 0.5px rgba(125, 211, 252, 0.18);
+      inset 0 1.5px 0.5px rgba(255, 255, 255, 0.46),
+      inset 0 -1px 0.5px rgba(186, 224, 242, 0.16);
     position: relative;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -611,7 +611,7 @@ All colors MUST be HSL.
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 55%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, transparent 55%);
     pointer-events: none;
     z-index: 1;
   }
@@ -630,26 +630,26 @@ All colors MUST be HSL.
       transform: translateY(-1.5px);
       background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(28, 82, 130, 0.28) 50%,
-        rgba(12, 38, 68, 0.38) 100%
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(18, 36, 58, 0.32) 50%,
+        rgba(9, 20, 36, 0.42) 100%
       );
-      border-color: rgba(186, 230, 253, 0.6);
+      border-color: rgba(205, 235, 248, 0.55);
       box-shadow:
         0 12px 26px -6px rgba(0, 4, 14, 0.56),
-        0 0 18px rgba(56, 189, 248, 0.24),
-        inset 0 1.5px 0.5px rgba(255, 255, 255, 0.62);
+        0 0 16px rgba(186, 224, 242, 0.18),
+        inset 0 1.5px 0.5px rgba(255, 255, 255, 0.58);
     }
   }
 
   .volumetric-glass-active {
-    background: linear-gradient(145deg, rgba(56, 189, 248, 0.26) 0%, rgba(14, 116, 184, 0.34) 100%);
-    backdrop-filter: blur(12px) saturate(180%);
-    -webkit-backdrop-filter: blur(12px) saturate(180%);
-    border: 1px solid rgba(186, 230, 253, 0.65);
+    background: linear-gradient(145deg, rgba(38, 126, 168, 0.24) 0%, rgba(12, 58, 92, 0.34) 100%);
+    backdrop-filter: blur(12px) saturate(118%) brightness(0.92);
+    -webkit-backdrop-filter: blur(12px) saturate(118%) brightness(0.92);
+    border: 1px solid rgba(186, 230, 253, 0.58);
     box-shadow:
-      0 8px 22px -4px rgba(14, 165, 233, 0.3),
-      inset 0 1.5px 0.5px rgba(255, 255, 255, 0.55);
+      0 8px 22px -4px rgba(14, 116, 168, 0.24),
+      inset 0 1.5px 0.5px rgba(255, 255, 255, 0.52);
     position: relative;
   }
 
@@ -658,7 +658,7 @@ All colors MUST be HSL.
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 60%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
     pointer-events: none;
     z-index: 1;
   }
@@ -673,13 +673,13 @@ All colors MUST be HSL.
   }
 
   .frosted-glass-subtle {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 42, 72, 0.18) 100%);
-    backdrop-filter: blur(12px) saturate(170%);
-    -webkit-backdrop-filter: blur(12px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(11, 22, 38, 0.22) 100%);
+    backdrop-filter: blur(12px) saturate(112%) brightness(0.90);
+    -webkit-backdrop-filter: blur(12px) saturate(112%) brightness(0.90);
+    border: 1px solid rgba(255, 255, 255, 0.20);
     box-shadow:
       0 8px 20px -6px rgba(0, 4, 14, 0.42),
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.38);
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.36);
     position: relative;
   }
 
@@ -1204,21 +1204,21 @@ All colors MUST be HSL.
   justify-content: center;
   background: linear-gradient(
     145deg,
-    rgba(56, 189, 248, 0.32) 0%,
-    rgba(14, 116, 184, 0.42) 50%,
-    rgba(7, 74, 124, 0.52) 100%
+    rgba(56, 189, 248, 0.24) 0%,
+    rgba(14, 102, 164, 0.36) 50%,
+    rgba(8, 58, 102, 0.48) 100%
   ) !important;
-  backdrop-filter: blur(12px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(180%) !important;
-  border: 1px solid rgba(186, 230, 253, 0.58) !important;
+  backdrop-filter: blur(12px) saturate(122%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(122%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.52) !important;
   border-radius: 10px !important;
   color: #f8fafc !important;
   font-weight: 700;
   letter-spacing: 0.01em;
   box-shadow:
-    0 10px 26px -6px rgba(14, 165, 233, 0.38),
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.62),
-    inset 0 -1px 0.5px rgba(125, 211, 252, 0.28) !important;
+    0 10px 26px -6px rgba(14, 132, 198, 0.30),
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.56),
+    inset 0 -1px 0.5px rgba(125, 211, 252, 0.24) !important;
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, border-color 0.18s ease;
 }
 
@@ -1239,21 +1239,21 @@ All colors MUST be HSL.
 .highlight-glow-button:hover,
 .header-workshop-pill:hover {
   transform: translateY(-1.5px);
-  filter: brightness(1.1);
-  border-color: rgba(224, 242, 254, 0.82) !important;
+  filter: brightness(1.08);
+  border-color: rgba(224, 242, 254, 0.78) !important;
   color: #ffffff !important;
   box-shadow:
-    0 14px 32px -6px rgba(14, 165, 233, 0.48),
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.75),
-    inset 0 -1px 0.5px rgba(125, 211, 252, 0.35) !important;
+    0 14px 32px -6px rgba(14, 132, 198, 0.40),
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0.5px rgba(125, 211, 252, 0.3) !important;
 }
 
 .gold-glow-border {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(12, 36, 64, 0.32) 100%);
-  backdrop-filter: blur(12px) saturate(175%);
-  -webkit-backdrop-filter: blur(12px) saturate(175%);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(12, 26, 46, 0.30) 100%);
+  backdrop-filter: blur(12px) saturate(115%);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
   border-radius: 10px;
   border: 1px solid rgba(242, 201, 76, 0.55);
   box-shadow:
@@ -1299,26 +1299,26 @@ All colors MUST be HSL.
   }
 }
 
-/* Hero CTA Card: Top-lit see-through sapphire liquid glass sub-card (inspired by Image 3) */
+/* Hero CTA Card: Top-lit see-through smoked crystal liquid glass sub-card */
 .hero-card-beam {
   position: relative !important;
   border-radius: 16px !important;
   background:
-    radial-gradient(85% 60% at 50% 0%, rgba(56, 189, 248, 0.24) 0%, transparent 72%),
+    radial-gradient(85% 60% at 50% 0%, rgba(205, 235, 248, 0.09) 0%, transparent 72%),
     linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.11) 0%,
-      rgba(8, 26, 50, 0.26) 45%,
-      rgba(3, 11, 24, 0.36) 100%
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(10, 22, 38, 0.28) 45%,
+      rgba(5, 12, 24, 0.38) 100%
     ) !important;
-  backdrop-filter: blur(14px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
-  border: 1px solid rgba(186, 230, 253, 0.4) !important;
+  backdrop-filter: blur(15px) saturate(112%) brightness(0.88) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(112%) brightness(0.88) !important;
+  border: 1px solid rgba(205, 235, 248, 0.36) !important;
   box-shadow:
     0 18px 42px -10px rgba(0, 4, 14, 0.62),
-    0 0 28px -6px rgba(56, 189, 248, 0.22),
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.58),
-    inset 0 -1px 0.5px rgba(125, 211, 252, 0.26) !important;
+    0 0 24px -6px rgba(186, 224, 242, 0.14),
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.54),
+    inset 0 -1px 0.5px rgba(186, 224, 242, 0.2) !important;
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
