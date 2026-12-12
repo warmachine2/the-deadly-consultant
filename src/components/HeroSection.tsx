@@ -32,7 +32,7 @@ const HeroSection = () => {
         </p>
 
         {/* Gift strip */}
-        <div className="w-full max-w-2xl mt-2 rounded-xl border border-sky-300/25 bg-[#0d233a]/70 px-3.5 py-3.5 sm:px-5 md:px-6 md:py-4 flex flex-row items-center justify-between gap-3 sm:gap-4 shadow-sm">
+        <div className="liquid-glass-subcard w-full max-w-2xl mt-2 rounded-xl px-3.5 py-3.5 sm:px-5 md:px-6 md:py-4 flex flex-row items-center justify-between gap-3 sm:gap-4">
           <div className="min-w-0 flex-1">
             <p className="text-xs sm:text-sm md:text-base font-bold text-[#F2C94C]">
               Open PM Consulting Contracts
@@ -120,12 +120,6 @@ const HeroSection = () => {
           <Link
             to="/free-workshop"
             className="hero-card-beam group flex flex-col justify-center gap-2.5 px-5 py-6 md:px-7 md:py-7 text-center items-center cursor-pointer w-full"
-            style={{
-              background:
-                "linear-gradient(145deg, rgba(17, 44, 73, 0.86) 0%, rgba(11, 30, 52, 0.92) 100%)",
-              backdropFilter: "blur(14px) saturate(145%)",
-              WebkitBackdropFilter: "blur(14px) saturate(145%)",
-            }}
           >
             <span className="inline-flex items-center gap-2 text-lg sm:text-xl md:text-2xl font-bold text-[#F2C94C] group-hover:brightness-110 transition-all">
               Reserve My Free Workshop Spot

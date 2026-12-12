@@ -140,7 +140,7 @@ const AreYouReadyToPivotPage = () => {
 
       <div className="relative z-10 flex flex-col items-center gap-6 md:gap-8">
         {/* Eyebrow badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#0d233a]/75 border border-sky-300/30 text-[#F2C94C] font-semibold text-xs md:text-sm tracking-wider">
+        <div className="liquid-glass-subcard inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-[#F2C94C] font-semibold text-xs md:text-sm tracking-wider">
           <Sparkles className="w-4 h-4 md:w-5 md:h-5" />
           <span>FREE 3-MINUTE PM CONSULTING READINESS AUDIT</span>
         </div>
@@ -162,7 +162,7 @@ const AreYouReadyToPivotPage = () => {
           {LANDING_CHECKMARKS.map((checkmark) => (
             <li
               key={checkmark}
-              className="flex items-start gap-3 rounded-xl border border-sky-200/20 bg-[#0d233a]/65 px-5 py-4"
+              className="liquid-glass-subcard flex items-start gap-3 rounded-xl px-5 py-4"
             >
               <CheckCircle2 className="w-5 h-5 md:w-6 md:h-6 text-[#F2C94C] flex-shrink-0 mt-0.5" />
               <span className="text-base md:text-lg text-white font-medium">{checkmark}</span>

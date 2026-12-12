@@ -62,7 +62,7 @@ const AcademyBannerCard = ({ className }: AcademyBannerCardProps) => {
       </div>
 
       {/* Footer strip */}
-      <div className="px-4 py-3 md:px-7 md:py-3.5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 bg-black/25">
+      <div className="px-4 py-3 md:px-7 md:py-3.5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#041022]/25 backdrop-blur-md">
         <p className="text-sm sm:text-base lg:text-[17px] text-slate-100/95 font-medium text-center sm:text-left">
           Ready to pivot into $10k-$18k/mo Data &amp; AI Orchestration PM contracts?
         </p>

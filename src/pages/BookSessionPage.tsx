@@ -106,7 +106,7 @@ const BookSessionPage = () => {
         <div className="max-w-2xl mx-auto">
           <div className="volumetric-glass rounded-2xl p-6 sm:p-9 md:p-12">
             <div className="flex justify-center mb-4">
-              <span className="inline-flex items-center gap-2 rounded-lg border border-sky-300/30 bg-[#0d233a]/70 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-sky-200">
+              <span className="liquid-glass-subcard inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-sky-200">
                 <CalendarCheck className="w-4 h-4 text-[#F2C94C]" />
                 1-on-1 Experience Diagnostic
               </span>

@@ -57,7 +57,7 @@ const BlogCard = ({ post, onClick, className }: BlogCardProps) => {
             {post.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag.name}
-                className="rounded-md border border-sky-200/20 bg-[#0d233a]/65 px-2.5 py-1 text-xs font-medium text-sky-100/90"
+                className="rounded-md border border-white/25 bg-white/[0.08] backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] px-2.5 py-1 text-xs font-medium text-sky-100/95"
               >
                 {tag.name}
               </span>

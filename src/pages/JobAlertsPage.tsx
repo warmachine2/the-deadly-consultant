@@ -1738,7 +1738,7 @@ const JobAlertsPage: React.FC = () => {
               placeholder="Search by Role, Duties, or Company..." 
               value={searchQuery} 
               onChange={e => setSearchQuery(e.target.value)} 
-              className="w-full pl-12 pr-4 py-3.5 rounded-[10px] bg-[#0d2238]/80 border border-sky-200/25 text-white placeholder:text-slate-300/55 focus:outline-none focus:border-sky-400/80 focus:ring-2 focus:ring-sky-400/25 transition-colors text-base shadow-[inset_0_1px_2px_rgba(0,0,0,0.22)]" 
+              className="w-full pl-12 pr-4 py-3.5 rounded-[10px] bg-[#041022]/40 backdrop-blur-md border border-white/25 text-white placeholder:text-slate-300/60 focus:outline-none focus:bg-[#071a33]/55 focus:border-sky-300/80 focus:ring-2 focus:ring-sky-400/25 transition-colors text-base shadow-[inset_0_2px_6px_rgba(0,0,0,0.42),0_1px_0_rgba(255,255,255,0.16)]" 
             />
           </div>
 

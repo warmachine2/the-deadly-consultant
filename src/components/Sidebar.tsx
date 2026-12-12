@@ -97,7 +97,7 @@ const Sidebar = ({ isOpen, onClose, selectedTags, onTagToggle, availableTags }: 
         <Calendar className="w-4 h-4 text-white shrink-0" />
         <span className="text-sm font-bold text-white">Free 10-Min $10k/mo Path Call</span>
       </a>
-      <div className="mt-3 px-3 py-2.5 rounded-lg border border-sky-300/20 bg-[#0d233a]/65">
+      <div className="liquid-glass-subcard mt-3 px-3 py-2.5 rounded-lg">
         <p className="text-[11.5px] text-slate-200/90 leading-snug text-center">
           Map your career pivot and discover if my 90-Day PM Accelerator can help you land these roles
         </p>
@@ -121,7 +121,7 @@ const Sidebar = ({ isOpen, onClose, selectedTags, onTagToggle, availableTags }: 
           ${
             isOpen
               ? isMobile
-                ? "fixed inset-0 z-50 h-[100dvh] bg-[#0c2036]/96 backdrop-blur-md p-6 pb-16 translate-x-0"
+                ? "fixed inset-0 z-50 h-[100dvh] bg-[#07182c]/78 backdrop-blur-2xl p-6 pb-16 translate-x-0"
                 : "volumetric-glass p-6 z-40 md:top-20 max-h-[calc(100vh-5rem)] h-fit translate-x-0"
               : isMobile
                 ? "fixed -translate-x-full hidden"

@@ -376,13 +376,13 @@ const QuizzesPage = () => {
                       </h2>
 
                       <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm">
-                        <div className="rounded-xl border border-sky-200/20 bg-[#0d233a]/70 px-3 py-2.5">
+                        <div className="liquid-glass-subcard rounded-xl px-3 py-2.5">
                           <p className="text-slate-300/75 text-xs">Questions Drawn</p>
                           <p className="font-bold text-white mt-0.5">
                             {bank.questionsPerAttempt} of {bank.totalPoolSize} Pool
                           </p>
                         </div>
-                        <div className="rounded-xl border border-[#F2C94C]/35 bg-[#0d233a]/70 px-3 py-2.5">
+                        <div className="liquid-glass-subcard rounded-xl border-[#F2C94C]/35 px-3 py-2.5">
                           <p className="text-slate-300/75 text-xs">Mastery Bar</p>
                           <p className="font-bold text-[#F2C94C] mt-0.5">
                             {bank.masteryThresholdPercent}% ({requiredToPass}/
@@ -604,7 +604,7 @@ const QuizzesPage = () => {
                     idx === currentQuestion.correctOptionIndex;
 
                   let cardClasses =
-                    "border-sky-200/20 bg-[#0d233a]/65 hover:bg-[#143352]/80 hover:border-sky-300/45 text-white";
+                    "border-white/20 bg-white/[0.06] backdrop-blur-sm hover:bg-white/[0.12] hover:border-sky-200/45 text-white";
                   let badgeClasses =
                     "border-white/30 bg-white/10 text-white";
 

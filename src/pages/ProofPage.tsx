@@ -73,7 +73,7 @@ const ProofPage = () => {
                 {chips.map((c) => (
                   <span
                     key={c}
-                    className="text-xs text-sky-100 px-3 py-1 rounded-md border border-sky-300/35 bg-[#0d233a]/70 font-medium"
+                    className="text-xs text-sky-100 px-3 py-1 rounded-md border border-white/25 bg-white/[0.08] backdrop-blur-sm font-medium"
                   >
                     {c}
                   </span>
@@ -113,7 +113,7 @@ const ProofPage = () => {
                 {shivaChips.map((chip) => (
                   <span
                     key={chip}
-                    className="text-xs text-sky-100 px-3 py-1 rounded-md border border-sky-300/35 bg-[#0d233a]/70 font-medium"
+                    className="text-xs text-sky-100 px-3 py-1 rounded-md border border-white/25 bg-white/[0.08] backdrop-blur-sm font-medium"
                   >
                     {chip}
                   </span>

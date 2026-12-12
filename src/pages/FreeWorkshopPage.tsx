@@ -130,7 +130,7 @@ const CountdownCard = () => {
   ];
 
   return (
-    <div className="rounded-xl border border-sky-200/25 bg-[#0d233a]/65 p-5 sm:p-6 mb-8 text-center">
+    <div className="liquid-glass-subcard rounded-xl p-5 sm:p-6 mb-8 text-center">
       <span className="inline-block text-xs md:text-sm font-bold tracking-widest mb-2 text-[#F2C94C]">
         NEXT LIVE SESSION
       </span>
@@ -142,7 +142,7 @@ const CountdownCard = () => {
         {units.map(([label, value]) => (
           <div
             key={label}
-            className="rounded-lg px-2 py-3 border border-sky-300/30 bg-[#122e4b]/80 shadow-inner"
+            className="rounded-lg px-2 py-3 border border-white/25 bg-white/[0.08] backdrop-blur-sm shadow-[inset_0_1.5px_0.5px_rgba(255,255,255,0.42),0_8px_18px_-6px_rgba(0,0,0,0.45)]"
           >
             <div className="text-2xl md:text-3xl font-bold text-[#F2C94C]">
               {String(value).padStart(2, "0")}
@@ -350,7 +350,7 @@ const FreeWorkshopPage = () => {
                             <label
                               key={option}
                               htmlFor={option}
-                              className="flex items-start gap-3 p-3.5 rounded-[10px] border border-sky-200/20 bg-[#0d2238]/65 cursor-pointer transition-colors hover:bg-[#13304d]/80 hover:border-sky-300/40 has-[:checked]:border-[#F2C94C]/70 has-[:checked]:bg-[#17395b]/85"
+                              className="flex items-start gap-3 p-3.5 rounded-[10px] border border-white/20 bg-white/[0.06] backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] cursor-pointer transition-colors hover:bg-white/[0.12] hover:border-sky-200/40 has-[:checked]:border-[#F2C94C]/75 has-[:checked]:bg-sky-400/[0.16]"
                             >
                               <RadioGroupItem
                                 value={option}
