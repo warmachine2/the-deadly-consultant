@@ -156,25 +156,31 @@ const JobBoardUnlockModal = () => {
           type="button"
           onClick={handleDismiss}
           aria-label="Close modal"
-          className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/85 transition-colors cursor-pointer"
+          className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-20 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/85 transition-colors cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <div className="w-full bg-[#091526]">
+        <div className="w-full bg-[#071936]">
           <img
             src="/images/job-board-modal-desktop.png"
             alt="Get Instant Free Access to the PM Contract Pipeline - 19+ sources"
             className="hidden sm:block w-full h-auto object-cover"
           />
-          <img
-            src="/images/job-board-modal-mobile.jpg"
-            alt="Get Instant Free Access to the PM Contract Pipeline - 19+ sources"
-            className="block sm:hidden w-full h-auto object-cover"
-          />
+          <div
+            className="relative block sm:hidden w-full overflow-hidden bg-[#071936]"
+            style={{ aspectRatio: "1.13 / 1" }}
+          >
+            <img
+              src="/images/job-board-modal-mobile.jpg"
+              alt="Get Instant Free Access to the PM Contract Pipeline - 19+ sources"
+              className="absolute bottom-0 left-1/2 max-w-none h-auto select-none pointer-events-none"
+              style={{ width: "186%", transform: "translateX(-48.36%)" }}
+            />
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="p-5 sm:p-7 space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="p-4 sm:p-7 space-y-3 sm:space-y-4">
           {errorMessage && (
             <div
               role="alert"
@@ -207,7 +213,7 @@ const JobBoardUnlockModal = () => {
               disabled={isSubmitting}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full border border-gray-300 bg-white px-4 py-3 text-base font-semibold text-gray-800 placeholder:text-gray-400 focus:border-black focus:outline-none rounded-md"
+              className="w-full border border-gray-300 bg-white px-4 py-2.5 sm:py-3 text-base font-semibold text-gray-800 placeholder:text-gray-400 focus:border-black focus:outline-none rounded-md"
             />
           </div>
 
@@ -222,13 +228,13 @@ const JobBoardUnlockModal = () => {
               disabled={isSubmitting}
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
-              className="w-full border border-gray-300 bg-white px-4 py-3 text-base font-semibold text-gray-800 placeholder:text-gray-400 focus:border-black focus:outline-none rounded-md"
+              className="w-full border border-gray-300 bg-white px-4 py-2.5 sm:py-3 text-base font-semibold text-gray-800 placeholder:text-gray-400 focus:border-black focus:outline-none rounded-md"
             />
           </div>
 
           <label
             htmlFor="founding-scholarship-optin"
-            className={`flex items-start gap-3 rounded-xl border-2 p-3.5 sm:p-4 cursor-pointer transition-colors ${
+            className={`flex items-start gap-3 rounded-xl border-2 p-3 sm:p-4 cursor-pointer transition-colors ${
               foundingScholarship
                 ? "border-amber-400 bg-amber-50/90"
                 : "border-gray-200 bg-gray-50 hover:border-amber-300"
