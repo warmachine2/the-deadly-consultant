@@ -24,7 +24,7 @@ All colors MUST be HSL.
     --academy-navy-light: 209 63% 25%;
     --academy-ink: 210 78% 10%;
     --academy-cyan: 188 100% 65%;
-    --academy-gold: 49.29461 97.57085% 48.43137%;
+    --academy-gold: 46 96% 62%;
     --academy-check: 145 55% 43%;
     --academy-band: linear-gradient(90deg, hsl(210.38961 63.63636% 23.72549%) 0%, hsl(210.47619 64.94845% 19.01961%) 45%, hsl(211.25 66.66667% 14.11765%) 100%);
     --academy-badge-shadow: 0 0 0 4px hsl(var(--academy-paper)), 0 0 0 7px hsl(var(--academy-cyan) / .65), 0 0 24px hsl(var(--academy-cyan) / .8), inset 0 0 24px hsl(var(--academy-ink) / .7);
@@ -209,6 +209,44 @@ All colors MUST be HSL.
   }
 }
 
+/* Global executive navigation bar surface & controls */
+.topnav-surface {
+  background: linear-gradient(180deg, rgba(10, 22, 46, 0.96) 0%, rgba(7, 16, 36, 0.94) 100%);
+  border-bottom: 1px solid rgba(148, 184, 228, 0.16);
+  box-shadow: 0 4px 20px rgba(2, 6, 16, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.topnav-nav-link,
+.topnav-menu-btn {
+  border-radius: 7px;
+}
+.topnav-contracts-btn {
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 7px;
+  color: #f0f9ff;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.topnav-contracts-btn:hover {
+  background: rgba(14, 165, 233, 0.22);
+  border-color: rgba(103, 232, 249, 0.75);
+  transform: translateY(-0.5px);
+}
+.topnav-primary-cta {
+  background: linear-gradient(135deg, #f2c94c 0%, #d99b26 100%);
+  color: #071226;
+  border: 1px solid rgba(255, 236, 173, 0.55);
+  border-radius: 7px;
+  box-shadow: 0 2px 10px rgba(217, 155, 38, 0.25);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.topnav-primary-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(242, 201, 76, 0.36);
+}
+
 /* Academy artwork responds only to its available container width. */
 .academy-banner-container {
   container: academy-banner / inline-size;
@@ -221,7 +259,7 @@ All colors MUST be HSL.
   display: grid;
   justify-items: center;
   gap: 0;
-  padding: 16px 0 0;
+  padding: 18px 0 0;
   background-color: hsl(var(--academy-paper));
   background-image:
     linear-gradient(90deg, hsl(var(--academy-grid) / .4) 1px, transparent 1px),
@@ -233,25 +271,25 @@ All colors MUST be HSL.
   display: block;
   position: relative;
   z-index: 2;
-  width: clamp(175px, 52cqw, 220px);
+  width: clamp(190px, 56cqw, 250px);
   height: auto;
   aspect-ratio: 986 / 1026;
   object-fit: contain;
   align-self: center;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .academy-banner-content {
   position: relative;
   z-index: 1;
   min-width: 0;
   width: 100%;
-  padding: 22px 18px;
+  padding: 26px 20px;
   background: var(--academy-band);
 }
 .academy-banner-header { text-align: center; }
 .academy-banner-title {
   color: hsl(var(--article-body));
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0;
@@ -259,54 +297,65 @@ All colors MUST be HSL.
   margin: 0;
 }
 .academy-banner-subtitle {
-  margin-top: 10px;
+  margin-top: 12px;
   color: hsl(var(--academy-gold));
-  font-size: 14px;
+  font-size: 16.5px;
   font-weight: 700;
   line-height: 1.4;
 }
-.academy-banner-benefits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 20px; }
-.academy-banner-benefit { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.academy-banner-benefits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 22px; }
+.academy-banner-benefit { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 .academy-banner-check {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 20px;
+  width: 24px;
   aspect-ratio: 1;
   border-radius: 50%;
   background: hsl(var(--academy-check));
   box-shadow: 0 0 10px hsl(var(--academy-check) / .65);
+  margin-top: 2px;
 }
-.academy-banner-check svg { width: 75%; height: 75%; stroke-width: 3; }
+.academy-banner-check svg { width: 70%; height: 70%; stroke-width: 3; }
 .academy-banner-benefit-copy { min-width: 0; }
-.academy-banner-benefit-title { color: hsl(var(--academy-gold)); font-size: 15px; font-weight: 700; line-height: 1.35; }
-.academy-banner-benefit-description { margin-top: 6px; font-size: 13px; line-height: 1.5; }
-.academy-banner-booking,
+.academy-banner-benefit-title { color: hsl(var(--academy-gold)); font-size: 17px; font-weight: 700; line-height: 1.32; }
+.academy-banner-benefit-description { margin-top: 6px; font-size: 15px; line-height: 1.5; color: rgba(241, 245, 249, 0.94); }
+.academy-banner-booking {
+  background: linear-gradient(135deg, #f2c94c 0%, #d99b26 100%);
+  color: #071226;
+  border: 1px solid rgba(255, 236, 173, 0.5);
+  border-radius: 7px;
+  box-shadow: 0 2px 10px rgba(217, 155, 38, 0.25);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
 .academy-banner-booking:hover {
-  background: hsl(var(--academy-gold));
-  color: hsl(var(--academy-ink));
-  border: 0;
+  background: linear-gradient(135deg, #f2c94c 0%, #d99b26 100%);
+  color: #071226;
+  border-color: rgba(255, 236, 173, 0.75);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(242, 201, 76, 0.35);
 }
 @container academy-banner (min-width: 480px) and (max-width: 767.99px) {
   .academy-banner-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @container academy-banner (min-width: 768px) {
   .academy-banner-artwork {
-    --badge-w: clamp(142px, 15.2cqw, 204px);
-    --badge-ml: clamp(12px, 2cqw, 36px);
+    --badge-w: clamp(175px, 16.5cqw, 238px);
+    --badge-ml: clamp(16px, 2.2cqw, 40px);
     grid-template-columns: calc(var(--badge-w) + var(--badge-ml)) minmax(0, 1fr);
     /* Reserve the natural image height before applying the 4px height guard. */
     grid-template-rows: minmax(calc(var(--badge-w) * 1026 / 986 + 4px), auto);
     align-items: center;
-    min-height: clamp(192px, 17.5cqw, 238px);
+    min-height: clamp(240px, 21cqw, 290px);
     height: auto;
-    padding: clamp(10px, 1cqw, 14px) 0;
+    padding: clamp(12px, 1.2cqw, 18px) 0;
     background-size: 20px 20px, 20px 20px, 100% 100%;
   }
   .academy-banner-artwork::before {
     content: "";
     position: absolute;
-    inset: clamp(10px, 1cqw, 14px) 0 clamp(10px, 1cqw, 14px) calc(var(--badge-ml) + var(--badge-w) * 0.55);
+    inset: clamp(12px, 1.2cqw, 18px) 0 clamp(12px, 1.2cqw, 18px) calc(var(--badge-ml) + var(--badge-w) * 0.55);
     background: var(--academy-band);
   }
   .academy-banner-badge {
@@ -316,14 +365,20 @@ All colors MUST be HSL.
     margin-left: var(--badge-ml);
     margin-bottom: 0;
   }
-  .academy-banner-content { padding: 8px clamp(16px, 2cqw, 32px) 8px clamp(16px, 2cqw, 28px); background: none; }
-  .academy-banner-title { font-size: clamp(15px, 2cqw, 30px); }
-  .academy-banner-subtitle { font-size: clamp(11px, 1.12cqw, 16.5px); margin-top: clamp(6px, .6cqw, 10px); }
-  .academy-banner-benefits { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.1cqw, 18px); margin-top: clamp(12px, 1.4cqw, 20px); }
-  .academy-banner-benefit { gap: clamp(5px, .5cqw, 8px); }
-  .academy-banner-check { width: clamp(14px, 1.25cqw, 20px); }
-  .academy-banner-benefit-title { font-size: clamp(10.5px, .98cqw, 14px); }
-  .academy-banner-benefit-description { font-size: clamp(9.5px, .85cqw, 12.5px); margin-top: 5px; line-height: 1.4; }
+  .academy-banner-content { padding: clamp(12px, 1.2cqw, 18px) clamp(20px, 2.4cqw, 38px) clamp(12px, 1.2cqw, 18px) clamp(18px, 2.2cqw, 34px); background: none; }
+  .academy-banner-title { font-size: clamp(22px, 2.45cqw, 36px); line-height: 1.15; }
+  .academy-banner-subtitle { font-size: clamp(15px, 1.35cqw, 20px); margin-top: clamp(8px, .7cqw, 12px); }
+  .academy-banner-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8cqw, 24px); margin-top: clamp(16px, 1.8cqw, 24px); }
+  .academy-banner-benefit { gap: clamp(8px, .7cqw, 12px); }
+  .academy-banner-check { width: clamp(18px, 1.5cqw, 24px); margin-top: 2px; }
+  .academy-banner-benefit-title { font-size: clamp(14.5px, 1.25cqw, 18px); line-height: 1.32; }
+  .academy-banner-benefit-description { font-size: clamp(13px, 1.08cqw, 15.5px); margin-top: 5px; line-height: 1.45; }
+}
+@container academy-banner (min-width: 1080px) {
+  .academy-banner-benefits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.4cqw, 22px);
+  }
 }
 
 @layer utilities {
