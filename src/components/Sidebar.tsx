@@ -18,13 +18,14 @@ const Sidebar = ({ isOpen, onClose, selectedTags, onTagToggle, availableTags }: 
 
   const visibleTags = availableTags.filter((t) => {
     const normalized = t.trim().toLowerCase();
-    return normalized !== "#featured-static" &&
+    return (
+      normalized !== "#featured-static" &&
       normalized !== "featured-static" &&
       normalized !== "#no-hero" &&
-      normalized !== "no-hero";
+      normalized !== "no-hero"
+    );
   });
 
-  // Mobile: every open starts at the top of the drawer with the tag pills already visible.
   useEffect(() => {
     if (!isOpen || !isMobile) return;
     sidebarRef.current?.scrollTo({ top: 0, behavior: "instant" });
@@ -46,7 +47,7 @@ const Sidebar = ({ isOpen, onClose, selectedTags, onTagToggle, availableTags }: 
 
   const filterTitle = (extraClass: string) => (
     <h2
-      className={`text-lg font-bold text-white tracking-wide drop-shadow-[0_0_10px_rgba(59,130,246,0.5)] hover:text-[#F4C903] transition-colors cursor-default ${extraClass}`}
+      className={`text-lg font-bold text-white tracking-wide hover:text-[#F2C94C] transition-colors cursor-default ${extraClass}`}
     >
       Filter by Tags
     </h2>
@@ -56,30 +57,27 @@ const Sidebar = ({ isOpen, onClose, selectedTags, onTagToggle, availableTags }: 
     <div>
       <button
         onClick={() => setShowTags(!showTags)}
-        className="flex items-center justify-between w-full mb-3 text-sm font-bold text-white tracking-wide drop-shadow-[0_0_8px_rgba(59,130,246,0.4)] hover:text-[#F4C903] transition-colors"
+        className="flex items-center justify-between w-full mb-3 text-sm font-bold text-slate-100 tracking-wide hover:text-[#F2C94C] transition-colors"
       >
         Tags
         <ChevronDown
-          className={`w-4 h-4 transition-transform text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.6)] ${
-            showTags ? "rotate-180" : ""
-          }`}
+          className={`w-4 h-4 transition-transform text-sky-300 ${showTags ? "rotate-180" : ""}`}
         />
       </button>
       {showTags && (
         <div className="flex flex-wrap gap-2">
           {visibleTags.length === 0 ? (
-            <p className="text-white/60 text-sm">No tags available</p>
+            <p className="text-slate-300/70 text-sm">No tags available</p>
           ) : (
             visibleTags.map((tag) => (
               <button
                 key={tag}
                 onClick={() => onTagToggle(tag)}
-                className={`
-                  px-4 py-3 rounded-2xl text-xs font-medium italic transition-all
-                  ${selectedTags.includes(tag)
-                    ? "volumetric-glass-active text-[#F4C903] font-bold"
-                    : "volumetric-glass-button text-white/80 hover:text-[#F4C903] hover:font-bold"}
-                `}
+                className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                  selectedTags.includes(tag)
+                    ? "volumetric-glass-active text-sky-200 font-bold"
+                    : "volumetric-glass-button text-slate-200 hover:text-white"
+                }`}
               >
                 {tag}
               </button>
@@ -94,19 +92,13 @@ const Sidebar = ({ isOpen, onClose, selectedTags, onTagToggle, availableTags }: 
     <>
       <a
         href="/book-session"
-        className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-md text-center transition-all duration-300 desktop-hover-scale-103 active:scale-[0.98]"
-        style={{
-          background: "linear-gradient(135deg, #0562AD 0%, #0478c8 100%)",
-          boxShadow: "0 0 20px rgba(5, 98, 173, 0.5), 0 4px 12px rgba(5, 98, 173, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2)",
-        }}
+        className="btn-executive-cyan flex items-center justify-center gap-2 w-full px-4 py-3 text-center"
       >
-        <Calendar className="w-5 h-5 text-white" />
-        <span className="text-sm font-bold text-white">
-          Free 10-Min $10k/mo Path Call
-        </span>
+        <Calendar className="w-4 h-4 text-white shrink-0" />
+        <span className="text-sm font-bold text-white">Free 10-Min $10k/mo Path Call</span>
       </a>
-      <div className="mt-3 px-2 py-2 rounded-md" style={{ background: "rgba(0, 0, 0, 0.4)" }}>
-        <p className="text-[11px] text-[#F4C903] leading-tight text-center">
+      <div className="mt-3 px-3 py-2.5 rounded-lg border border-sky-300/20 bg-[#0d233a]/65">
+        <p className="text-[11.5px] text-slate-200/90 leading-snug text-center">
           Map your career pivot and discover if my 90-Day PM Accelerator can help you land these roles
         </p>
       </div>
@@ -129,7 +121,7 @@ const Sidebar = ({ isOpen, onClose, selectedTags, onTagToggle, availableTags }: 
           ${
             isOpen
               ? isMobile
-                ? "fixed inset-0 z-50 h-[100dvh] bg-background/95 backdrop-blur-md p-6 pb-16 translate-x-0"
+                ? "fixed inset-0 z-50 h-[100dvh] bg-[#0c2036]/96 backdrop-blur-md p-6 pb-16 translate-x-0"
                 : "volumetric-glass p-6 z-40 md:top-20 max-h-[calc(100vh-5rem)] h-fit translate-x-0"
               : isMobile
                 ? "fixed -translate-x-full hidden"
@@ -138,7 +130,6 @@ const Sidebar = ({ isOpen, onClose, selectedTags, onTagToggle, availableTags }: 
         `}
       >
         {isMobile ? (
-          /* Mobile drawer: filters first, testimonials + booking CTA below */
           <>
             <div className="flex items-start justify-between gap-3 mb-4">
               {filterTitle("")}
@@ -147,14 +138,14 @@ const Sidebar = ({ isOpen, onClose, selectedTags, onTagToggle, availableTags }: 
                 aria-label="Close sidebar"
                 className="shrink-0 -mt-1 text-white/70 hover:text-white transition"
               >
-                <X className="w-8 h-8" />
+                <X className="w-7 h-7" />
               </button>
             </div>
 
             {selectedTags.length > 0 && (
               <button
                 onClick={clearAllFilters}
-                className="mb-4 w-full px-4 py-3 rounded-2xl text-sm font-bold italic text-[#F4C903] volumetric-glass-active ring-1 ring-[#F4C903]/40 transition-all"
+                className="mb-4 w-full px-4 py-2.5 rounded-lg text-sm font-semibold text-sky-200 volumetric-glass-active transition-all"
               >
                 Clear all filters
               </button>
@@ -162,26 +153,25 @@ const Sidebar = ({ isOpen, onClose, selectedTags, onTagToggle, availableTags }: 
 
             {tagsSection}
 
-            <div className="border-t border-white/10 mt-6 pt-6">
+            <div className="border-t border-sky-200/15 mt-6 pt-6">
               <TestimonialsCarousel />
               <div className="mt-6">{strategyCta}</div>
             </div>
           </>
         ) : (
-          /* Desktop sidebar: unchanged layout */
           <>
             <TestimonialsCarousel />
 
-            <div className="border-t border-white/10 pt-4 mb-4">{strategyCta}</div>
+            <div className="border-t border-sky-200/15 pt-4 mb-4">{strategyCta}</div>
 
-            <div className="border-t border-white/10 pt-4">{filterTitle("mb-4 pr-16")}</div>
+            <div className="border-t border-sky-200/15 pt-4">{filterTitle("mb-4 pr-16")}</div>
 
             {tagsSection}
 
             {selectedTags.length > 0 && (
               <button
                 onClick={clearAllFilters}
-                className="mt-6 w-full px-4 py-3 rounded-2xl text-sm font-medium volumetric-glass-button text-white/80 hover:text-white transition-all"
+                className="mt-6 w-full px-4 py-2.5 rounded-lg text-sm font-medium volumetric-glass-button text-slate-200 hover:text-white transition-all"
               >
                 Clear All Filters
               </button>

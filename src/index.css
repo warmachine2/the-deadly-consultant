@@ -8,16 +8,16 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Deep charcoal gray theme */
-    --background: 0 0% 10%;
-    --foreground: 214 14% 91%;
+    /* Executive lighter logo-navy translucent glass theme */
+    --background: 210 54% 13%;
+    --foreground: 212 32% 95%;
     --article-body: 0 0% 100%;
-    --quiz-highlight: 50 100% 69%;
+    --quiz-highlight: 46 96% 64%;
     --quiz-enterprise: 158 64% 45%;
     --quiz-emerging: 38 92% 50%;
     --quiz-foundation: 199 89% 48%;
 
-    /* Academy artwork palette — scoped to the vector/HTML banner. */
+    /* Academy artwork palette - scoped to the vector/HTML banner. */
     --academy-paper: 210 60% 98%;
     --academy-grid: 200 55% 78%;
     --academy-navy: 210 67% 19%;
@@ -29,67 +29,67 @@ All colors MUST be HSL.
     --academy-band: linear-gradient(90deg, hsl(210.38961 63.63636% 23.72549%) 0%, hsl(210.47619 64.94845% 19.01961%) 45%, hsl(211.25 66.66667% 14.11765%) 100%);
     --academy-badge-shadow: 0 0 0 4px hsl(var(--academy-paper)), 0 0 0 7px hsl(var(--academy-cyan) / .65), 0 0 24px hsl(var(--academy-cyan) / .8), inset 0 0 24px hsl(var(--academy-ink) / .7);
 
-    /* Glass card with charcoal tint */
-    --card: 0 0% 18%;
-    --card-foreground: 214 14% 91%;
+    /* Glass card with logo-navy tint */
+    --card: 209 50% 20%;
+    --card-foreground: 212 32% 95%;
 
     /* Popover glass */
-    --popover: 0 0% 18%;
-    --popover-foreground: 214 14% 91%;
+    --popover: 210 54% 15%;
+    --popover-foreground: 212 32% 95%;
 
-    /* Primary - Charcoal with depth */
-    --primary: 0 0% 18%;
-    --primary-foreground: 214 14% 91%;
+    /* Primary - Executive Gold */
+    --primary: 44 88% 58%;
+    --primary-foreground: 216 68% 9%;
 
-    /* Secondary - Lighter charcoal */
-    --secondary: 0 0% 25%;
-    --secondary-foreground: 214 14% 91%;
+    /* Secondary - Lighter slate navy */
+    --secondary: 209 45% 25%;
+    --secondary-foreground: 212 32% 95%;
 
-    /* Muted - Mid charcoal */
-    --muted: 0 0% 20%;
-    --muted-foreground: 214 14% 80%;
+    /* Muted - Mid slate navy */
+    --muted: 210 46% 18%;
+    --muted-foreground: 210 28% 82%;
 
-    /* Accent - White */
-    --accent: 0 0% 100%;
-    --accent-foreground: 222 15% 12%;
+    /* Accent - Crisp sky white */
+    --accent: 199 89% 62%;
+    --accent-foreground: 216 68% 9%;
 
     /* Destructive */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Borders - Subtle white */
-    --border: 0 0% 100%;
-    --input: 222 15% 20%;
-    --ring: 0 0% 100%;
+    /* Borders & Inputs - Translucent sapphire & sky focus ring */
+    --border: 206 42% 38%;
+    --input: 210 56% 14%;
+    --ring: 199 89% 58%;
 
-    --radius: 1.25rem;
+    --radius: 0.7rem;
 
     /* Glassmorphism tokens */
-    --glass-bg: 0 0% 10%;
-    --glass-border: 0 0% 100%;
-    --glass-shadow: 0 0% 0%;
+    --glass-bg: 209 52% 20%;
+    --glass-border: 205 78% 78%;
+    --glass-shadow: 215 70% 5%;
 
     /* Gradients */
-    --gradient-dark: linear-gradient(135deg, hsl(0, 0%, 10%) 0%, hsl(0, 0%, 18%) 100%);
-    --gradient-glass: linear-gradient(135deg, hsla(0, 0%, 100%, 0.1) 0%, hsla(0, 0%, 100%, 0.05) 100%);
+    --gradient-dark: linear-gradient(135deg, hsl(210, 54%, 13%) 0%, hsl(209, 50%, 20%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(205, 80%, 75%, 0.12) 0%, hsla(209, 60%, 30%, 0.08) 100%);
 
     /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     /* Shadows */
-    --shadow-glass: 0 8px 32px hsla(0, 0%, 0%, 0.3);
-    --shadow-glass-hover: 0 12px 48px hsla(0, 0%, 0%, 0.4);
-    --shadow-glow: 0 0 20px hsla(0, 0%, 100%, 0.3);
+    --shadow-glass: 0 10px 34px rgba(4, 12, 26, 0.36);
+    --shadow-glass-hover: 0 14px 44px rgba(4, 12, 26, 0.44);
+    --shadow-glow: 0 0 22px rgba(56, 189, 248, 0.24);
 
-    --sidebar-background: 0 0% 18%;
-    --sidebar-foreground: 214 14% 91%;
-    --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 0 0% 10%;
-    --sidebar-accent: 0 0% 20%;
-    --sidebar-accent-foreground: 214 14% 91%;
-    --sidebar-border: 0 0% 100%;
-    --sidebar-ring: 0 0% 100%;
+    --sidebar-background: 210 52% 18%;
+    --sidebar-foreground: 212 32% 95%;
+    --sidebar-primary: 44 88% 58%;
+    --sidebar-primary-foreground: 216 68% 9%;
+    --sidebar-accent: 209 45% 23%;
+    --sidebar-accent-foreground: 212 32% 95%;
+    --sidebar-border: 206 42% 38%;
+    --sidebar-ring: 199 89% 58%;
   }
 }
 
@@ -104,9 +104,10 @@ All colors MUST be HSL.
     min-height: 100vh;
     font-family: "Play", sans-serif;
     overflow-x: hidden;
+    background-color: #102438;
   }
 
-  /* Full-screen volumetric glass pane overlay */
+  /* Full-screen translucent sapphire glass pane overlay */
   body > #root {
     position: relative;
     min-height: 100vh;
@@ -120,53 +121,22 @@ All colors MUST be HSL.
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(20, 20, 20, 0.25);
-    backdrop-filter: blur(8px) saturate(140%);
-    -webkit-backdrop-filter: blur(8px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 38, 62, 0.16);
+    backdrop-filter: blur(6px) saturate(135%);
+    -webkit-backdrop-filter: blur(6px) saturate(135%);
     box-shadow:
-      inset 0 0 100px rgba(255, 255, 255, 0.02),
-      inset 0 0 200px rgba(0, 0, 0, 0.1);
+      inset 0 0 100px rgba(125, 211, 252, 0.03),
+      inset 0 0 180px rgba(4, 12, 26, 0.12);
     z-index: -1;
     pointer-events: none;
   }
 
-  /* Film grain texture overlay */
+  /* Disable noisy scanline flicker overlay so translucent glass stays crystal-clear */
   body > #root::after {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(255, 255, 255, 0.03) 2px,
-        rgba(255, 255, 255, 0.03) 4px
-      ),
-      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, 0.03) 2px, rgba(0, 0, 0, 0.03) 4px),
-      repeating-radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.015) 0px, transparent 3px),
-      repeating-radial-gradient(circle at 80% 70%, rgba(0, 0, 0, 0.02) 0px, transparent 3px);
-    opacity: 0.4;
-    z-index: -1;
-    pointer-events: none;
-    animation: grain-flicker 0.3s steps(2) infinite;
+    display: none;
   }
 
-  @keyframes grain-flicker {
-    0%,
-    100% {
-      opacity: 0.4;
-    }
-    50% {
-      opacity: 0.45;
-    }
-  }
-
-  /* Tech wave background */
+  /* Lightened ocean-navy tech wave background globally across all routes */
   body::before {
     content: "";
     position: fixed;
@@ -176,10 +146,11 @@ All colors MUST be HSL.
     height: 100%;
     background: url("/tech-background.jpg") no-repeat center center fixed;
     background-size: cover;
+    filter: brightness(1.24) contrast(0.95) saturate(1.12);
     z-index: -4;
   }
 
-  /* Subtle mesh gradient overlay - multi-point teal/purple for organic diffusion */
+  /* Lighter sapphire & sky-cyan ambient atmospheric wash */
   body::after {
     content: "";
     position: fixed;
@@ -188,24 +159,13 @@ All colors MUST be HSL.
     width: 100%;
     height: 100%;
     background:
-      radial-gradient(ellipse at 20% 30%, rgba(0, 255, 255, 0.18) 0%, transparent 45%),
-      radial-gradient(ellipse at 80% 70%, rgba(138, 43, 226, 0.15) 0%, transparent 48%),
-      radial-gradient(ellipse at 50% 50%, rgba(0, 200, 255, 0.12) 0%, transparent 40%),
-      radial-gradient(ellipse at 35% 80%, rgba(138, 43, 226, 0.14) 0%, transparent 42%),
-      radial-gradient(ellipse at 65% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 38%);
-    opacity: 0.2;
+      radial-gradient(ellipse at 18% 22%, rgba(45, 110, 172, 0.38) 0%, transparent 55%),
+      radial-gradient(ellipse at 82% 28%, rgba(28, 86, 142, 0.32) 0%, transparent 52%),
+      radial-gradient(ellipse at 50% 78%, rgba(24, 70, 118, 0.34) 0%, transparent 58%),
+      linear-gradient(180deg, rgba(16, 40, 65, 0.28) 0%, rgba(24, 56, 88, 0.24) 100%);
+    opacity: 0.85;
     z-index: -2;
     pointer-events: none;
-    animation: mesh-float 15s ease-in-out infinite alternate;
-  }
-
-  @keyframes mesh-float {
-    0% {
-      transform: translate(0, 0) rotate(0deg);
-    }
-    100% {
-      transform: translate(30px, 20px) rotate(5deg);
-    }
   }
 }
 
@@ -383,82 +343,70 @@ All colors MUST be HSL.
 
 @layer utilities {
   .glass {
-    background: rgba(26, 26, 26, 0.45);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(145deg, rgba(28, 63, 96, 0.62) 0%, rgba(20, 46, 73, 0.70) 100%);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 1px solid rgba(148, 197, 248, 0.24);
+    box-shadow: 0 10px 32px rgba(4, 12, 26, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
 
   .glass-strong {
-    background: rgba(26, 26, 26, 0.6);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(145deg, rgba(28, 63, 96, 0.80) 0%, rgba(19, 44, 70, 0.86) 100%);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(148, 197, 248, 0.3);
+    box-shadow: 0 12px 36px rgba(4, 12, 26, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
   }
 
   .glass-subtle {
-    background: rgba(26, 26, 26, 0.35);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(145deg, rgba(28, 63, 96, 0.48) 0%, rgba(20, 46, 73, 0.56) 100%);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(148, 197, 248, 0.18);
   }
 
   .hover-lift {
     transition: var(--transition-smooth);
   }
 
-  /* Smoky frosted glass with vignette - entrance animation is desktop-only */
+  /* Lighter logo-navy isomorphic translucent glass (zero diagonal stripes) */
   .volumetric-glass {
-    background: rgba(20, 20, 20, 0.55);
-    backdrop-filter: blur(9px) saturate(150%);
-    -webkit-backdrop-filter: blur(9px) saturate(150%);
-    border: 2.5px solid rgba(255, 255, 255, 0.45);
+    background: linear-gradient(145deg, rgba(28, 63, 96, 0.74) 0%, rgba(20, 46, 73, 0.80) 100%);
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    border: 1px solid rgba(148, 197, 248, 0.28);
     box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.3),
-      inset 0 0 80px rgba(0, 0, 0, 0.15),
-      0 0 15px rgba(0, 212, 255, 0.4),
-      0 0 30px rgba(0, 212, 255, 0.2);
+      0 12px 36px rgba(4, 12, 26, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      inset 0 0 32px rgba(56, 189, 248, 0.05);
     position: relative;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    /* Animation moved to desktop-only media query to prevent mobile flickering */
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
   }
 
-  /* Smoke pattern overlay with gradient */
+  /* Subtle top-left specular glass sheen without diagonal stripes */
   .volumetric-glass::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background:
-      linear-gradient(
-        135deg,
-        rgba(0, 0, 0, 0.2) 0%,
-        transparent 25%,
-        rgba(0, 0, 0, 0.15) 50%,
-        transparent 75%,
-        rgba(0, 0, 0, 0.1) 100%
-      ),
-      repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 10px,
-        rgba(255, 255, 255, 0.02) 10px,
-        rgba(255, 255, 255, 0.02) 20px
-      );
-    opacity: 0.7;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(125, 211, 252, 0.03) 35%,
+      transparent 65%
+    );
+    opacity: 0.85;
     pointer-events: none;
     z-index: 1;
   }
 
-  /* 15% vignette for depth */
+  /* Soft depth edge vignette */
   .volumetric-glass::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.15) 100%);
+    background: radial-gradient(ellipse at center, transparent 58%, rgba(6, 18, 32, 0.14) 100%);
     pointer-events: none;
     z-index: 2;
   }
@@ -469,48 +417,46 @@ All colors MUST be HSL.
     z-index: 3;
   }
 
-  /* KAN-514: Logo navy (#142A3F) theme for Job Board Filters & Job cards */
+  /* KAN-514: Logo navy theme for Job Board Filters & Job cards, harmonized with global lighter blue glass */
   .job-board-navy-card {
-    background: linear-gradient(145deg, rgba(24, 52, 78, 0.94), rgba(20, 42, 63, 0.97)) !important;
-    box-shadow: 0 6px 24px rgba(5, 14, 24, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: linear-gradient(145deg, rgba(30, 66, 100, 0.84) 0%, rgba(21, 47, 74, 0.88) 100%);
+    border-color: rgba(148, 197, 248, 0.28);
+    box-shadow: 0 10px 30px rgba(4, 12, 26, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 
   .job-board-navy-card::before {
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.05) 0%,
-      transparent 35%,
-      rgba(20, 42, 63, 0.12) 100%
+      rgba(255, 255, 255, 0.07) 0%,
+      transparent 38%,
+      rgba(20, 42, 63, 0.1) 100%
     );
-    opacity: 0.6;
+    opacity: 0.7;
   }
 
   .job-board-navy-card::after {
-    background: radial-gradient(ellipse at center, transparent 55%, rgba(10, 22, 34, 0.14) 100%);
+    background: radial-gradient(ellipse at center, transparent 58%, rgba(8, 20, 34, 0.12) 100%);
   }
 
-  /* KAN-524: Filters panel only — lighter logo-navy tint at glass opacity on top of .volumetric-glass.
-     Only adjusts the background fill; .volumetric-glass keeps its backdrop-filter, border,
-     4-tier cyan glow box-shadow, ::before diagonal sheen + micro-stripes, and ::after vignette. */
+  /* KAN-524: Filters panel only - lighter logo-navy tint at glass opacity on top of .volumetric-glass */
   .job-board-navy-glass-filter {
-    background: linear-gradient(145deg, rgba(24, 52, 78, 0.55), rgba(20, 42, 63, 0.58));
+    background: linear-gradient(145deg, rgba(28, 63, 96, 0.70) 0%, rgba(20, 46, 73, 0.76) 100%);
   }
 
-  /* KAN-514: Lighten Job Board page background image behind cards by ~20% toward logo navy (#142A3F) */
   body.job-board-theme::before {
-    filter: brightness(1.22) contrast(0.94) saturate(1.12);
+    filter: brightness(1.24) contrast(0.95) saturate(1.12);
   }
 
   body.job-board-theme::after {
     background:
-      radial-gradient(ellipse at 20% 25%, rgba(36, 82, 122, 0.34) 0%, transparent 55%),
-      radial-gradient(ellipse at 80% 70%, rgba(20, 52, 82, 0.28) 0%, transparent 55%),
-      linear-gradient(180deg, rgba(20, 42, 63, 0.28) 0%, rgba(28, 60, 90, 0.22) 100%);
+      radial-gradient(ellipse at 18% 22%, rgba(45, 110, 172, 0.38) 0%, transparent 55%),
+      radial-gradient(ellipse at 82% 28%, rgba(28, 86, 142, 0.32) 0%, transparent 52%),
+      linear-gradient(180deg, rgba(16, 40, 65, 0.28) 0%, rgba(24, 56, 88, 0.24) 100%);
     opacity: 0.85;
   }
 
   body.job-board-theme > #root::before {
-    background: rgba(20, 42, 63, 0.14);
+    background: rgba(15, 38, 62, 0.16);
   }
 
   /* iOS momentum scrolling for scrollable panels (mobile filter drawer) */
@@ -518,69 +464,69 @@ All colors MUST be HSL.
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Modal variant with better visibility */
+  /* Modal variant with richer opacity for legibility */
   [data-radix-portal] .volumetric-glass {
-    background: rgba(20, 20, 20, 0.92);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    background: linear-gradient(145deg, rgba(22, 50, 78, 0.95) 0%, rgba(15, 36, 58, 0.97) 100%);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
   }
 
   /* Desktop-only hover effects - wrapped in media query to prevent mobile flickering */
   @media (hover: hover) and (pointer: fine) {
-    /* Entrance animation only on desktop */
     .volumetric-glass {
-      animation: glass-fade-in 0.5s ease;
+      animation: glass-fade-in 0.45s ease;
     }
-    
+
     .volumetric-glass-button {
-      animation: glass-fade-in 0.5s ease;
+      animation: glass-fade-in 0.45s ease;
     }
-    
+
     .volumetric-glass-active {
-      animation: glass-fade-in 0.5s ease;
+      animation: glass-fade-in 0.45s ease;
     }
-    
+
     .frosted-glass-subtle {
-      animation: glass-fade-in 0.5s ease;
+      animation: glass-fade-in 0.45s ease;
     }
 
     .hover-lift:hover {
-      transform: translateY(-4px) scale(1.02);
+      transform: translateY(-3px);
+      border-color: rgba(125, 211, 252, 0.48);
       box-shadow:
-        0 12px 48px rgba(0, 0, 0, 0.5),
-        0 0 20px hsla(0, 0%, 100%, 0.3);
+        0 16px 42px rgba(4, 12, 26, 0.46),
+        0 0 22px rgba(56, 189, 248, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .hover-glow:hover {
       box-shadow:
-        0 0 30px hsla(0, 0%, 100%, 0.4),
-        0 0 60px hsla(180, 100%, 50%, 0.2),
-        0 0 90px hsla(280, 100%, 50%, 0.15);
-      border-color: rgba(255, 255, 255, 0.5);
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        0 12px 36px rgba(4, 12, 26, 0.42),
+        0 0 26px rgba(56, 189, 248, 0.24);
+      border-color: rgba(125, 211, 252, 0.5);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .volumetric-glass:hover {
+      border-color: rgba(148, 197, 248, 0.42);
       box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.25),
-        0 0 25px rgba(0, 212, 255, 0.6),
-        0 0 50px rgba(0, 212, 255, 0.3);
+        0 14px 40px rgba(4, 12, 26, 0.42),
+        0 0 22px rgba(56, 189, 248, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
-    
-    /* Desktop-only scale utilities - replace inline hover:scale-* classes */
+
     .desktop-hover-scale-105:hover {
-      transform: scale(1.05);
+      transform: translateY(-1.5px);
     }
-    
+
     .desktop-hover-scale-103:hover {
-      transform: scale(1.03);
+      transform: translateY(-1px);
     }
-    
+
     .desktop-group-hover-scale-110 .group:hover & {
-      transform: scale(1.10);
+      transform: scale(1.06);
     }
   }
-  
+
   /* Reduced motion preference - disable pulse animations */
   @media (prefers-reduced-motion: reduce) {
     .cta-glow-pulse,
@@ -595,47 +541,29 @@ All colors MUST be HSL.
   }
 
   .volumetric-glass-button {
-    background: rgba(20, 20, 20, 0.5);
-    backdrop-filter: blur(9px) saturate(150%);
-    -webkit-backdrop-filter: blur(9px) saturate(150%);
-    border: 2.5px solid rgba(255, 255, 255, 0.4);
+    background: linear-gradient(145deg, rgba(25, 58, 90, 0.68) 0%, rgba(18, 42, 68, 0.76) 100%);
+    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+    border: 1px solid rgba(148, 197, 248, 0.28);
     box-shadow:
-      0 4px 16px rgba(0, 0, 0, 0.2),
-      inset 0 0 60px rgba(0, 0, 0, 0.15);
+      0 4px 14px rgba(4, 12, 26, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
     position: relative;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    /* Animation moved to desktop-only media query to prevent mobile flickering */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  /* Smoke pattern for buttons */
   .volumetric-glass-button::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background:
-      linear-gradient(135deg, rgba(0, 0, 0, 0.15) 0%, transparent 30%, rgba(0, 0, 0, 0.1) 60%, transparent 100%),
-      repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 8px,
-        rgba(255, 255, 255, 0.02) 8px,
-        rgba(255, 255, 255, 0.02) 16px
-      );
-    opacity: 0.6;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 55%);
     pointer-events: none;
     z-index: 1;
   }
 
-  /* Vignette for buttons */
   .volumetric-glass-button::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.15) 100%);
-    pointer-events: none;
-    z-index: 2;
+    display: none;
   }
 
   .volumetric-glass-button > * {
@@ -643,28 +571,27 @@ All colors MUST be HSL.
     z-index: 3;
   }
 
-  /* Desktop-only hover for glass buttons */
   @media (hover: hover) and (pointer: fine) {
     .volumetric-glass-button:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1.5px);
+      background: linear-gradient(145deg, rgba(33, 74, 114, 0.82) 0%, rgba(23, 53, 84, 0.88) 100%);
+      border-color: rgba(125, 211, 252, 0.55);
       box-shadow:
-        0 6px 24px rgba(0, 0, 0, 0.25),
-        0 0 20px rgba(244, 201, 3, 0.4),
-        inset 0 0 60px rgba(0, 0, 0, 0.2);
+        0 6px 20px rgba(4, 12, 26, 0.32),
+        0 0 16px rgba(56, 189, 248, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
   }
 
   .volumetric-glass-active {
-    background: rgba(25, 25, 25, 0.6);
-    backdrop-filter: blur(9px) saturate(150%);
-    -webkit-backdrop-filter: blur(9px) saturate(150%);
-    border: 2.5px solid rgba(0, 255, 255, 0.6);
+    background: linear-gradient(145deg, rgba(14, 140, 210, 0.26) 0%, rgba(16, 78, 128, 0.42) 100%);
+    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+    border: 1px solid rgba(56, 189, 248, 0.65);
     box-shadow:
-      0 4px 20px rgba(0, 255, 255, 0.3),
-      0 0 20px rgba(0, 255, 255, 0.3),
-      inset 0 0 80px rgba(0, 0, 0, 0.15);
+      0 4px 18px rgba(14, 165, 233, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
     position: relative;
-    /* Animation moved to desktop-only media query to prevent mobile flickering */
   }
 
   .volumetric-glass-active::before {
@@ -672,34 +599,13 @@ All colors MUST be HSL.
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background:
-      linear-gradient(
-        135deg,
-        rgba(0, 255, 255, 0.1) 0%,
-        transparent 30%,
-        rgba(255, 0, 255, 0.08) 60%,
-        transparent 100%
-      ),
-      repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 10px,
-        rgba(255, 255, 255, 0.02) 10px,
-        rgba(255, 255, 255, 0.02) 20px
-      );
-    opacity: 0.7;
+    background: linear-gradient(135deg, rgba(125, 211, 252, 0.12) 0%, transparent 60%);
     pointer-events: none;
     z-index: 1;
   }
 
   .volumetric-glass-active::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.15) 100%);
-    pointer-events: none;
-    z-index: 2;
+    display: none;
   }
 
   .volumetric-glass-active > * {
@@ -708,15 +614,14 @@ All colors MUST be HSL.
   }
 
   .frosted-glass-subtle {
-    background: rgba(20, 20, 20, 0.45);
-    backdrop-filter: blur(9px) saturate(140%);
-    -webkit-backdrop-filter: blur(9px) saturate(140%);
-    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(145deg, rgba(25, 56, 86, 0.56) 0%, rgba(18, 41, 66, 0.64) 100%);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(148, 197, 248, 0.22);
     box-shadow:
-      0 4px 16px rgba(0, 0, 0, 0.2),
-      inset 0 0 60px rgba(0, 0, 0, 0.15);
+      0 4px 16px rgba(4, 12, 26, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
     position: relative;
-    /* Animation moved to desktop-only media query to prevent mobile flickering */
   }
 
   .frosted-glass-subtle::before {
@@ -724,28 +629,13 @@ All colors MUST be HSL.
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background:
-      linear-gradient(135deg, rgba(0, 0, 0, 0.15) 0%, transparent 25%, rgba(0, 0, 0, 0.1) 50%, transparent 75%),
-      repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 10px,
-        rgba(255, 255, 255, 0.02) 10px,
-        rgba(255, 255, 255, 0.02) 20px
-      );
-    opacity: 0.6;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 55%);
     pointer-events: none;
     z-index: 1;
   }
 
   .frosted-glass-subtle::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.15) 100%);
-    pointer-events: none;
-    z-index: 2;
+    display: none;
   }
 
   .frosted-glass-subtle > * {
@@ -1206,286 +1096,129 @@ All colors MUST be HSL.
   animation: subtle-glow 2.5s ease-in-out infinite;
 }
 
-/* --- KAN-328: rotating gold conic-gradient border + soft outer glow --- */
-@property --gold-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
+/* --- Unified Executive 2-Tier CTA System (inspired by TopNav) --- */
+.btn-executive-gold,
+.cta-red {
+  position: relative !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f4cf57 0%, #d99b26 100%) !important;
+  border: 1px solid rgba(255, 238, 178, 0.6) !important;
+  border-radius: 10px !important;
+  color: #071326 !important;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 4px 16px rgba(217, 155, 38, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
-@keyframes gold-border-spin {
-  to { --gold-angle: 360deg; }
+.btn-executive-gold::before,
+.btn-executive-gold::after,
+.cta-red::before,
+.cta-red::after {
+  display: none !important;
 }
 
-.gold-glow-border {
-  position: relative;
-  isolation: isolate;
-  background: rgba(12, 12, 12, 0.92);
-  border-radius: 0.75rem;
-  border: 0;
-  box-shadow: 0 0 16px rgba(255, 221, 64, 0.5), 0 0 32px rgba(244, 201, 3, 0.25);
+.btn-executive-gold:hover,
+.cta-red:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.05);
+  color: #071326 !important;
+  box-shadow:
+    0 8px 24px rgba(242, 201, 76, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
 }
 
-/* the animated border ring */
-.gold-glow-border::before,
-.gold-glow-border::after {
-  content: "";
-  position: absolute;
-  inset: -3.5px;
-  border-radius: inherit;
-  padding: 3.5px;
-  background: conic-gradient(
-    from var(--gold-angle),
-    rgba(244, 201, 3, 0.25),
-    #FFF275 15%,
-    #FFDD40 30%,
-    #F4C903 45%,
-    rgba(244, 201, 3, 0.25) 70%,
-    rgba(244, 201, 3, 0.25) 100%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  animation: gold-border-spin 4s linear infinite;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* the soft outer glow (same ring, blurred) */
-.gold-glow-border::after {
-  inset: -5px;
-  padding: 5px;
-  filter: blur(12px);
-  opacity: 0.9;
-  z-index: -2;
-}
-
-@media (min-width: 768px) {
-  .gold-glow-border::after { filter: blur(18px); }
-}
-
-/* Fallback + reduced motion: static gold border */
-@supports not (background: conic-gradient(from var(--gold-angle), red, blue)) {
-  .gold-glow-border {
-    border: 2px solid #F4C903;
-  }
-  .gold-glow-border::before,
-  .gold-glow-border::after { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gold-glow-border::before,
-  .gold-glow-border::after { animation: none; }
-}
-
-/* --- KAN-348: Google AI Traveling Light Beam Pill (Clean Outside Line, Uniform Constant Speed) --- */
-@property --beam-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-/* Calibrated to travel at uniform constant linear speed along the entire pill perimeter */
-@keyframes beam-orbit {
-  0.0% { --beam-angle: 0.0deg; }
-  2.5% { --beam-angle: 40.9deg; }
-  5.0% { --beam-angle: 60.0deg; }
-  7.5% { --beam-angle: 68.9deg; }
-  10.0% { --beam-angle: 73.9deg; }
-  12.5% { --beam-angle: 77.0deg; }
-  15.0% { --beam-angle: 79.1deg; }
-  17.5% { --beam-angle: 80.6deg; }
-  20.0% { --beam-angle: 81.8deg; }
-  22.5% { --beam-angle: 84.4deg; }
-  25.0% { --beam-angle: 90.0deg; }
-  27.5% { --beam-angle: 95.6deg; }
-  30.0% { --beam-angle: 98.2deg; }
-  32.5% { --beam-angle: 99.4deg; }
-  35.0% { --beam-angle: 100.9deg; }
-  37.5% { --beam-angle: 103.0deg; }
-  40.0% { --beam-angle: 106.1deg; }
-  42.5% { --beam-angle: 111.1deg; }
-  45.0% { --beam-angle: 120.0deg; }
-  47.5% { --beam-angle: 139.1deg; }
-  50.0% { --beam-angle: 180.0deg; }
-  52.5% { --beam-angle: 220.9deg; }
-  55.0% { --beam-angle: 240.0deg; }
-  57.5% { --beam-angle: 248.9deg; }
-  60.0% { --beam-angle: 253.9deg; }
-  62.5% { --beam-angle: 257.0deg; }
-  65.0% { --beam-angle: 259.1deg; }
-  67.5% { --beam-angle: 260.6deg; }
-  70.0% { --beam-angle: 261.8deg; }
-  72.5% { --beam-angle: 264.4deg; }
-  75.0% { --beam-angle: 270.0deg; }
-  77.5% { --beam-angle: 275.6deg; }
-  80.0% { --beam-angle: 278.2deg; }
-  82.5% { --beam-angle: 279.4deg; }
-  85.0% { --beam-angle: 280.9deg; }
-  87.5% { --beam-angle: 283.0deg; }
-  90.0% { --beam-angle: 286.1deg; }
-  92.5% { --beam-angle: 291.1deg; }
-  95.0% { --beam-angle: 300.0deg; }
-  97.5% { --beam-angle: 319.1deg; }
-  100.0% { --beam-angle: 360.0deg; }
-}
-
+.btn-executive-cyan,
 .highlight-glow-button,
 .header-workshop-pill {
   position: relative !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #0f1015 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 9999px !important;
-  color: #ffffff !important;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
-  transition: transform 0.25s ease, background 0.25s ease;
-  overflow: visible !important;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.55) !important;
+  border-radius: 10px !important;
+  color: #f8fafc !important;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 6px 20px rgba(14, 165, 233, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
-/* Gold text variant for standalone workshop CTAs (e.g. Student Results page) */
 .highlight-glow-button.gold-text {
-  color: #F4C903 !important;
+  color: #f8fafc !important;
 }
 
-/* Crisp traveling light beam strictly on the 2px outside border track - zero glow inside */
+.btn-executive-cyan::before,
+.btn-executive-cyan::after,
 .highlight-glow-button::before,
-.header-workshop-pill::before {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  inset: -2px !important;
-  border-radius: 9999px !important;
-  padding: 2px !important;
-  background: conic-gradient(
-    from var(--beam-angle),
-    transparent 0%,
-    transparent 75%,
-    rgba(30, 144, 255, 0.2) 82%,
-    #00a6ff 90%,
-    #ffffff 95%,
-    #00a6ff 97%,
-    rgba(30, 144, 255, 0.2) 99%,
-    transparent 100%
-  ) !important;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
-  -webkit-mask-composite: xor !important;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
-  mask-composite: exclude !important;
-  animation: beam-orbit 4s linear infinite !important;
-  z-index: 10 !important;
-  pointer-events: none !important;
-}
-
-/* Remove ::after completely to ensure no glow bleeds inside the button */
 .highlight-glow-button::after,
+.header-workshop-pill::before,
 .header-workshop-pill::after {
   display: none !important;
 }
 
+.btn-executive-cyan:hover,
 .highlight-glow-button:hover,
 .header-workshop-pill:hover {
   transform: translateY(-1.5px);
-  background: #151720 !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .highlight-glow-button::before,
-  .header-workshop-pill::before {
-    animation: none;
-  }
-}
-
-/* Vibrant red variant for the two primary workshop CTAs (header pill + webinar form) */
-.cta-red {
-  position: relative !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #dc2626 !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  border-radius: 9999px !important;
+  filter: brightness(1.07);
   color: #ffffff !important;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35) !important;
-  transition: transform 0.25s ease, background 0.25s ease;
-  overflow: visible !important;
+  box-shadow:
+    0 8px 26px rgba(14, 165, 233, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
 }
 
-/* Traveling light beam on the outside border track, in red */
-.cta-red::before {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  inset: -2px !important;
-  border-radius: 9999px !important;
-  padding: 2px !important;
-  background: conic-gradient(
-    from var(--beam-angle),
-    transparent 0%,
-    transparent 75%,
-    rgba(220, 38, 38, 0.25) 82%,
-    #ef4444 90%,
-    #ffffff 95%,
-    #ef4444 97%,
-    rgba(127, 29, 29, 0.35) 99%,
-    transparent 100%
-  ) !important;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
-  -webkit-mask-composite: xor !important;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
-  mask-composite: exclude !important;
-  animation: beam-orbit 4s linear infinite !important;
-  z-index: 10 !important;
-  pointer-events: none !important;
+.gold-glow-border {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(145deg, rgba(24, 56, 88, 0.82) 0%, rgba(16, 39, 64, 0.88) 100%);
+  border-radius: 10px;
+  border: 1px solid rgba(242, 201, 76, 0.5);
+  box-shadow:
+    0 4px 14px rgba(4, 12, 26, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.cta-red::after {
+.gold-glow-border::before,
+.gold-glow-border::after {
   display: none !important;
 }
 
-.cta-red:hover {
+.gold-glow-border:hover {
   transform: translateY(-1.5px);
-  background: #b91c1c !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cta-red::before {
-    animation: none;
-  }
+  border-color: rgba(242, 201, 76, 0.85);
+  box-shadow:
+    0 6px 20px rgba(242, 201, 76, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 /* Mobile-only flicker elimination (KAN-381) */
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
-  /* 1. Stop rapid 300ms stepped grain-flicker strobing on mobile screens */
   body > #root::after {
-    animation: none !important;
-    opacity: 0.35 !important; /* Preserves the static texture without flickering */
+    display: none !important;
   }
 
-  /* 2. Prevent mobile GPU compositor thrashing under backdrop-filter */
   body::after {
-    animation: none !important; /* Stops continuous mesh-float translations on mobile */
+    animation: none !important;
   }
 
-  /* 3. Hardware-stabilize fixed background layers on mobile GPUs */
-  body > #root::before,
-  body > #root::after {
+  body > #root::before {
     transform: translateZ(0);
     -webkit-transform: translateZ(0);
     backface-visibility: hidden;
   }
 
-  /* 4. Stabilize mobile CTA button box-shadow pulse to prevent repaints */
   .cta-glow-pulse-red {
     animation: none !important;
-    box-shadow: 0 0 16px rgba(220, 38, 38, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 4px 16px rgba(217, 155, 38, 0.3) !important;
   }
 }
 
@@ -1497,50 +1230,30 @@ All colors MUST be HSL.
   }
 }
 
-/* Hero CTA Cards: Static cyan glow + traveling blue/cyan light beam border (KAN-381 Fix #2) */
+/* Hero CTA Card: Translucent deep-sapphire specular glass card */
 .hero-card-beam {
   position: relative !important;
-  border-radius: 0.75rem !important;
-  border: 1px solid rgba(34, 211, 238, 0.5) !important;
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.45), 0 0 30px rgba(0, 212, 255, 0.25) !important;
-  overflow: visible !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(125, 211, 252, 0.42) !important;
+  box-shadow:
+    0 12px 32px rgba(4, 12, 26, 0.36),
+    0 0 22px rgba(56, 189, 248, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.hero-card-beam::before {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  inset: -2px !important;
-  border-radius: 0.75rem !important;
-  padding: 2px !important;
-  background: conic-gradient(
-    from var(--beam-angle),
-    transparent 0%,
-    transparent 75%,
-    rgba(30, 144, 255, 0.2) 82%,
-    #00a6ff 90%,
-    #ffffff 95%,
-    #00a6ff 97%,
-    rgba(30, 144, 255, 0.2) 99%,
-    transparent 100%
-  ) !important;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
-  -webkit-mask-composite: xor !important;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
-  mask-composite: exclude !important;
-  animation: beam-orbit 4s linear infinite !important;
-  z-index: 10 !important;
-  pointer-events: none !important;
-}
-
+.hero-card-beam::before,
 .hero-card-beam::after {
   display: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-card-beam::before {
-    animation: none !important;
-  }
+.hero-card-beam:hover {
+  transform: translateY(-2px);
+  border-color: rgba(242, 201, 76, 0.6) !important;
+  box-shadow:
+    0 16px 38px rgba(4, 12, 26, 0.44),
+    0 0 26px rgba(242, 201, 76, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
 
@@ -1694,7 +1407,7 @@ body.job-board-page div[id^="formkit-"] {
 }
 
 /* SEO prerender: build-time readable HTML for non-JS crawlers lives in the raw
-   response but must never be seen by humans — React replaces it on mount. */
+   response but must never be seen by humans - React replaces it on mount. */
 .seo-prerender {
   display: none !important;
 }

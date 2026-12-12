@@ -261,7 +261,7 @@ const JobBoardUnlockModal = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full sm:w-auto min-w-[300px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#111827] hover:bg-black text-white font-bold px-6 py-3.5 text-sm sm:text-base transition-colors disabled:opacity-60 cursor-pointer"
+              className="btn-executive-gold w-full sm:w-auto min-w-[300px] inline-flex items-center justify-center gap-2 font-bold px-7 py-3.5 text-sm sm:text-base disabled:opacity-60 cursor-pointer"
             >
               {isSubmitting ? (
                 <>

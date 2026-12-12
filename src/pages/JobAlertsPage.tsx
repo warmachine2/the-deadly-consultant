@@ -967,10 +967,7 @@ const JobCard: React.FC<{
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const { toast } = useToast();
   const jobAge = calculateJobAge(job.date);
-  return <div className={`volumetric-glass job-board-navy-card rounded-2xl p-6 md:p-8 transition-all duration-300 hover:border-[#FFDD40]/30 w-full ${isDesktop ? '' : 'mb-5'}`} style={{
-    background: 'linear-gradient(145deg, rgba(24, 52, 78, 0.94), rgba(20, 42, 63, 0.97))',
-    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
-  }}>
+  return <div className={`volumetric-glass job-board-navy-card rounded-2xl p-6 md:p-8 transition-all duration-300 hover:border-sky-300/45 w-full ${isDesktop ? '' : 'mb-5'}`}>
       {/* Mobile header: strictly stacked 3 rows (< md) */}
       <div className="md:hidden flex flex-col gap-3">
         {/* Row 1: source badge / logo only */}
@@ -1721,69 +1718,57 @@ const JobAlertsPage: React.FC = () => {
 
         {/* Header Section */}
         <div className="volumetric-glass rounded-3xl p-6 md:p-10 mb-6">
-          <h1 className="text-3xl md:text-5xl font-bold mb-4" style={{
-          color: '#FFDD40'
-        }}>
-            Data & AI Orchestration PM Consulting Contracts Job Board
+          <h1 className="text-3xl md:text-5xl font-bold mb-3 text-[#F2C94C] leading-tight">
+            Data &amp; AI Orchestration PM Consulting Contracts Job Board
           </h1>
-          <p className="text-white text-lg md:text-xl mb-3">
-            The Most Comprehensive Data & AI Orchestration PM Consulting Contracts Job Board in North America
+          <p className="text-slate-100 text-lg md:text-xl mb-4">
+            The Most Comprehensive Data &amp; AI Orchestration PM Consulting Contracts Job Board in North America
           </p>
-          <p className="text-sm md:text-base mb-4 text-red-400 italic">
-            ⚠️ Skip roles older than 48 hours — recruiters submit top candidates within this window.
-          </p>
+          <div className="mb-5">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-amber-300/35 bg-amber-400/10 px-3.5 py-2 text-sm md:text-base font-medium text-amber-200">
+              <span>⚠️ Skip roles older than 48 hours - recruiters submit top candidates within this window.</span>
+            </span>
+          </div>
 
           {/* Search Bar - Inside Header */}
           <div className="relative mb-6">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-sky-200/70" />
             <input 
               type="text" 
               placeholder="Search by Role, Duties, or Company..." 
               value={searchQuery} 
               onChange={e => setSearchQuery(e.target.value)} 
-              className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#FFDD40]/50 transition-colors text-base" 
+              className="w-full pl-12 pr-4 py-3.5 rounded-[10px] bg-[#0d2238]/80 border border-sky-200/25 text-white placeholder:text-slate-300/55 focus:outline-none focus:border-sky-400/80 focus:ring-2 focus:ring-sky-400/25 transition-colors text-base shadow-[inset_0_1px_2px_rgba(0,0,0,0.22)]" 
             />
           </div>
 
           {/* CTA Buttons */}
           <div className="text-center">
             <div className="flex flex-wrap gap-4 justify-center items-center">
-              <a href="/book-session" className="inline-flex items-center px-8 py-4 rounded-2xl font-bold text-white transition-all duration-300 desktop-hover-scale-105" style={{
-              background: 'linear-gradient(135deg, rgba(0, 100, 200, 0.8), rgba(0, 150, 255, 0.6))',
-              boxShadow: '0 0 30px rgba(0, 150, 255, 0.5), 0 0 60px rgba(0, 150, 255, 0.3)',
-              border: '1px solid rgba(0, 150, 255, 0.4)'
-            }}>
-                <CalendarCheck className="w-5 h-5 mr-2" />
+              <a href="/book-session" className="btn-executive-gold inline-flex items-center px-7 py-3.5 font-bold text-base">
+                <CalendarCheck className="w-5 h-5 mr-2 shrink-0" />
                 Free 10-Min $10k/mo Path Call
               </a>
             </div>
-            <p className="text-base md:text-lg mt-3" style={{
-            color: '#FFDD40'
-          }}>
-              Map your career pivot and discover if my Data & AI Orchestration PM Consultant Academy can help you land these roles — a personal one-on-one call with me
+            <p className="text-sm md:text-base mt-3.5 text-slate-200/90 max-w-2xl mx-auto">
+              Map your career pivot and discover if my Data &amp; AI Orchestration PM Consultant Academy can help you land these roles - a personal one-on-one call with me
             </p>
           </div>
         </div>
 
         {/* Strategy Session Modal */}
         <Dialog open={showStrategyModal} onOpenChange={setShowStrategyModal}>
-          <DialogContent className="volumetric-glass border-[#00d4ff]/30 max-w-md">
+          <DialogContent className="volumetric-glass border-sky-300/30 max-w-md">
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold" style={{
-              color: '#FFDD40'
-            }}>
+              <DialogTitle className="text-xl font-bold text-[#F2C94C]">
                 Discuss your AI-Proof Pivot: Certs, Tools, $10k/mo Gigs
               </DialogTitle>
             </DialogHeader>
             <div className="space-y-4 mt-4">
-              <p className="text-muted-foreground">
+              <p className="text-slate-200/90">
                 Book a free 30-minute strategy session to discuss your career pivot, certification paths, and how to land these high-paying consulting gigs.
               </p>
-              <a href="/book-session" className="block w-full px-6 py-4 rounded-xl font-bold text-white text-center transition-all duration-300 desktop-hover-scale-105" style={{
-              background: 'linear-gradient(135deg, rgba(0, 100, 200, 0.8), rgba(0, 150, 255, 0.6))',
-              boxShadow: '0 0 20px rgba(0, 150, 255, 0.4)',
-              border: '1px solid rgba(0, 150, 255, 0.4)'
-            }}>
+              <a href="/book-session" className="btn-executive-gold flex items-center justify-center w-full px-6 py-3.5 font-bold text-center">
                 <CalendarCheck className="inline-block w-5 h-5 mr-2" />
                 Schedule on Calendly
               </a>

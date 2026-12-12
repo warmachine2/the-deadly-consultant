@@ -376,15 +376,15 @@ const QuizzesPage = () => {
                       </h2>
 
                       <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm">
-                        <div className="rounded-xl border border-white/15 bg-black/35 px-3 py-2.5">
-                          <p className="text-white/60 text-xs">Questions Drawn</p>
+                        <div className="rounded-xl border border-sky-200/20 bg-[#0d233a]/70 px-3 py-2.5">
+                          <p className="text-slate-300/75 text-xs">Questions Drawn</p>
                           <p className="font-bold text-white mt-0.5">
                             {bank.questionsPerAttempt} of {bank.totalPoolSize} Pool
                           </p>
                         </div>
-                        <div className="rounded-xl border border-[#F4C903]/30 bg-black/35 px-3 py-2.5">
-                          <p className="text-white/60 text-xs">Mastery Bar</p>
-                          <p className="font-bold text-[#F4C903] mt-0.5">
+                        <div className="rounded-xl border border-[#F2C94C]/35 bg-[#0d233a]/70 px-3 py-2.5">
+                          <p className="text-slate-300/75 text-xs">Mastery Bar</p>
+                          <p className="font-bold text-[#F2C94C] mt-0.5">
                             {bank.masteryThresholdPercent}% ({requiredToPass}/
                             {bank.questionsPerAttempt} to Pass)
                           </p>
@@ -604,7 +604,7 @@ const QuizzesPage = () => {
                     idx === currentQuestion.correctOptionIndex;
 
                   let cardClasses =
-                    "border-white/20 bg-black/35 hover:bg-white/10 hover:border-white/40 text-white";
+                    "border-sky-200/20 bg-[#0d233a]/65 hover:bg-[#143352]/80 hover:border-sky-300/45 text-white";
                   let badgeClasses =
                     "border-white/30 bg-white/10 text-white";
 
@@ -874,7 +874,7 @@ const QuizzesPage = () => {
                   type="button"
                   variant="outline"
                   onClick={returnToHub}
-                  className="h-auto w-full px-5 py-3.5 rounded-full font-bold text-sm sm:text-base volumetric-glass-button text-[#F4C903] hover:text-white border-white/30"
+                  className="h-auto w-full px-5 py-3.5 rounded-[10px] font-bold text-sm sm:text-base volumetric-glass-button text-slate-100 hover:text-white border-sky-200/30"
                 >
                   Back to Quizzes Hub
                 </Button>

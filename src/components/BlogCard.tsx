@@ -35,29 +35,29 @@ const BlogCard = ({ post, onClick, className }: BlogCardProps) => {
             className="w-full h-full object-cover transition-transform duration-300"
             onError={() => setImageError(true)}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f34]/45 to-transparent" />
         </div>
       ) : (
-        <div className="h-48 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+        <div className="h-48 bg-gradient-to-br from-[#183b5c]/60 to-[#0e263e]/80 flex items-center justify-center">
           <span className="text-4xl">📄</span>
         </div>
       )}
 
       {/* Content */}
       <div className="p-5">
-        <h3 className="text-xl font-bold text-white mb-2 line-clamp-2 transition-colors">
+        <h3 className="text-xl font-bold text-white mb-2 line-clamp-2 group-hover:text-sky-100 transition-colors">
           {post.title}
         </h3>
 
-        <p className="text-sm mb-4 line-clamp-2 text-white">{post.excerpt}</p>
+        <p className="text-sm mb-4 line-clamp-2 text-slate-100/90">{post.excerpt}</p>
 
         {/* Tags */}
         {post.tags && post.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-4">
+          <div className="flex flex-wrap gap-1.5 mb-4">
             {post.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag.name}
-                className="volumetric-glass-button px-3 py-1 rounded-full text-xs text-white/90 italic font-medium"
+                className="rounded-md border border-sky-200/20 bg-[#0d233a]/65 px-2.5 py-1 text-xs font-medium text-sky-100/90"
               >
                 {tag.name}
               </span>
@@ -66,12 +66,12 @@ const BlogCard = ({ post, onClick, className }: BlogCardProps) => {
         )}
 
         {/* Footer */}
-        <div className="flex items-center justify-between text-sm text-white/60">
-          <div className="flex items-center gap-1">
-            <Clock className="w-4 h-4" />
+        <div className="flex items-center justify-between text-sm text-slate-300/75">
+          <div className="flex items-center gap-1.5">
+            <Clock className="w-4 h-4 text-sky-300/80" />
             <span>{post.reading_time || 5} min</span>
           </div>
-          <ArrowRight className="w-5 h-5 text-cyan-400 transition-transform" />
+          <ArrowRight className="w-5 h-5 text-sky-300 transition-transform group-hover:translate-x-1" />
         </div>
       </div>
     </article>

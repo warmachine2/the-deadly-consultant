@@ -45,12 +45,12 @@ import {
 
 const LANDING_CHECKMARKS = [
   "Check Your PMP & Enterprise Contract Eligibility (3+ Years Experience Benchmark)",
-  "Audit Your Resume & Portfolio Against Live $85–$120/Hr GTA & North American Specs",
-  "Unlock Your Custom 0–100 Readiness Score + The V5 90-Day Pivot Roadmap PDF",
+  "Audit Your Resume & Portfolio Against Live $85-$120/Hr GTA & North American Specs",
+  "Unlock Your Custom 0-100 Readiness Score + The V5 90-Day Pivot Roadmap PDF",
 ];
 
 const AreYouReadyToPivotPage = () => {
-  // Screen 0 = landing, 1–10 = questions, 11 = lead capture, 12 = results
+  // Screen 0 = landing, 1-10 = questions, 11 = lead capture, 12 = results
   const [currentScreen, setCurrentScreen] = useState<number>(QUIZ_LANDING_SCREEN);
 
   const [quizState, setQuizState] = useState(() => ({ answers: {} as Record<number, string>, ...summarizeQuizAnswers({}) }));
@@ -140,28 +140,20 @@ const AreYouReadyToPivotPage = () => {
 
       <div className="relative z-10 flex flex-col items-center gap-6 md:gap-8">
         {/* Eyebrow badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F4C903]/20 border border-[#F4C903]/40 text-[#F4C903] font-semibold text-xs md:text-sm tracking-wider">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#0d233a]/75 border border-sky-300/30 text-[#F2C94C] font-semibold text-xs md:text-sm tracking-wider">
           <Sparkles className="w-4 h-4 md:w-5 md:h-5" />
           <span>FREE 3-MINUTE PM CONSULTING READINESS AUDIT</span>
         </div>
 
         {/* Main title */}
-        <h1
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
-          style={{
-            color: "#FFE361",
-            textShadow:
-              "-0.5px -0.5px 0 #000, 0.5px -0.5px 0 #000, -0.5px 0.5px 0 #000, 0.5px 0.5px 0 #000, 0 4px 12px rgba(0, 0, 0, 0.8), 0 8px 24px rgba(0, 0, 0, 0.6)",
-            WebkitTextStroke: "0.5px #000",
-          }}
-        >
-          Are You Ready to Pivot Into $10,000–$18,000/Mo Data & AI PM Consulting Contracts?
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-[#F2C94C]">
+          Are You Ready to Pivot Into $10,000-$18,000/Mo Data &amp; AI PM Consulting Contracts?
         </h1>
 
         {/* Sub-headline */}
-        <p className="max-w-2xl text-base md:text-lg text-muted-foreground">
+        <p className="max-w-2xl text-base md:text-lg text-slate-200/90">
           Take this 10-question diagnostic to see if your current work history qualifies for
-          $85–$120/hr incorporated enterprise contracts—and uncover the exact packaging gaps keeping
+          $85-$120/hr incorporated enterprise contracts - and uncover the exact packaging gaps keeping
           recruiters from calling you back.
         </p>
 
@@ -170,9 +162,9 @@ const AreYouReadyToPivotPage = () => {
           {LANDING_CHECKMARKS.map((checkmark) => (
             <li
               key={checkmark}
-              className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 px-5 py-4"
+              className="flex items-start gap-3 rounded-xl border border-sky-200/20 bg-[#0d233a]/65 px-5 py-4"
             >
-              <CheckCircle2 className="w-5 h-5 md:w-6 md:h-6 text-[#F4C903] flex-shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 md:w-6 md:h-6 text-[#F2C94C] flex-shrink-0 mt-0.5" />
               <span className="text-base md:text-lg text-white font-medium">{checkmark}</span>
             </li>
           ))}
@@ -183,19 +175,19 @@ const AreYouReadyToPivotPage = () => {
           <button
             type="button"
             onClick={() => setCurrentScreen(startAssessmentScreen())}
-            className="highlight-glow-button inline-flex items-center justify-center gap-3 px-10 py-4 md:px-12 md:py-5 text-xl md:text-2xl font-bold text-white hover:text-white tracking-wide shadow-none"
+            className="btn-executive-gold inline-flex items-center justify-center gap-3 px-9 py-4 md:px-11 md:py-5 text-lg md:text-xl font-bold tracking-wide cursor-pointer"
           >
             <span>Start My 3-Minute Assessment</span>
-            <ArrowRight className="w-6 h-6 md:w-7 md:h-7" />
+            <ArrowRight className="w-6 h-6" />
           </button>
         </div>
 
         {/* Trust badge */}
-        <p className="flex flex-wrap items-center justify-center gap-2 text-sm md:text-base text-muted-foreground">
-          <ShieldCheck className="w-4 h-4 md:w-5 md:h-5 text-[#F4C903] flex-shrink-0" />
+        <p className="flex flex-wrap items-center justify-center gap-2 text-sm md:text-base text-slate-200/85">
+          <ShieldCheck className="w-4 h-4 md:w-5 md:h-5 text-[#F2C94C] flex-shrink-0" />
           <span>
-            Free & Confidential • 4,800+ Live Enterprise Roles Monitored Daily • Trusted by GTA Data
-            & Tech Leaders
+            Free &amp; Confidential • 4,800+ Live Enterprise Roles Monitored Daily • Trusted by GTA Data
+            &amp; Tech Leaders
           </span>
         </p>
       </div>
@@ -239,9 +231,9 @@ const AreYouReadyToPivotPage = () => {
         )} />
 
         <Button type="submit" disabled={submittingRoadmap} aria-busy={submittingRoadmap}
-          className="highlight-glow-button h-auto min-h-16 w-full whitespace-normal font-bold px-4 py-4 text-base sm:text-lg rounded-xl">
+          className="btn-executive-gold h-auto min-h-14 w-full whitespace-normal font-bold px-5 py-4 text-base sm:text-lg">
           {submittingRoadmap ? "Calculating Your Score & Matching Contract Specs..." : "Reveal My Score & Unlock My Contract Roadmap"}
-          {!submittingRoadmap && <ArrowRight className="w-5 h-5 shrink-0" />}
+          {!submittingRoadmap && <ArrowRight className="w-5 h-5 shrink-0 ml-2" />}
         </Button>
       </form>
     </Form>
@@ -306,7 +298,7 @@ const AreYouReadyToPivotPage = () => {
           <ShieldCheck className="w-4 h-4 shrink-0" /> ASSESSMENT COMPLETE • SCORE LOCKED
         </span>
       </div>
-      <h2 className="text-2xl md:text-3xl font-bold text-center text-[hsl(var(--quiz-highlight))] mb-4">Enter Your Details to Unlock Your 0–100 Readiness Score & 90-Day Roadmap</h2>
+      <h2 className="text-2xl md:text-3xl font-bold text-center text-[hsl(var(--quiz-highlight))] mb-4">Enter Your Details to Unlock Your 0-100 Readiness Score &amp; 90-Day Roadmap</h2>
       <p className="text-muted-foreground text-center mb-8">We will immediately calculate your score, pinpoint your packaging gaps against live GTA enterprise contracts, and unlock your personalized roadmap.</p>
       {RoadmapForm}
     </section>

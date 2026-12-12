@@ -61,17 +61,13 @@ const RoadmapPage = () => {
 
   const CtaCard = () => (
     <section className="volumetric-glass rounded-3xl p-8 md:p-12 text-center mb-8">
-      <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Ready to Get Started?</h2>
-      <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+      <h2 className="text-2xl md:text-3xl font-bold text-[#F2C94C] mb-4">Ready to Get Started?</h2>
+      <p className="text-slate-200/90 mb-6 max-w-2xl mx-auto">
         Book a free strategy session to walk through the roadmap and map your personalized pivot plan.
       </p>
       <a
         href="/book-session"
-        className="inline-block text-white px-8 py-4 rounded-xl font-bold text-lg transition-all desktop-hover-scale-105"
-        style={{
-          background: 'linear-gradient(135deg, #dc2626, #b91c1c)',
-          boxShadow: '0 0 20px rgba(220, 38, 38, 0.5), 0 0 40px rgba(220, 38, 38, 0.3)',
-        }}
+        className="btn-executive-gold inline-flex items-center justify-center px-8 py-4 font-bold text-base md:text-lg"
       >
         Book Your Free Strategy Session with Roadmap Walkthrough
       </a>

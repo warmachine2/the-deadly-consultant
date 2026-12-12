@@ -5,7 +5,6 @@ import { z } from "zod";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
@@ -18,7 +17,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import TopNav from "@/components/TopNav";
-import { Loader2 } from "lucide-react";
+import { Loader2, ArrowRight } from "lucide-react";
 
 const QUALIFIER_OPTIONS = [
   "Professional with 3+ years experience, currently under-earning, want $10k/mo+ PM contracts",
@@ -40,14 +39,12 @@ type FormData = z.infer<typeof formSchema>;
 
 const TZ = "America/Toronto";
 
-/** Offset in minutes between UTC and America/Toronto at a given instant. */
 const tzOffsetMs = (date: Date) => {
   const asTz = new Date(date.toLocaleString("en-US", { timeZone: TZ }));
   const asUtc = new Date(date.toLocaleString("en-US", { timeZone: "UTC" }));
   return asTz.getTime() - asUtc.getTime();
 };
 
-/** Next upcoming session among Mon 12:00 PM, Wed 12:00 PM, Sat 11:00 AM (America/Toronto), as a real (UTC) Date. */
 const getNextSession = (now: Date = new Date()): Date => {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: TZ,
@@ -61,7 +58,13 @@ const getNextSession = (now: Date = new Date()): Date => {
   }).formatToParts(now);
   const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
   const weekdayMap: Record<string, number> = {
-    Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6,
+    Sun: 0,
+    Mon: 1,
+    Tue: 2,
+    Wed: 3,
+    Thu: 4,
+    Fri: 5,
+    Sat: 6,
   };
   const dow = weekdayMap[get("weekday")] ?? 0;
   const hour = parseInt(get("hour"), 10) % 24;
@@ -71,23 +74,19 @@ const getNextSession = (now: Date = new Date()): Date => {
   const m = parseInt(get("month"), 10);
   const d = parseInt(get("day"), 10);
 
-  // Weekly schedule: [dayOfWeek, hour, minute] in Toronto time.
   const schedule: Array<[number, number, number]> = [
-    [1, 12, 0], // Monday 12:00 PM (lunch)
-    [3, 12, 0], // Wednesday 12:00 PM (lunch)
-    [6, 11, 0], // Saturday 11:00 AM
+    [1, 12, 0],
+    [3, 12, 0],
+    [6, 11, 0],
   ];
 
-  // Find the soonest upcoming session: after a session starts, roll to the next one.
   let best: Date | null = null;
   for (const [targetDow, targetHour, targetMinute] of schedule) {
     let daysAhead = (targetDow - dow + 7) % 7;
-    // Same day but session already started -> roll to next week's occurrence.
     if (daysAhead === 0 && (hour > targetHour || (hour === targetHour && minute >= targetMinute))) {
       daysAhead = 7;
     }
 
-    // Build target wall-clock time in Toronto, then convert to UTC instant.
     const naiveUtc = Date.UTC(y, m - 1, d + daysAhead, targetHour, targetMinute, 0);
     const guess = new Date(naiveUtc - tzOffsetMs(new Date(naiveUtc)));
     const sessionDate = new Date(naiveUtc - tzOffsetMs(guess));
@@ -131,27 +130,24 @@ const CountdownCard = () => {
   ];
 
   return (
-    <div className="volumetric-glass rounded-2xl p-6 mb-8 text-center">
-      <span
-        className="inline-block text-xs md:text-sm font-bold tracking-widest mb-2"
-        style={{ color: "#FFE361" }}
-      >
+    <div className="rounded-xl border border-sky-200/25 bg-[#0d233a]/65 p-5 sm:p-6 mb-8 text-center">
+      <span className="inline-block text-xs md:text-sm font-bold tracking-widest mb-2 text-[#F2C94C]">
         NEXT LIVE SESSION
       </span>
       <p className="text-white text-sm md:text-base font-medium mb-5">
         {formatSessionDate(session)} &bull;{" "}
-        {session.getDay() === 6 ? "11:00 AM – 12:00 PM EST" : "12:00 PM – 1:00 PM EST"}
+        {session.getDay() === 6 ? "11:00 AM - 12:00 PM EST" : "12:00 PM - 1:00 PM EST"}
       </p>
       <div className="grid grid-cols-4 gap-2 md:gap-3">
         {units.map(([label, value]) => (
           <div
             key={label}
-            className="rounded-xl px-2 py-3 border border-[#FFE361]/50 bg-black/40"
+            className="rounded-lg px-2 py-3 border border-sky-300/30 bg-[#122e4b]/80 shadow-inner"
           >
-            <div className="text-2xl md:text-3xl font-bold" style={{ color: "#FFE361" }}>
+            <div className="text-2xl md:text-3xl font-bold text-[#F2C94C]">
               {String(value).padStart(2, "0")}
             </div>
-            <div className="text-[10px] md:text-xs uppercase tracking-wider text-white/80">
+            <div className="text-[10px] md:text-xs uppercase tracking-wider text-slate-200/85">
               {label}
             </div>
           </div>
@@ -214,29 +210,38 @@ const FreeWorkshopPage = () => {
       <main className="container mx-auto px-4 py-8 pt-24">
         <div className="max-w-2xl mx-auto">
           {/* Direct Meeting Callout: Skip Webinar Wait */}
-          <div className="mb-8 volumetric-glass rounded-2xl p-6 md:p-8 text-center border border-[#F4C903]/30">
-            <h2 className="text-xl md:text-2xl font-bold mb-3" style={{ color: '#FFE361' }}>
+          <div className="mb-8 volumetric-glass rounded-2xl p-6 md:p-8 text-center">
+            <h2 className="text-xl md:text-2xl font-bold mb-3 text-[#F2C94C]">
               Have 3+ Years of Professional Experience? Skip the 48-Hour Webinar Wait.
             </h2>
-            <p className="text-white/80 text-sm md:text-base leading-relaxed mb-6 max-w-xl mx-auto">
-              Book your private <strong className="text-white font-semibold">15-Minute Experience Diagnostic & Resume Audit</strong> directly with Hassan below. We will pull up your LinkedIn live, match your background to active $85–$120/hr contracts on the board, and check if you qualify for one of our <strong className="text-white font-semibold">10 Founding Case-Study Scholarships (50% Off)</strong>.
+            <p className="text-slate-200/90 text-sm md:text-base leading-relaxed mb-6 max-w-xl mx-auto">
+              Book your private{" "}
+              <strong className="text-white font-semibold">
+                15-Minute Experience Diagnostic &amp; Resume Audit
+              </strong>{" "}
+              directly with Hassan below. We will pull up your LinkedIn live, match your background to active $85-$120/hr contracts on the board, and check if you qualify for one of our{" "}
+              <strong className="text-white font-semibold">
+                10 Founding Case-Study Scholarships (50% Off)
+              </strong>
+              .
             </p>
             <Link to="/book-session">
-              <button type="button" className="px-6 py-3 rounded-xl font-bold text-sm md:text-base transition-colors duration-300 whitespace-nowrap volumetric-glass-button border-2 border-[#F4C903] text-[#F4C903] hover:text-white cta-glow-pulse">
-                Book Private 15-Min Diagnostic Call →
+              <button
+                type="button"
+                className="btn-executive-cyan px-6 py-3 font-bold text-sm md:text-base whitespace-nowrap cursor-pointer"
+              >
+                <span>Book Private 15-Min Diagnostic Call</span>
+                <ArrowRight className="ml-2 h-4 w-4" />
               </button>
             </Link>
           </div>
 
-          <div className="volumetric-glass rounded-2xl p-8 md:p-12">
-            <h1
-              className="text-3xl md:text-4xl font-bold mb-4 text-center"
-              style={{ color: "#FFE361" }}
-            >
-              Free Live Workshop: How to Land $10k–$18k/mo Data &amp; AI Orchestration PM
+          <div className="volumetric-glass rounded-2xl p-6 sm:p-9 md:p-12">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-center text-[#F2C94C] leading-tight">
+              Free Live Workshop: How to Land $10k-$18k/mo Data &amp; AI Orchestration PM
               Consulting Contracts
             </h1>
-            <p className="text-white text-center mb-8 text-base md:text-lg">
+            <p className="text-slate-100 text-center mb-8 text-base md:text-lg">
               I&rsquo;ll show you the exact roadmap + the hidden job board I used to go from
               $3.5k/mo to $18k/mo take-home.
             </p>
@@ -247,7 +252,7 @@ const FreeWorkshopPage = () => {
               <button
                 type="button"
                 disabled={isSubmitting}
-                className="cta-red w-full px-6 py-3.5 font-bold text-white text-base md:text-lg tracking-wide shadow-none"
+                className="btn-executive-gold w-full px-6 py-4 font-bold text-base md:text-lg tracking-wide cursor-pointer"
                 onClick={form.handleSubmit(onSubmit)}
               >
                 {isSubmitting ? (
@@ -256,25 +261,28 @@ const FreeWorkshopPage = () => {
                     Reserving...
                   </>
                 ) : (
-                  "Reserve My Free Spot"
+                  <>
+                    <span>Reserve My Free Spot</span>
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </>
                 )}
               </button>
             </div>
 
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                 <FormField
                   control={form.control}
                   name="firstName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white text-[17px] font-medium mb-1">
+                      <FormLabel className="text-slate-100 text-base font-semibold mb-1">
                         First Name (required)
                       </FormLabel>
                       <FormControl>
                         <Input
                           placeholder="First Name"
-                          className="bg-input border-border text-[17px] md:text-[15px]"
+                          className="text-[17px] md:text-[15px]"
                           {...field}
                         />
                       </FormControl>
@@ -288,14 +296,14 @@ const FreeWorkshopPage = () => {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white text-[17px] font-medium mb-1">
+                      <FormLabel className="text-slate-100 text-base font-semibold mb-1">
                         Email (required)
                       </FormLabel>
                       <FormControl>
                         <Input
                           type="email"
                           placeholder="you@example.com"
-                          className="bg-input border-border text-[17px] md:text-[15px]"
+                          className="text-[17px] md:text-[15px]"
                           {...field}
                         />
                       </FormControl>
@@ -309,13 +317,13 @@ const FreeWorkshopPage = () => {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white text-[17px] font-medium mb-1">
-                        Phone/WhatsApp (For joining academy whatsapp group later on)
+                      <FormLabel className="text-slate-100 text-base font-semibold mb-1">
+                        Phone/WhatsApp (For joining academy WhatsApp group later on)
                       </FormLabel>
                       <FormControl>
                         <Input
                           placeholder="+1 555 123 4567"
-                          className="bg-input border-border text-[17px] md:text-[15px]"
+                          className="text-[17px] md:text-[15px]"
                           {...field}
                         />
                       </FormControl>
@@ -329,29 +337,27 @@ const FreeWorkshopPage = () => {
                   name="qualifier"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white text-[17px] font-medium mb-1">
+                      <FormLabel className="text-slate-100 text-base font-semibold mb-1">
                         Which best describes you?
                       </FormLabel>
                       <FormControl>
                         <RadioGroup
                           onValueChange={field.onChange}
                           value={field.value}
-                          className="space-y-3 mt-2"
+                          className="space-y-2.5 mt-2"
                         >
                           {QUALIFIER_OPTIONS.map((option) => (
                             <label
                               key={option}
                               htmlFor={option}
-                              className="flex items-start gap-3 p-3 rounded-xl cursor-pointer transition-colors hover:bg-white/5 has-[:checked]:bg-white/10"
+                              className="flex items-start gap-3 p-3.5 rounded-[10px] border border-sky-200/20 bg-[#0d2238]/65 cursor-pointer transition-colors hover:bg-[#13304d]/80 hover:border-sky-300/40 has-[:checked]:border-[#F2C94C]/70 has-[:checked]:bg-[#17395b]/85"
                             >
                               <RadioGroupItem
                                 value={option}
                                 id={option}
-                                className="mt-0.5 h-5 w-5 border-white/60 text-white data-[state=checked]:border-[#F4C903] data-[state=checked]:text-[#F4C903] data-[state=checked]:bg-[#F4C903]/10 [&>span>svg]:h-3.5 [&>span>svg]:w-3.5 [&>span>svg]:fill-[#F4C903]"
+                                className="mt-0.5 h-5 w-5 border-sky-200/60 text-white data-[state=checked]:border-[#F2C94C] data-[state=checked]:text-[#F2C94C] data-[state=checked]:bg-[#F2C94C]/15 [&>span>svg]:h-3.5 [&>span>svg]:w-3.5 [&>span>svg]:fill-[#F2C94C]"
                               />
-                              <span className="text-white text-[15px] leading-snug">
-                                {option}
-                              </span>
+                              <span className="text-white text-[15px] leading-snug">{option}</span>
                             </label>
                           ))}
                         </RadioGroup>

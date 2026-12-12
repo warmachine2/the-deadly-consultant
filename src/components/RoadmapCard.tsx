@@ -24,7 +24,6 @@ const RoadmapCard = ({ className }: { className?: string }) => {
     loadPage();
   }, []);
 
-  // Extract YouTube URL and derive thumbnail
   const extractYoutubeUrl = (html: string): string | null => {
     const iframeMatch = html.match(/<iframe[^>]+src="([^"]+youtube[^"]+)"/i);
     return iframeMatch ? iframeMatch[1] : null;
@@ -41,15 +40,19 @@ const RoadmapCard = ({ className }: { className?: string }) => {
     ? getYoutubeThumbnail(youtubeUrl)
     : pageContent?.feature_image || fallbackRoadmapThumb;
 
-  // Teaser data (dynamic from fetched content)
   const teaser = {
-    title: pageContent?.title || "2026 Data & AI Orchestration PM Roadmap – Unlock Your $10k/mo Pivot",
-    excerpt: pageContent?.excerpt || "Stuck grinding $3k-$4k/mo despite your engineering skills? AI’s eating jobs—pivot to Data & AI Orchestration PM roles for $17k/mo+ remote freedom. Get the cracked blueprint: mindset, hybrid PM, vendor-grade tools, and certs (PMP, PSM, CPMAI).",
+    title:
+      pageContent?.title || "2026 Data & AI Orchestration PM Roadmap - Unlock Your $10k/mo Pivot",
+    excerpt:
+      pageContent?.excerpt ||
+      "Stuck grinding $3k-$4k/mo despite your engineering skills? AI is reshaping jobs - pivot to Data & AI Orchestration PM roles for $17k/mo+ remote freedom. Get the blueprint: mindset, hybrid PM, vendor-grade tools, and certs (PMP, PSM, CPMAI).",
   };
 
   if (loading) {
     return (
-      <article className={`volumetric-glass rounded-2xl overflow-hidden hover-lift col-span-full md:col-span-1 animate-pulse ${className || ""}`}>
+      <article
+        className={`volumetric-glass rounded-2xl overflow-hidden hover-lift col-span-full md:col-span-1 animate-pulse ${className || ""}`}
+      >
         <div className="h-48 bg-muted" />
         <div className="p-5 space-y-2">
           <div className="h-6 bg-muted rounded" />
@@ -62,8 +65,9 @@ const RoadmapCard = ({ className }: { className?: string }) => {
 
   return (
     <Link to="/2026-bi-fintech-consulting-roadmap-pdf-unlock" className="block">
-      <article className={`volumetric-glass rounded-2xl overflow-hidden hover-lift cursor-pointer group col-span-full md:col-span-1 ${className || ""}`}>
-        {/* Dynamic Thumbnail from YouTube */}
+      <article
+        className={`volumetric-glass rounded-2xl overflow-hidden hover-lift cursor-pointer group col-span-full md:col-span-1 ${className || ""}`}
+      >
         {thumbnail ? (
           <div className="relative h-48 overflow-hidden">
             <img
@@ -71,30 +75,24 @@ const RoadmapCard = ({ className }: { className?: string }) => {
               alt={teaser.title}
               className="w-full h-full object-cover transition-transform duration-300"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f34]/50 to-transparent" />
           </div>
         ) : (
           <div className="h-48 bg-gradient-to-br from-primary/30 to-accent/30 flex items-center justify-center">
-            <span className="text-4xl">🚀</span> {/* Fallback if no video */}
+            <span className="text-4xl">🚀</span>
           </div>
         )}
 
-        {/* Content (Teaser Only – ~half the full page) */}
         <div className="p-5">
           <h3 className="text-xl font-bold text-white mb-2 line-clamp-1 transition-colors">
             {teaser.title}
           </h3>
-          
-          <p className="text-sm mb-6 line-clamp-3 text-white">
-            {teaser.excerpt}
-          </p>
 
-          {/* CTA Button: Plain red, enticing link to full page */}
-          <span
-            className="w-full flex items-center justify-center gap-2 bg-red-600 text-white px-6 py-3 rounded-xl font-bold text-sm transition-colors shadow-lg"
-          >
+          <p className="text-sm mb-6 line-clamp-3 text-slate-100/90">{teaser.excerpt}</p>
+
+          <span className="btn-executive-cyan w-full flex items-center justify-center gap-2 px-6 py-3 font-bold text-sm">
             Unlock Full Roadmap
-            <ArrowRight className="w-4 h-4 transition-transform" />
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>
       </article>
