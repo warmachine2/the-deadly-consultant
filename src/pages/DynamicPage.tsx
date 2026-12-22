@@ -306,8 +306,8 @@ const DynamicPage = () => {
                   height: auto !important;
                   margin: 0 auto 1.5rem auto !important;
                   border-radius: 1rem !important;
-                  background: #000;
-                  object-fit: cover;
+                  background: #06101c;
+                  object-fit: contain;
                 }
 
                 @media (min-width: 768px) {
