@@ -235,8 +235,14 @@ const JobAnalyticsCharts: React.FC<JobAnalyticsChartsProps> = ({
       backgroundColor: 'rgba(0, 212, 255, 0.2)',
       fill: true,
       tension: 0.4,
-      pointBackgroundColor: '#FFDD40',
+      segment: {
+        borderDash: (ctx: any) => (timelineData[ctx.p1DataIndex]?.isCurrentWeek ? [6, 4] : undefined),
+      },
+      pointBackgroundColor: timelineData.map(bucket =>
+        bucket.isCurrentWeek ? 'rgba(0, 212, 255, 0.95)' : '#FFDD40'
+      ),
       pointBorderColor: '#FFDD40',
+      pointBorderWidth: timelineData.map(bucket => (bucket.isCurrentWeek ? 2.5 : 1)),
       pointRadius: 5,
       pointHoverRadius: 8,
     }],
@@ -252,6 +258,18 @@ const JobAnalyticsCharts: React.FC<JobAnalyticsChartsProps> = ({
         text: 'Jobs Over Time',
         color: '#FFDD40',
         font: { size: isMobile ? 14 : 16, weight: 'bold' as const },
+      },
+      tooltip: {
+        callbacks: {
+          label: (ctx: any) => {
+            const bucket = timelineData[ctx.dataIndex];
+            if (!bucket) return `Jobs Posted: ${ctx.parsed.y}`;
+            if (bucket.isCurrentWeek) {
+              return `Jobs Posted (Day ${bucket.elapsedDays} of 7 - week in progress): ${bucket.count}`;
+            }
+            return `Jobs Posted: ${bucket.count}`;
+          },
+        },
       },
     },
     scales: {

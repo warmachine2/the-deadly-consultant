@@ -5,6 +5,8 @@ export interface JobTimelineBucket {
   count: number;
   startDate: Date;
   endDate: Date;
+  isCurrentWeek?: boolean;
+  elapsedDays?: number;
 }
 
 const parseJobDate = (value: string): Date | null => {
@@ -36,11 +38,20 @@ export const buildJobTimeline = (
       existing.count++;
       continue;
     }
+    const weekEnd = endOfWeek(date, { weekStartsOn: 1 });
+    const isCurrentWeek = weekEnd.getTime() > windowEnd.getTime();
+    const elapsedDays = isCurrentWeek
+      ? Math.max(1, Math.min(7, Math.floor((windowEnd.getTime() - weekStart.getTime()) / 86400000) + 1))
+      : 7;
     buckets.set(key, {
-      label: format(weekStart, 'MMM d, yyyy'),
+      label: isCurrentWeek
+        ? `${format(weekStart, 'MMM d, yyyy')} (Wk so far)`
+        : format(weekStart, 'MMM d, yyyy'),
       count: 1,
       startDate: new Date(Math.max(weekStart.getTime(), windowStart.getTime())),
-      endDate: new Date(Math.min(endOfWeek(date, { weekStartsOn: 1 }).getTime(), windowEnd.getTime())),
+      endDate: new Date(Math.min(weekEnd.getTime(), windowEnd.getTime())),
+      isCurrentWeek,
+      elapsedDays,
     });
   }
 
