@@ -74,9 +74,11 @@ export function isVerticalIframeTag(tag: string): boolean {
   return false;
 }
 
-/** True only when every video iframe in the post is portrait. */
+/** True only when every video iframe/video in the post is portrait. */
 export function isVerticalVideo(_title?: string, html?: string): boolean {
   if (!html) return false;
   const videoIframes = (html.match(/<iframe[^>]*>/gi) || []).filter(isVideoIframeTag);
-  return videoIframes.length > 0 && videoIframes.every(isVerticalIframeTag);
+  const verticalNativeVideos = (html.match(/<video[^>]*data-vertical=["']?true[^>]*>/gi) || []);
+  if (videoIframes.length === 0) return verticalNativeVideos.length > 0;
+  return videoIframes.every(isVerticalIframeTag);
 }

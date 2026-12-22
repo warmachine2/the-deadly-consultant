@@ -14,11 +14,13 @@ const ProofTile = ({ className }: { className?: string }) => {
       <article
         className={`volumetric-glass rounded-2xl overflow-hidden hover-lift cursor-pointer group col-span-full md:col-span-1 ${className || ""}`}
       >
-        <div className="relative h-48 overflow-hidden">
+        <div className="relative h-72 overflow-hidden bg-[#06101c]">
           <img
             src={fallbackProofThumb}
             alt={teaser.title}
-            className="w-full h-full object-cover transition-transform duration-300"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-[1.02]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f34]/50 to-transparent" />
         </div>

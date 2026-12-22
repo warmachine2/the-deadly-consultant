@@ -53,7 +53,7 @@ const RoadmapCard = ({ className }: { className?: string }) => {
       <article
         className={`volumetric-glass rounded-2xl overflow-hidden hover-lift col-span-full md:col-span-1 animate-pulse ${className || ""}`}
       >
-        <div className="h-48 bg-muted" />
+        <div className="h-72 bg-muted" />
         <div className="p-5 space-y-2">
           <div className="h-6 bg-muted rounded" />
           <div className="h-4 bg-muted rounded w-3/4" />
@@ -69,16 +69,18 @@ const RoadmapCard = ({ className }: { className?: string }) => {
         className={`volumetric-glass rounded-2xl overflow-hidden hover-lift cursor-pointer group col-span-full md:col-span-1 ${className || ""}`}
       >
         {thumbnail ? (
-          <div className="relative h-48 overflow-hidden">
+          <div className="relative h-72 overflow-hidden bg-[#06101c]">
             <img
               src={thumbnail}
               alt={teaser.title}
-              className="w-full h-full object-cover transition-transform duration-300"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-[1.02]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f34]/50 to-transparent" />
           </div>
         ) : (
-          <div className="h-48 bg-gradient-to-br from-primary/30 to-accent/30 flex items-center justify-center">
+          <div className="h-72 bg-gradient-to-br from-primary/30 to-accent/30 flex items-center justify-center">
             <span className="text-4xl">🚀</span>
           </div>
         )}

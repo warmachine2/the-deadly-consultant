@@ -20,6 +20,7 @@ interface BlogCardProps {
 
 const BlogCard = ({ post, onClick, className }: BlogCardProps) => {
   const [imageError, setImageError] = useState(false);
+  const [isPortrait, setIsPortrait] = useState(() => /^EP\s*#?\s*\d+/i.test(post.title));
 
   return (
     <article
@@ -28,17 +29,51 @@ const BlogCard = ({ post, onClick, className }: BlogCardProps) => {
     >
       {/* Image */}
       {post.feature_image && !imageError ? (
-        <div className="relative h-48 overflow-hidden">
-          <img
-            src={post.feature_image}
-            alt={post.title}
-            className="w-full h-full object-cover transition-transform duration-300"
-            onError={() => setImageError(true)}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f34]/45 to-transparent" />
-        </div>
+        isPortrait ? (
+          <div className="relative h-72 overflow-hidden bg-[#06101c]">
+            <img
+              src={post.feature_image}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-45 pointer-events-none select-none"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#06101c]/20 via-transparent to-[#0b1f34]/55" />
+            <img
+              src={post.feature_image}
+              alt={post.title}
+              loading="lazy"
+              decoding="async"
+              onLoad={(e) => {
+                const img = e.currentTarget;
+                setIsPortrait(img.naturalHeight > img.naturalWidth);
+              }}
+              onError={() => setImageError(true)}
+              className="relative z-10 w-full h-full object-contain py-1.5 transition-transform duration-300 group-hover:scale-[1.02] drop-shadow-[0_10px_24px_rgba(0,0,0,0.65)]"
+            />
+          </div>
+        ) : (
+          <div className="relative h-72 overflow-hidden bg-[#06101c]">
+            <img
+              src={post.feature_image}
+              alt={post.title}
+              loading="lazy"
+              decoding="async"
+              onLoad={(e) => {
+                const img = e.currentTarget;
+                if (img.naturalHeight > img.naturalWidth) {
+                  setIsPortrait(true);
+                }
+              }}
+              onError={() => setImageError(true)}
+              className="w-full h-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f34]/45 to-transparent" />
+          </div>
+        )
       ) : (
-        <div className="h-48 bg-gradient-to-br from-[#183b5c]/60 to-[#0e263e]/80 flex items-center justify-center">
+        <div className="h-72 bg-gradient-to-br from-[#183b5c]/60 to-[#0e263e]/80 flex items-center justify-center">
           <span className="text-4xl">📄</span>
         </div>
       )}

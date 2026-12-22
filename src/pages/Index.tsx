@@ -35,8 +35,7 @@ const Index = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [fullContent, setFullContent] = useState<string>("");
   const [modalLoading, setModalLoading] = useState(false);
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
+  const [visibleCount, setVisibleCount] = useState(24);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
@@ -51,10 +50,9 @@ const Index = () => {
     return Array.from(tagSet).sort();
   }, [posts]);
 
-  // Fetch initial posts
+  // Load full local blog catalog once for instant search & tag filtering
   useEffect(() => {
     const loadPosts = async () => {
-      // Drop any cached Ghost post lists so the grid always reflects the latest episodes.
       try {
         Object.keys(sessionStorage)
           .filter((key) => key.startsWith("ghost:posts:"))
@@ -63,14 +61,13 @@ const Index = () => {
       setLoading(true);
       try {
         const [response, pinned] = await Promise.all([
-          fetchPosts(1, 20),
+          fetchPosts(1, 500),
           Promise.all(PINNED_POST_SLUGS.map((slug) => fetchPostBySlug(slug).catch(() => null))),
         ]);
         const pinnedPosts = pinned.filter((p): p is NonNullable<typeof p> => p !== null).map(transformGhostPost);
         const transformedPosts = dedupePosts([...pinnedPosts, ...response.posts.map(transformGhostPost)]);
         setPosts(transformedPosts);
         setFilteredPosts(transformedPosts);
-        setHasMore(response.meta.pagination.page < response.meta.pagination.pages);
       } catch (error) {
         console.error("Error loading posts:", error);
       } finally {
@@ -85,10 +82,12 @@ const Index = () => {
     let filtered = [...posts];
 
     if (searchQuery) {
+      const q = searchQuery.toLowerCase();
       filtered = filtered.filter(
         (post) =>
-          post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()),
+          post.title.toLowerCase().includes(q) ||
+          post.excerpt.toLowerCase().includes(q) ||
+          post.tags?.some((t) => t.name.toLowerCase().includes(q)),
       );
     }
 
@@ -101,35 +100,20 @@ const Index = () => {
     }
 
     setFilteredPosts(filtered);
+    setVisibleCount(24);
   }, [searchQuery, posts, selectedTags]);
 
-  // Infinite scroll
+  // Progressive render on scroll while keeping search/tags instant across all posts
   useEffect(() => {
     const handleScroll = () => {
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500 && !loading && hasMore) {
-        loadMorePosts();
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
+        setVisibleCount((prev) => (prev < filteredPosts.length ? prev + 24 : prev));
       }
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [loading, hasMore, page]);
-
-  const loadMorePosts = async () => {
-    setLoading(true);
-    try {
-      const nextPage = page + 1;
-      const response = await fetchPosts(nextPage, 20);
-      const transformedPosts = response.posts.map(transformGhostPost);
-      setPosts((prev) => dedupePosts([...prev, ...transformedPosts]));
-      setPage(nextPage);
-      setHasMore(response.meta.pagination.page < response.meta.pagination.pages);
-    } catch (error) {
-      console.error("Error loading more posts:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [filteredPosts.length]);
 
   const handlePostClick = useCallback((post: BlogPost) => {
     if (!post?.slug) return;
@@ -208,7 +192,7 @@ const Index = () => {
                     const walkthroughPost = walkthroughIndex !== -1 ? postsToShow.splice(walkthroughIndex, 1)[0] : null;
 
                     // Episodes descending by EP#, then non-numbered articles newest first
-                    postsToShow = sortBlogPosts(postsToShow);
+                    postsToShow = sortBlogPosts(postsToShow).slice(0, visibleCount);
 
                     return (
                       <>

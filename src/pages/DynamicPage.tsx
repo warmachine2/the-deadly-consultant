@@ -297,19 +297,23 @@ const DynamicPage = () => {
 
                 /* Vertical (Shorts-style) embeds - forced 9:16, centered */
                                 .dynamic-page-content.vertical-embed iframe[src*="youtube.com/embed"],
-                                .dynamic-page-content .vertical-embed iframe[src*="youtube.com/embed"] {
+                                .dynamic-page-content .vertical-embed iframe[src*="youtube.com/embed"],
+                                .dynamic-page-content video[data-vertical="true"] {
                   display: block !important;
                   width: 100% !important;
                   max-width: 380px !important;
                   aspect-ratio: 9 / 16 !important;
                   height: auto !important;
-                  margin: 0 auto !important;
+                  margin: 0 auto 1.5rem auto !important;
                   border-radius: 1rem !important;
+                  background: #000;
+                  object-fit: cover;
                 }
 
                 @media (min-width: 768px) {
                                     .dynamic-page-content.vertical-embed iframe[src*="youtube.com/embed"],
-                                    .dynamic-page-content .vertical-embed iframe[src*="youtube.com/embed"] {
+                                    .dynamic-page-content .vertical-embed iframe[src*="youtube.com/embed"],
+                                    .dynamic-page-content video[data-vertical="true"] {
                     max-width: 440px !important;
                   }
                 }
