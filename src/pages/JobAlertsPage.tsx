@@ -16,7 +16,16 @@ import { Calendar as CalendarComponent } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
-import { normalizeCountry, buildCountryFilterOptions, extractCity, formatCardCityCountry } from '@/lib/countryUtils';
+import {
+  normalizeCountry,
+  buildCountryFilterOptions,
+  extractCity,
+  formatCardCityCountry,
+  isCanadaLocation,
+  matchesCityFilter,
+  ONTARIO_REMOTE_UNLISTED_VALUE,
+  CITY_NOT_LISTED_VALUE,
+} from '@/lib/countryUtils';
 import JobAnalyticsCharts from '@/components/JobAnalyticsCharts';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
@@ -1470,7 +1479,7 @@ const JobAlertsPage: React.FC = () => {
       if (city) {
         citySet.add(city);
         // Track which countries each city belongs to (for cascading City dropdown)
-        const country = normalizeCountry(job.location, job.source);
+        const country = isCanadaLocation(job.location, job.source) ? 'Canada' : normalizeCountry(job.location, job.source);
         if (country) {
           const set = cityCountriesMap.get(city) ?? new Set<string>();
           set.add(country);
@@ -1480,7 +1489,7 @@ const JobAlertsPage: React.FC = () => {
       
       if (job.location) {
         locationSet.add(job.location);
-        const country = normalizeCountry(job.location, job.source);
+        const country = isCanadaLocation(job.location, job.source) ? 'Canada' : normalizeCountry(job.location, job.source);
         if (country) {
           countrySet.add(country);
         }
@@ -1513,12 +1522,19 @@ const JobAlertsPage: React.FC = () => {
   // Country dropdown options, including the "Other" bucket the chart uses
   const countryOptions = useMemo(() => buildCountryFilterOptions(countries), [countries]);
 
-  // Reset city selection when it doesn't exist in the selected country's city list
+  // Reset city selection when it doesn't apply to the selected country
   useEffect(() => {
-    if (selectedLocation !== 'all' && !availableCities.includes(selectedLocation)) {
+    if (selectedLocation === 'all' || selectedLocation === CITY_NOT_LISTED_VALUE) return;
+    if (selectedLocation === ONTARIO_REMOTE_UNLISTED_VALUE) {
+      if (selectedCountry !== 'Canada' && selectedCountry !== 'all') {
+        setSelectedLocation('all');
+      }
+      return;
+    }
+    if (data.length > 0 && !availableCities.includes(selectedLocation)) {
       setSelectedLocation('all');
     }
-  }, [selectedCountry, selectedLocation, availableCities]);
+  }, [data.length, selectedCountry, selectedLocation, availableCities]);
 
   const filteredAndSortedData = useMemo(() => {
     let filtered = [...data];
@@ -1537,20 +1553,19 @@ const JobAlertsPage: React.FC = () => {
     // Country filter
     if (selectedCountry !== 'all') {
       filtered = filtered.filter(row => {
+        if (selectedCountry === 'Canada') {
+          return isCanadaLocation(row.location, row.source);
+        }
         if (selectedCountry === 'Other') {
-          const c = normalizeCountry(row.location, row.source);
-          return c !== 'Canada' && c !== 'USA';
+          return !isCanadaLocation(row.location, row.source) && normalizeCountry(row.location, row.source) !== 'USA';
         }
         return normalizeCountry(row.location, row.source) === selectedCountry;
       });
     }
 
-    // Location filter (by city — extracted from the work type / location description)
+    // Location filter (supports Ontario + Remote + City Not Listed preset)
     if (selectedLocation !== 'all') {
-      filtered = filtered.filter(row => {
-        const city = extractCity(row.workType, row.location, row.comments);
-        return city === selectedLocation;
-      });
+      filtered = filtered.filter(row => matchesCityFilter(row, selectedLocation));
     }
     
     // Experience filter
@@ -1983,6 +1998,10 @@ const JobAlertsPage: React.FC = () => {
                         className="px-4 py-3 h-11 rounded-xl bg-[#0F2336] border border-white/20 text-white text-sm focus:outline-none focus:border-[#FFDD40]/50 transition-colors cursor-pointer"
                       >
                         <option value="all" className="bg-[#0F2336] text-white">All Cities</option>
+                        {(selectedCountry === 'Canada' || selectedCountry === 'all') && (
+                          <option value={ONTARIO_REMOTE_UNLISTED_VALUE} className="bg-[#0F2336] text-white">Ontario, Remote &amp; City Not Listed</option>
+                        )}
+                        <option value={CITY_NOT_LISTED_VALUE} className="bg-[#0F2336] text-white">City Not Listed</option>
                         {availableCities.map(city => (
                           <option key={city} value={city} className="bg-[#0F2336] text-white">{city}</option>
                         ))}
@@ -2121,15 +2140,41 @@ const JobAlertsPage: React.FC = () => {
                     </div>
                     
                     {/* Active Filters Display */}
-                    {(selectedRoleType !== 'all' || selectedSources.length > 0) && (
+                    {(selectedCountry !== 'all' || selectedLocation !== 'all' || selectedRoleType !== 'all' || selectedSources.length > 0) && (
                       <div className="flex items-center gap-2 flex-wrap">
+                        {selectedCountry !== 'all' && (
+                          <span className="px-3 py-1.5 rounded-full text-sm font-medium flex items-center gap-1" style={{
+                            backgroundColor: 'rgba(255, 221, 64, 0.2)',
+                            color: '#FFDD40'
+                          }}>
+                            {selectedCountry}
+                            <button onClick={() => setSelectedCountry('all')} className="ml-1 hover:opacity-70" aria-label="Remove country filter">
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        )}
+                        {selectedLocation !== 'all' && (
+                          <span className="px-3 py-1.5 rounded-full text-sm font-medium flex items-center gap-1" style={{
+                            backgroundColor: 'rgba(255, 221, 64, 0.2)',
+                            color: '#FFDD40'
+                          }}>
+                            {selectedLocation === ONTARIO_REMOTE_UNLISTED_VALUE
+                              ? 'Ontario, Remote & City Not Listed'
+                              : selectedLocation === CITY_NOT_LISTED_VALUE
+                                ? 'City Not Listed'
+                                : selectedLocation}
+                            <button onClick={() => setSelectedLocation('all')} className="ml-1 hover:opacity-70" aria-label="Remove city filter">
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        )}
                         {selectedRoleType !== 'all' && (
                           <span className="px-3 py-1.5 rounded-full text-sm font-medium flex items-center gap-1" style={{
                             backgroundColor: 'rgba(255, 221, 64, 0.2)',
                             color: '#FFDD40'
                           }}>
                             {selectedRoleType}
-                            <button onClick={() => setSelectedRoleType('all')} className="ml-1 hover:opacity-70">
+                            <button onClick={() => setSelectedRoleType('all')} className="ml-1 hover:opacity-70" aria-label="Remove role type filter">
                               <X className="w-3 h-3" />
                             </button>
                           </span>
@@ -2139,8 +2184,10 @@ const JobAlertsPage: React.FC = () => {
                             backgroundColor: 'rgba(255, 221, 64, 0.2)',
                             color: '#FFDD40'
                           }}>
-                            {selectedSources.length} source{selectedSources.length !== 1 ? 's' : ''}
-                            <button onClick={() => setSelectedSources([])} className="ml-1 hover:opacity-70">
+                            {selectedSources.length === 1
+                              ? getSourceDisplayName(selectedSources[0])
+                              : `${selectedSources.length} sources`}
+                            <button onClick={() => setSelectedSources([])} className="ml-1 hover:opacity-70" aria-label="Remove sources filter">
                               <X className="w-3 h-3" />
                             </button>
                           </span>

@@ -181,6 +181,66 @@ export interface CardCityJob {
 }
 
 export const CITY_NOT_LISTED = 'City not listed';
+export const ONTARIO_REMOTE_UNLISTED_VALUE = 'ontario_remote_unlisted';
+export const CITY_NOT_LISTED_VALUE = 'city_not_listed';
+
+const CA_CITY_FALLBACK_PATTERN = /\b(TORONTO|MONTREAL|VANCOUVER|CALGARY|OTTAWA|EDMONTON|QUEBEC|ONTARIO|MISSISSAUGA|BRAMPTON|HAMILTON|WINNIPEG)\b/;
+
+/**
+ * True when a job's raw location belongs to Canada, including Hassan's Recruiter
+ * Network rows (where normalizeCountry intentionally keeps raw display text).
+ */
+export const isCanadaLocation = (rawLocation?: string, source?: string): boolean => {
+  if (normalizeCountry(rawLocation, source) === 'Canada') return true;
+  if (typeof rawLocation !== 'string' || !rawLocation.trim()) return false;
+  const upper = rawLocation.trim().replace(/[\r\n]+/g, '').toUpperCase();
+  return upper.includes('CANADA') || CA_PROVINCE_PATTERN.test(upper) || CA_CITY_FALLBACK_PATTERN.test(upper);
+};
+
+const NON_ONTARIO_CANADA_CITIES = new Set([
+  'calgary', 'vancouver', 'montreal', 'winnipeg', 'edmonton', 'victoria',
+  'regina', 'burnaby', 'surrey', 'richmond', 'longueuil', 'laurent',
+  'lower mainland', 'agassiz', 'lorette', 'halifax', 'saskatoon',
+  'quebec city', 'laval', 'gatineau', 'kelowna',
+]);
+
+const ONTARIO_CITIES = new Set([
+  'toronto', 'mississauga', 'ottawa', 'brampton', 'hamilton', 'london',
+  'north york', 'guelph', 'location guelph', 'north bay', 'burlington',
+  'cambridge', 'concord', 'tiverton', 'woodville', 'saint jacobs', 'markham',
+  'vaughan', 'oakville', 'waterloo', 'kitchener', 'scarborough', 'etobicoke',
+  'richmond hill', 'windsor', 'kingston', 'sudbury', 'thunder bay', 'barrie',
+  'oshawa', 'whitby', 'ajax', 'pickering', 'milton', 'st. catharines',
+  'niagara falls', 'newmarket', 'aurora', 'kanata', 'nepean', 'orleans',
+  'brantford', 'peterborough', 'sarnia', 'sault ste. marie', 'belleville',
+  'welland', 'cornwall', 'chatham', 'stratford', 'woodstock', 'orillia',
+  'orangeville', 'halton', 'peel', 'york region', 'gta', 'greater toronto area',
+]);
+
+/** True when a job maps to an Ontario city or explicitly references Ontario / ON. */
+export const isOntarioJob = (job: CardCityJob): boolean => {
+  const cardCity = formatCardCity(job).toLowerCase();
+  if (NON_ONTARIO_CANADA_CITIES.has(cardCity)) return false;
+  if (ONTARIO_CITIES.has(cardCity)) return true;
+  const combined = `${asText(job.workType)} ${asText(job.location)} ${asText(job.comments)}`;
+  return /\bontario\b/i.test(combined) || /(?:,\s*|\s+)ON\b/.test(combined);
+};
+
+/**
+ * Shared city filter matcher supporting exact city names plus the
+ * "Ontario, Remote & City Not Listed" preset and standalone "City Not Listed".
+ */
+export const matchesCityFilter = (job: CardCityJob, selectedLocation: string): boolean => {
+  if (selectedLocation === 'all') return true;
+  if (selectedLocation === ONTARIO_REMOTE_UNLISTED_VALUE) {
+    const cardCity = formatCardCity(job);
+    return cardCity === CITY_NOT_LISTED || cardCity === 'Remote' || isOntarioJob(job);
+  }
+  if (selectedLocation === CITY_NOT_LISTED_VALUE) {
+    return formatCardCity(job) === CITY_NOT_LISTED;
+  }
+  return extractCity(job.workType ?? '', job.location ?? '', job.comments ?? '') === selectedLocation;
+};
 
 /**
  * City label for job card headers and the table Location column, built on the

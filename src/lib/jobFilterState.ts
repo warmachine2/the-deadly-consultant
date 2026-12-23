@@ -1,8 +1,13 @@
 // Shared job-board filter state (KAN-413).
 //
-// The board loads with an unbounded date range (both bounds undefined) so every
-// job is visible, and "Clear Filters" must return to that exact same state
-// instead of re-locking the range to the current month.
+// The board lands pre-filtered to Canada + Ontario/Remote/City Not Listed +
+// Hassan's Recruiter Network without removing any underlying rows. Clicking
+// "Clear Filters" resets to EMPTY_JOB_FILTERS so every job across North America
+// is immediately visible.
+
+import { ONTARIO_REMOTE_UNLISTED_VALUE } from "./countryUtils";
+
+export const DEFAULT_LANDING_SOURCE = "Hassan's recruiter Network";
 
 export type JobFilterState = {
   searchQuery: string;
@@ -20,6 +25,20 @@ export type JobFilterState = {
 
 export const INITIAL_JOB_FILTERS: JobFilterState = {
   searchQuery: "",
+  selectedCountry: "Canada",
+  selectedLocation: ONTARIO_REMOTE_UNLISTED_VALUE,
+  selectedRoleType: "all",
+  startDate: undefined,
+  endDate: undefined,
+  experienceFilter: "all",
+  salaryFilter: "all",
+  workTypeFilter: "all",
+  selectedSources: [DEFAULT_LANDING_SOURCE],
+  currentPage: 1,
+};
+
+export const EMPTY_JOB_FILTERS: JobFilterState = {
+  searchQuery: "",
   selectedCountry: "all",
   selectedLocation: "all",
   selectedRoleType: "all",
@@ -32,10 +51,10 @@ export const INITIAL_JOB_FILTERS: JobFilterState = {
   currentPage: 1,
 };
 
-// Clearing returns a fresh copy of the initial state, so the date bounds are
-// never rebuilt from "today".
+// Clearing returns a fresh copy of the empty state so every job across North
+// America is visible and date bounds are never rebuilt from "today".
 export const clearedJobFilters = (): JobFilterState => ({
-  ...INITIAL_JOB_FILTERS,
+  ...EMPTY_JOB_FILTERS,
   selectedSources: [],
 });
 
