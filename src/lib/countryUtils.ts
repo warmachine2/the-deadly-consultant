@@ -242,6 +242,10 @@ export const matchesCityFilter = (job: CardCityJob, selectedLocation: string): b
   return extractCity(job.workType ?? '', job.location ?? '', job.comments ?? '') === selectedLocation;
 };
 
+/** True when no city filters are selected (all cities + Remote + unlisted) or any selected option matches. */
+export const matchesCityFilters = (job: CardCityJob, selectedLocations: string[]): boolean =>
+  selectedLocations.length === 0 || selectedLocations.some(loc => matchesCityFilter(job, loc));
+
 /**
  * City label for job card headers and the table Location column, built on the
  * exact same extraction the City filter dropdown uses so card and filter

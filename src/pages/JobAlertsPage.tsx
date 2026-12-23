@@ -22,7 +22,7 @@ import {
   extractCity,
   formatCardCityCountry,
   isCanadaLocation,
-  matchesCityFilter,
+  matchesCityFilters,
   ONTARIO_REMOTE_UNLISTED_VALUE,
   CITY_NOT_LISTED_VALUE,
 } from '@/lib/countryUtils';
@@ -1375,7 +1375,7 @@ const JobAlertsPage: React.FC = () => {
   // Filter states
   const [searchQuery, setSearchQuery] = useState(INITIAL_JOB_FILTERS.searchQuery);
   const [selectedCountry, setSelectedCountry] = useState<string>(INITIAL_JOB_FILTERS.selectedCountry);
-  const [selectedLocation, setSelectedLocation] = useState<string>(INITIAL_JOB_FILTERS.selectedLocation);
+  const [selectedLocations, setSelectedLocations] = useState<string[]>([...INITIAL_JOB_FILTERS.selectedLocations]);
   const [selectedRoleType, setSelectedRoleType] = useState<string>(INITIAL_JOB_FILTERS.selectedRoleType);
   const [startDate, setStartDate] = useState<Date | undefined>(INITIAL_JOB_FILTERS.startDate);
   const [endDate, setEndDate] = useState<Date | undefined>(INITIAL_JOB_FILTERS.endDate);
@@ -1522,19 +1522,28 @@ const JobAlertsPage: React.FC = () => {
   // Country dropdown options, including the "Other" bucket the chart uses
   const countryOptions = useMemo(() => buildCountryFilterOptions(countries), [countries]);
 
-  // Reset city selection when it doesn't apply to the selected country
+  const getCityOptionLabel = (value: string): string => {
+    if (value === ONTARIO_REMOTE_UNLISTED_VALUE) return 'Ontario, Remote & City Not Listed';
+    if (value === CITY_NOT_LISTED_VALUE) return 'City Not Listed';
+    return value;
+  };
+
+  // Prune city selections that no longer apply when the selected country changes
   useEffect(() => {
-    if (selectedLocation === 'all' || selectedLocation === CITY_NOT_LISTED_VALUE) return;
-    if (selectedLocation === ONTARIO_REMOTE_UNLISTED_VALUE) {
-      if (selectedCountry !== 'Canada' && selectedCountry !== 'all') {
-        setSelectedLocation('all');
+    if (selectedLocations.length === 0) return;
+    const pruned = selectedLocations.filter(loc => {
+      if (loc === CITY_NOT_LISTED_VALUE) return true;
+      if (loc === ONTARIO_REMOTE_UNLISTED_VALUE) {
+        return selectedCountry === 'Canada' || selectedCountry === 'all';
       }
-      return;
+      if (loc === 'Remote' && (selectedCountry === 'Canada' || selectedCountry === 'all')) return true;
+      if (data.length === 0) return true;
+      return availableCities.includes(loc);
+    });
+    if (pruned.length !== selectedLocations.length) {
+      setSelectedLocations(pruned);
     }
-    if (data.length > 0 && !availableCities.includes(selectedLocation)) {
-      setSelectedLocation('all');
-    }
-  }, [data.length, selectedCountry, selectedLocation, availableCities]);
+  }, [data.length, selectedCountry, selectedLocations, availableCities]);
 
   const filteredAndSortedData = useMemo(() => {
     let filtered = [...data];
@@ -1563,9 +1572,9 @@ const JobAlertsPage: React.FC = () => {
       });
     }
 
-    // Location filter (supports Ontario + Remote + City Not Listed preset)
-    if (selectedLocation !== 'all') {
-      filtered = filtered.filter(row => matchesCityFilter(row, selectedLocation));
+    // Location filter (multi-select supporting exact cities, Remote, City Not Listed, and Ontario preset)
+    if (selectedLocations.length > 0) {
+      filtered = filtered.filter(row => matchesCityFilters(row, selectedLocations));
     }
     
     // Experience filter
@@ -1661,7 +1670,7 @@ const JobAlertsPage: React.FC = () => {
       return order === 'asc' ? aStr.localeCompare(bStr) : bStr.localeCompare(aStr);
     });
     return filtered;
-  }, [data, orderBy, order, searchQuery, selectedRoleType, selectedCountry, selectedLocation, startDate, endDate, experienceFilter, salaryFilter, workTypeFilter, selectedSources]);
+  }, [data, orderBy, order, searchQuery, selectedRoleType, selectedCountry, selectedLocations, startDate, endDate, experienceFilter, salaryFilter, workTypeFilter, selectedSources]);
 
   // Pagination
   const totalPages = Math.ceil(filteredAndSortedData.length / ITEMS_PER_PAGE);
@@ -1673,7 +1682,7 @@ const JobAlertsPage: React.FC = () => {
   // Reset to page 1 when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, selectedRoleType, selectedCountry, selectedLocation, startDate, endDate, experienceFilter, salaryFilter, workTypeFilter, selectedSources]);
+  }, [searchQuery, selectedRoleType, selectedCountry, selectedLocations, startDate, endDate, experienceFilter, salaryFilter, workTypeFilter, selectedSources]);
 
   // Clamp: when the data shrinks (refresh or tighter filters) so the current page
   // no longer exists, fall back to page 1 instead of rendering a blank list.
@@ -1692,6 +1701,15 @@ const JobAlertsPage: React.FC = () => {
         : [...prev, source]
     );
   };
+
+  // Toggle city selection
+  const toggleLocation = (location: string) => {
+    setSelectedLocations(prev =>
+      prev.includes(location)
+        ? prev.filter(l => l !== location)
+        : [...prev, location]
+    );
+  };
   
   // KAN-444: how many filters are narrowing the feed right now. Drives the
   // "N Active" badge and the mobile "Clear All Filters" shortcut.
@@ -1699,21 +1717,21 @@ const JobAlertsPage: React.FC = () => {
     searchQuery,
     selectedRoleType,
     selectedCountry,
-    selectedLocation,
+    selectedLocations,
     experienceFilter,
     salaryFilter,
     workTypeFilter,
     selectedSources,
     startDate,
     endDate
-  }), [searchQuery, selectedRoleType, selectedCountry, selectedLocation, experienceFilter, salaryFilter, workTypeFilter, selectedSources, startDate, endDate]);
+  }), [searchQuery, selectedRoleType, selectedCountry, selectedLocations, experienceFilter, salaryFilter, workTypeFilter, selectedSources, startDate, endDate]);
 
   const clearFilters = () => {
     const next = clearedJobFilters();
     setSearchQuery(next.searchQuery);
     setSelectedRoleType(next.selectedRoleType);
     setSelectedCountry(next.selectedCountry);
-    setSelectedLocation(next.selectedLocation);
+    setSelectedLocations(next.selectedLocations);
     setStartDate(next.startDate);
     setEndDate(next.endDate);
     setExperienceFilter(next.experienceFilter);
@@ -1986,26 +2004,128 @@ const JobAlertsPage: React.FC = () => {
                       </select>
                     </div>
                     
-                    {/* City Filter */}
+                    {/* City Multi-Select */}
                     <div className="flex flex-col gap-1.5">
                       <label className="text-xs text-white/60 flex items-center gap-1">
                         <MapPin className="w-3 h-3" />
                         City
                       </label>
-                      <select 
-                        value={selectedLocation} 
-                        onChange={e => setSelectedLocation(e.target.value)} 
-                        className="px-4 py-3 h-11 rounded-xl bg-[#0F2336] border border-white/20 text-white text-sm focus:outline-none focus:border-[#FFDD40]/50 transition-colors cursor-pointer"
-                      >
-                        <option value="all" className="bg-[#0F2336] text-white">All Cities</option>
-                        {(selectedCountry === 'Canada' || selectedCountry === 'all') && (
-                          <option value={ONTARIO_REMOTE_UNLISTED_VALUE} className="bg-[#0F2336] text-white">Ontario, Remote &amp; City Not Listed</option>
-                        )}
-                        <option value={CITY_NOT_LISTED_VALUE} className="bg-[#0F2336] text-white">City Not Listed</option>
-                        {availableCities.map(city => (
-                          <option key={city} value={city} className="bg-[#0F2336] text-white">{city}</option>
-                        ))}
-                      </select>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button
+                            variant="outline"
+                            className={cn(
+                              "w-full justify-between px-4 py-3 h-11 rounded-xl bg-[#0F2336] border-white/20 hover:bg-[#17334F] hover:border-[#FFDD40]/50 text-sm transition-colors",
+                              selectedLocations.length > 0
+                                ? "border-[#FFDD40]/40 text-white"
+                                : "text-white"
+                            )}
+                          >
+                            <span className={cn(
+                              "truncate transition-colors",
+                              selectedLocations.length > 0
+                                ? "text-[#FFDD40] font-semibold md:text-white md:font-medium"
+                                : "text-white font-medium"
+                            )}>
+                              {selectedLocations.length === 0
+                                ? 'All Cities & Remote'
+                                : selectedLocations.length <= 2
+                                  ? selectedLocations.map(getCityOptionLabel).join(', ')
+                                  : `${selectedLocations.length} selected`
+                              }
+                            </span>
+                            <ChevronDown className={cn(
+                              "w-4 h-4 ml-2 shrink-0 transition-colors",
+                              selectedLocations.length > 0 ? "text-[#FFDD40] opacity-80 md:text-white md:opacity-50" : "text-white opacity-50"
+                            )} />
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-[300px] p-0 bg-[#0F2336] border border-white/20 z-[100]" align="start">
+                          <Command className="bg-transparent">
+                            <CommandInput placeholder="Search cities..." className="border-b border-white/10" />
+                            <CommandList>
+                              <CommandEmpty>No cities found.</CommandEmpty>
+                              <CommandGroup>
+                                {selectedLocations.length > 0 && (
+                                  <CommandItem
+                                    onSelect={() => setSelectedLocations([])}
+                                    className="cursor-pointer text-white/70 hover:text-white"
+                                  >
+                                    <X className="w-4 h-4 mr-2" />
+                                    Clear selection ({selectedLocations.length})
+                                  </CommandItem>
+                                )}
+                                {/* Pinned quick options */}
+                                {(availableCities.includes('Remote') || selectedCountry === 'Canada' || selectedCountry === 'all') && (
+                                  <CommandItem
+                                    key="Remote"
+                                    keywords={['Remote', 'Work from home', 'WFH']}
+                                    onSelect={() => toggleLocation('Remote')}
+                                    className="cursor-pointer hover:bg-cyan-500/20 data-[selected=true]:bg-cyan-500/20 py-2"
+                                  >
+                                    <div className="flex items-center gap-2 w-full">
+                                      <Checkbox
+                                        checked={selectedLocations.includes('Remote')}
+                                        className="border-white/30 data-[state=checked]:bg-[#FFDD40] data-[state=checked]:border-[#FFDD40]"
+                                      />
+                                      <span className="font-medium" style={{ color: '#FFDD40' }}>Remote</span>
+                                    </div>
+                                  </CommandItem>
+                                )}
+                                <CommandItem
+                                  key={CITY_NOT_LISTED_VALUE}
+                                  keywords={['City Not Listed', 'Unlisted', 'No city']}
+                                  onSelect={() => toggleLocation(CITY_NOT_LISTED_VALUE)}
+                                  className="cursor-pointer hover:bg-cyan-500/20 data-[selected=true]:bg-cyan-500/20 py-2"
+                                >
+                                  <div className="flex items-center gap-2 w-full">
+                                    <Checkbox
+                                      checked={selectedLocations.includes(CITY_NOT_LISTED_VALUE)}
+                                      className="border-white/30 data-[state=checked]:bg-[#FFDD40] data-[state=checked]:border-[#FFDD40]"
+                                    />
+                                    <span className="font-medium text-white">City Not Listed</span>
+                                  </div>
+                                </CommandItem>
+                                {(selectedCountry === 'Canada' || selectedCountry === 'all') && (
+                                  <CommandItem
+                                    key={ONTARIO_REMOTE_UNLISTED_VALUE}
+                                    keywords={['Ontario', 'Remote', 'City Not Listed', 'GTA']}
+                                    onSelect={() => toggleLocation(ONTARIO_REMOTE_UNLISTED_VALUE)}
+                                    className="cursor-pointer hover:bg-cyan-500/20 data-[selected=true]:bg-cyan-500/20 py-2"
+                                  >
+                                    <div className="flex items-center gap-2 w-full">
+                                      <Checkbox
+                                        checked={selectedLocations.includes(ONTARIO_REMOTE_UNLISTED_VALUE)}
+                                        className="border-white/30 data-[state=checked]:bg-[#FFDD40] data-[state=checked]:border-[#FFDD40]"
+                                      />
+                                      <span className="font-medium text-white">Ontario, Remote &amp; City Not Listed</span>
+                                    </div>
+                                  </CommandItem>
+                                )}
+                                {availableCities.filter(c => c !== 'Remote').map(city => {
+                                  const isSelected = selectedLocations.includes(city);
+                                  return (
+                                    <CommandItem
+                                      key={city}
+                                      keywords={[city]}
+                                      onSelect={() => toggleLocation(city)}
+                                      className="cursor-pointer hover:bg-cyan-500/20 data-[selected=true]:bg-cyan-500/20 py-2"
+                                    >
+                                      <div className="flex items-center gap-2 w-full">
+                                        <Checkbox
+                                          checked={isSelected}
+                                          className="border-white/30 data-[state=checked]:bg-[#FFDD40] data-[state=checked]:border-[#FFDD40]"
+                                        />
+                                        <span className="text-white font-medium">{city}</span>
+                                      </div>
+                                    </CommandItem>
+                                  );
+                                })}
+                              </CommandGroup>
+                            </CommandList>
+                          </Command>
+                        </PopoverContent>
+                      </Popover>
                     </div>
                     
                     {/* Experience Filter */}
@@ -2140,7 +2260,7 @@ const JobAlertsPage: React.FC = () => {
                     </div>
                     
                     {/* Active Filters Display */}
-                    {(selectedCountry !== 'all' || selectedLocation !== 'all' || selectedRoleType !== 'all' || selectedSources.length > 0) && (
+                    {(selectedCountry !== 'all' || selectedLocations.length > 0 || selectedRoleType !== 'all' || selectedSources.length > 0) && (
                       <div className="flex items-center gap-2 flex-wrap">
                         {selectedCountry !== 'all' && (
                           <span className="px-3 py-1.5 rounded-full text-sm font-medium flex items-center gap-1" style={{
@@ -2153,17 +2273,15 @@ const JobAlertsPage: React.FC = () => {
                             </button>
                           </span>
                         )}
-                        {selectedLocation !== 'all' && (
+                        {selectedLocations.length > 0 && (
                           <span className="px-3 py-1.5 rounded-full text-sm font-medium flex items-center gap-1" style={{
                             backgroundColor: 'rgba(255, 221, 64, 0.2)',
                             color: '#FFDD40'
                           }}>
-                            {selectedLocation === ONTARIO_REMOTE_UNLISTED_VALUE
-                              ? 'Ontario, Remote & City Not Listed'
-                              : selectedLocation === CITY_NOT_LISTED_VALUE
-                                ? 'City Not Listed'
-                                : selectedLocation}
-                            <button onClick={() => setSelectedLocation('all')} className="ml-1 hover:opacity-70" aria-label="Remove city filter">
+                            {selectedLocations.length === 1
+                              ? getCityOptionLabel(selectedLocations[0])
+                              : `${selectedLocations.length} cities`}
+                            <button onClick={() => setSelectedLocations([])} className="ml-1 hover:opacity-70" aria-label="Remove city filter">
                               <X className="w-3 h-3" />
                             </button>
                           </span>
