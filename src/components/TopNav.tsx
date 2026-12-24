@@ -1,8 +1,7 @@
 import { Search, Menu, ArrowRight, X } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { isJobBoardUnlocked, JOB_BOARD_PATH, openJobBoardModal } from "@/lib/jobBoardGate";
-import { useJobBoardUnlocked } from "@/hooks/useJobBoardUnlocked";
+import { Link, useLocation } from "react-router-dom";
+import { JOB_BOARD_PATH } from "@/lib/jobBoardGate";
 import {
   Sheet,
   SheetContent,
@@ -31,8 +30,6 @@ export const TopNav = ({ onSearchChange }: TopNavProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
-  const navigate = useNavigate();
-  const boardUnlocked = useJobBoardUnlocked();
 
   useEffect(() => {
     if (isSearchExpanded && searchInputRef.current) {
@@ -47,16 +44,6 @@ export const TopNav = ({ onSearchChange }: TopNavProps) => {
   };
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
-
-  const handleContractsClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (isJobBoardUnlocked()) {
-      navigate(JOB_BOARD_PATH);
-      return;
-    }
-    openJobBoardModal();
-  };
 
   const isContractsActive = location.pathname === JOB_BOARD_PATH;
 
@@ -103,12 +90,9 @@ export const TopNav = ({ onSearchChange }: TopNavProps) => {
                   </div>
                 )}
 
-                <a
-                  href={JOB_BOARD_PATH}
-                  onClick={(e) => {
-                    closeMobileMenu();
-                    handleContractsClick(e);
-                  }}
+                <Link
+                  to={JOB_BOARD_PATH}
+                  onClick={closeMobileMenu}
                   className="topnav-contracts-btn flex items-center justify-between rounded-md px-3.5 py-2.5 text-sm font-semibold"
                 >
                   <span className="flex items-center gap-2">
@@ -118,12 +102,7 @@ export const TopNav = ({ onSearchChange }: TopNavProps) => {
                     />
                     Open PM Contracts
                   </span>
-                  {boardUnlocked && (
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
-                      Live
-                    </span>
-                  )}
-                </a>
+                </Link>
 
                 {NAV_LINKS.map((item) => {
                   const active = location.pathname === item.to;
@@ -169,9 +148,8 @@ export const TopNav = ({ onSearchChange }: TopNavProps) => {
 
           {/* Desktop Navigation Items */}
           <div className="hidden lg:flex items-center gap-1.5 ml-4 xl:ml-6 min-w-0">
-            <a
-              href={JOB_BOARD_PATH}
-              onClick={handleContractsClick}
+            <Link
+              to={JOB_BOARD_PATH}
               className={`topnav-contracts-btn inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-[12.5px] xl:text-[13px] font-semibold tracking-tight whitespace-nowrap shrink-0 ${
                 isContractsActive ? "border-cyan-300/80 bg-cyan-500/20" : ""
               }`}
@@ -181,7 +159,7 @@ export const TopNav = ({ onSearchChange }: TopNavProps) => {
                 aria-hidden="true"
               />
               <span>Open PM Contracts</span>
-            </a>
+            </Link>
 
             {NAV_LINKS.map((item) => {
               const active = location.pathname === item.to;

@@ -25,11 +25,11 @@ const JobBoardUnlockModal = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const emailInputRef = useRef<HTMLInputElement>(null);
+  const isOnJobBoard = location.pathname.toLowerCase().includes(JOB_BOARD_PATH);
 
   useEffect(() => {
     const handleOpenRequest = () => {
-      if (isJobBoardUnlocked()) {
-        navigate(JOB_BOARD_PATH);
+      if (!isOnJobBoard || isJobBoardUnlocked()) {
         return;
       }
       setErrorMessage(null);
@@ -40,26 +40,7 @@ const JobBoardUnlockModal = () => {
     return () => {
       window.removeEventListener(OPEN_JOB_BOARD_MODAL_EVENT, handleOpenRequest);
     };
-  }, [navigate]);
-
-  useEffect(() => {
-    if (location.pathname !== "/") return;
-    if (isJobBoardUnlocked()) return;
-    try {
-      if (sessionStorage.getItem(JOB_BOARD_MODAL_DISMISSED_KEY) === "1") return;
-    } catch {
-      // Ignore storage access errors in private browsing modes.
-    }
-
-    const timer = window.setTimeout(() => {
-      if (!isJobBoardUnlocked()) {
-        setErrorMessage(null);
-        setIsOpen(true);
-      }
-    }, 5000);
-
-    return () => window.clearTimeout(timer);
-  }, [location.pathname]);
+  }, [isOnJobBoard]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -134,11 +115,13 @@ const JobBoardUnlockModal = () => {
       markJobBoardUnlocked(true);
       setIsSubmitting(false);
       setIsOpen(false);
-      navigate(JOB_BOARD_PATH);
+      if (!isOnJobBoard) {
+        navigate(JOB_BOARD_PATH);
+      }
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || !isOnJobBoard) return null;
 
   return (
     <div
@@ -181,6 +164,14 @@ const JobBoardUnlockModal = () => {
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="p-4 sm:p-7 space-y-3 sm:space-y-4">
+          <div className="text-center pb-1">
+            <p className="text-base sm:text-lg font-extrabold text-gray-900">
+              Unlock all live &lt;48hr contracts + direct recruiter links
+            </p>
+            <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
+              Instant free access to every North American PM contract and Hassan&rsquo;s Recruiter Network.
+            </p>
+          </div>
           {errorMessage && (
             <div
               role="alert"
@@ -275,7 +266,7 @@ const JobBoardUnlockModal = () => {
                   <span>Unlocking Pipeline...</span>
                 </>
               ) : (
-                <span>Unlock PM Contract Pipeline (Instant!)</span>
+                <span>Unlock All Live Contracts (Instant!)</span>
               )}
             </button>
           </div>

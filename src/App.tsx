@@ -26,7 +26,6 @@ import SystemStatusPage from "./pages/SystemStatusPage";
 import AuthPage from "./pages/AuthPage";
 import NotFound from "./pages/NotFound";
 import ProofPage from "./pages/ProofPage";
-import JobBoardUnlockModal from "./components/JobBoardUnlockModal";
 
 const queryClient = new QueryClient();
 
@@ -77,7 +76,6 @@ const App = () => (
         <BrowserRouter>
           <GoogleAnalytics />
           <JobBoardKitGuard />
-          <JobBoardUnlockModal />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/2026-bi-fintech-consulting-roadmap-pdf-unlock" element={<RoadmapPage />} />

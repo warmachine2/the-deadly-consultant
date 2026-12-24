@@ -1,9 +1,11 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { markJobBoardUnlocked } from "@/lib/jobBoardGate";
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { JOB_BOARD_MODAL_DISMISSED_KEY, openJobBoardModal } from "@/lib/jobBoardGate";
+import { useJobBoardUnlocked } from "@/hooks/useJobBoardUnlocked";
+import JobBoardUnlockModal from "@/components/JobBoardUnlockModal";
 import { useToast } from '@/hooks/use-toast';
 import { Table as MuiTable, TableBody as MuiTableBody, TableCell as MuiTableCell, TableContainer, TableHead as MuiTableHead, TableRow as MuiTableRow, TableSortLabel, Tooltip, IconButton, Collapse, useMediaQuery, Stack } from '@mui/material';
 import { KeyboardArrowDown, KeyboardArrowUp } from '@mui/icons-material';
-import { Filter, Loader2, RefreshCw, Search, ChevronDown, ChevronUp, Calendar, BarChart3, ChevronLeft, ChevronRight, CalendarCheck, X, Clock, Clock4, Clock8, Plane, Car, Home, DollarSign, LayoutGrid, TableIcon, Briefcase, Users, Play, Check, Globe, MapPin, Info, ArrowUpRight, Linkedin, Mail, Phone } from 'lucide-react';
+import { Filter, Loader2, RefreshCw, Search, ChevronDown, ChevronUp, Calendar, BarChart3, ChevronLeft, ChevronRight, CalendarCheck, X, Clock, Clock4, Clock8, Plane, Car, Home, DollarSign, LayoutGrid, TableIcon, Briefcase, Users, Play, Check, Globe, MapPin, Info, ArrowUpRight, Linkedin, Mail, Phone, Lock } from 'lucide-react';
 import JobFreshnessGraph from '@/components/JobFreshnessGraph';
 import NetworkHealthPanel from '@/components/NetworkHealthPanel';
 import AcademyBannerCard from '@/components/AcademyBannerCard';
@@ -50,6 +52,7 @@ const teksystemsLogoUrl = '/teksystems-logo.png';
 const tesLogoUrl = '/tes-logo.jpg';
 const motionLogoUrl = '/motion-recruitment-logo.jpg';
 const ITEMS_PER_PAGE = 20;
+const PREVIEW_JOB_LIMIT = 3;
 interface JobData {
   date: string;
   role: string;
@@ -1439,10 +1442,10 @@ const JobAlertsPage: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Preserve a valid 24h unlock on mount; never auto-open Kit on the board.
-  useEffect(() => {
-    markJobBoardUnlocked();
-  }, []);
+  // Taste-first preview gate: do not auto-unlock on mount; modal opens only after previewing top 3 live roles.
+  const boardUnlocked = useJobBoardUnlocked();
+  const gateSentinelRef = useRef<HTMLDivElement | null>(null);
+  const hasAutoTriggeredModalRef = useRef(false);
 
   // KAN-514: navy logo theme applies to the Job Board page only.
   useEffect(() => {
@@ -1672,12 +1675,59 @@ const JobAlertsPage: React.FC = () => {
     return filtered;
   }, [data, orderBy, order, searchQuery, selectedRoleType, selectedCountry, selectedLocations, startDate, endDate, experienceFilter, salaryFilter, workTypeFilter, selectedSources]);
 
-  // Pagination
+  // Pagination + "Taste First, Gate Second" preview slice
+  const isPreviewGated = !boardUnlocked && filteredAndSortedData.length > PREVIEW_JOB_LIMIT;
   const totalPages = Math.ceil(filteredAndSortedData.length / ITEMS_PER_PAGE);
   const paginatedData = useMemo(() => {
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredAndSortedData.slice(startIndex, startIndex + ITEMS_PER_PAGE);
   }, [filteredAndSortedData, currentPage]);
+  const visibleJobs = useMemo(
+    () => (isPreviewGated ? paginatedData.slice(0, PREVIEW_JOB_LIMIT) : paginatedData),
+    [isPreviewGated, paginatedData]
+  );
+  const blurredTeaserJobs = useMemo(
+    () => (isPreviewGated ? paginatedData.slice(PREVIEW_JOB_LIMIT, PREVIEW_JOB_LIMIT + 2) : []),
+    [isPreviewGated, paginatedData]
+  );
+
+  // Trigger the unlock modal once when an un-unlocked visitor scrolls past the top 3 live contracts.
+  useEffect(() => {
+    if (!isPreviewGated || loading) return;
+    if (hasAutoTriggeredModalRef.current) return;
+
+    let isIntersecting = false;
+    const maybeOpenModal = () => {
+      if (hasAutoTriggeredModalRef.current || !isIntersecting || window.scrollY < 200) return;
+      try {
+        if (sessionStorage.getItem(JOB_BOARD_MODAL_DISMISSED_KEY) === "1") return;
+      } catch {
+        // Ignore private browsing storage errors.
+      }
+      hasAutoTriggeredModalRef.current = true;
+      openJobBoardModal();
+    };
+
+    const el = gateSentinelRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isIntersecting = entries.some((entry) => entry.isIntersecting);
+        maybeOpenModal();
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+
+    const onScroll = () => maybeOpenModal();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [isPreviewGated, loading, viewMode, isMobile]);
 
   // Reset to page 1 when filters change
   useEffect(() => {
@@ -1740,6 +1790,34 @@ const JobAlertsPage: React.FC = () => {
     setSelectedSources(next.selectedSources);
     setCurrentPage(next.currentPage);
   };
+
+  const renderInlineUnlockGate = () => (
+    <div
+      ref={gateSentinelRef}
+      data-testid="job-board-inline-gate"
+      className="volumetric-glass job-board-navy-card rounded-2xl p-6 md:p-8 text-center border border-[#FFDD40]/45 shadow-[0_0_40px_rgba(255,221,64,0.12)] my-6"
+    >
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FFDD40]/40 bg-[#FFDD40]/15 px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-[#FFDD40] mb-3">
+        <Lock className="w-3.5 h-3.5" />
+        Free Instant Unlock
+      </div>
+      <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+        Unlock All {filteredAndSortedData.length} Live Contracts + Direct Recruiter Links
+      </h2>
+      <p className="text-sm md:text-base text-slate-200/90 max-w-2xl mx-auto mb-5 leading-relaxed">
+        You just previewed the top 3 live contracts above. Enter your first name and email to unlock every &lt;48hr contract across 19 North American recruiting agencies and Hassan&rsquo;s Recruiter Network - 100% free forever, no credit card required.
+      </p>
+      <button
+        type="button"
+        onClick={() => openJobBoardModal()}
+        className="btn-executive-gold px-7 py-3.5 font-bold text-base inline-flex items-center gap-2 cursor-pointer"
+      >
+        <Lock className="w-4 h-4" />
+        Unlock All {filteredAndSortedData.length} Contracts (Free)
+      </button>
+    </div>
+  );
+
   return <div className="min-h-screen overflow-x-hidden flex flex-col">
       <TopNav />
       
@@ -2361,7 +2439,8 @@ const JobAlertsPage: React.FC = () => {
                       </TableCell>
                     </TableRow>
                   ) : (
-                    paginatedData.map((job, index) => {
+                    <>
+                    {visibleJobs.map((job, index) => {
                       const jobDate = parseDate(job.date);
                       const hoursAgo = jobDate ? Math.round((Date.now() - jobDate.getTime()) / (1000 * 60 * 60)) : 0;
                       const status = hoursAgo <= 6 ? 'HOT' : hoursAgo <= 24 ? 'Ideal' : hoursAgo <= 48 ? 'Hurry' : 'Stale';
@@ -2434,14 +2513,39 @@ const JobAlertsPage: React.FC = () => {
                           </TableCell>
                         </TableRow>
                       );
-                    })
+                    })}
+                    {isPreviewGated && blurredTeaserJobs.map((job, index) => (
+                      <TableRow
+                        key={`teaser-${getJobRowKey(job, PREVIEW_JOB_LIMIT + index)}`}
+                        className="border-white/10 blur-[6px] opacity-40 pointer-events-none select-none"
+                        aria-hidden="true"
+                      >
+                        <TableCell className="text-white whitespace-nowrap">{job.date}</TableCell>
+                        <TableCell className="text-white font-medium max-w-[200px]">{job.role}</TableCell>
+                        <TableCell className="text-white whitespace-nowrap">{job.company}</TableCell>
+                        <TableCell className="text-white/80 whitespace-nowrap">{formatCardCityCountry(job)}</TableCell>
+                        <TableCell className="whitespace-nowrap">{job.term}</TableCell>
+                        <TableCell className="whitespace-nowrap">{normalizeWorkMode(job.workType) || 'Hybrid'}</TableCell>
+                        <TableCell className="whitespace-nowrap">{job.earningEstimate}</TableCell>
+                        <TableCell className="text-white/80 max-w-[120px] truncate text-xs">{job.requiredExperience}</TableCell>
+                        <TableCell className="whitespace-nowrap">HOT</TableCell>
+                        <TableCell className="whitespace-nowrap">Locked</TableCell>
+                      </TableRow>
+                    ))}
+                    </>
                   )}
                 </TableBody>
               </Table>
             </div>
             
+            {isPreviewGated && (
+              <div className="px-4 md:px-6 pb-2">
+                {renderInlineUnlockGate()}
+              </div>
+            )}
+
             {/* Pagination for Table */}
-            {totalPages > 1 && <div className="flex justify-center items-center gap-2 p-4 border-t border-white/10 flex-wrap">
+            {!isPreviewGated && totalPages > 1 && <div className="flex justify-center items-center gap-2 p-4 border-t border-white/10 flex-wrap">
               <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="flex items-center gap-1 px-4 py-2 rounded-xl bg-white/5 border border-white/10 disabled:opacity-30 hover:border-[#FFDD40]/50 transition-colors">
                 <ChevronLeft className="w-4 h-4" />
                 Previous
@@ -2485,9 +2589,25 @@ const JobAlertsPage: React.FC = () => {
             {filteredAndSortedData.length === 0 ? <div className="volumetric-glass rounded-3xl p-8 text-center">
                 <p className="text-muted-foreground">No jobs found for the selected filters.</p>
               </div> : <>
-                {paginatedData.map((job, index) => <JobCard key={getJobRowKey(job, (currentPage - 1) * ITEMS_PER_PAGE + index)} job={job} />)}
+                {visibleJobs.map((job, index) => <JobCard key={getJobRowKey(job, (currentPage - 1) * ITEMS_PER_PAGE + index)} job={job} />)}
+                {isPreviewGated && renderInlineUnlockGate()}
+                {isPreviewGated && blurredTeaserJobs.length > 0 && (
+                  <div className="relative rounded-2xl overflow-hidden mt-4">
+                    <div className="blur-[7px] opacity-40 pointer-events-none select-none" aria-hidden="true">
+                      {blurredTeaserJobs.map((job, index) => (
+                        <JobCard key={`teaser-m-${getJobRowKey(job, PREVIEW_JOB_LIMIT + index)}`} job={job} />
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => openJobBoardModal()}
+                      aria-label="Unlock remaining contracts"
+                      className="absolute inset-0 bg-gradient-to-b from-transparent via-[#071526]/45 to-[#071526]/90 cursor-pointer"
+                    />
+                  </div>
+                )}
                 {/* Pagination for Mobile */}
-                {totalPages > 1 && <div className="flex justify-center items-center gap-4 mt-6 mb-4">
+                {!isPreviewGated && totalPages > 1 && <div className="flex justify-center items-center gap-4 mt-6 mb-4">
                     <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="p-2 rounded-xl bg-white/5 border border-white/10 disabled:opacity-30 hover:border-[#FFDD40]/50 transition-colors">
                       <ChevronLeft className="w-5 h-5" />
                     </button>
@@ -2506,10 +2626,26 @@ const JobAlertsPage: React.FC = () => {
                 <p className="text-muted-foreground">No jobs found for the selected filters.</p>
               </div> : <>
                 <div className="flex flex-col gap-6">
-                  {paginatedData.map((job, index) => <JobCard key={getJobRowKey(job, (currentPage - 1) * ITEMS_PER_PAGE + index)} job={job} isDesktop />)}
+                  {visibleJobs.map((job, index) => <JobCard key={getJobRowKey(job, (currentPage - 1) * ITEMS_PER_PAGE + index)} job={job} isDesktop />)}
                 </div>
+                {isPreviewGated && renderInlineUnlockGate()}
+                {isPreviewGated && blurredTeaserJobs.length > 0 && (
+                  <div className="relative rounded-2xl overflow-hidden mt-4">
+                    <div className="flex flex-col gap-6 blur-[7px] opacity-40 pointer-events-none select-none" aria-hidden="true">
+                      {blurredTeaserJobs.map((job, index) => (
+                        <JobCard key={`teaser-d-${getJobRowKey(job, PREVIEW_JOB_LIMIT + index)}`} job={job} isDesktop />
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => openJobBoardModal()}
+                      aria-label="Unlock remaining contracts"
+                      className="absolute inset-0 bg-gradient-to-b from-transparent via-[#071526]/45 to-[#071526]/90 cursor-pointer"
+                    />
+                  </div>
+                )}
                 {/* Pagination for Desktop */}
-                {totalPages > 1 && <div className="flex justify-center items-center gap-2 mt-8 flex-wrap">
+                {!isPreviewGated && totalPages > 1 && <div className="flex justify-center items-center gap-2 mt-8 flex-wrap">
                     <button onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1} className="flex items-center gap-1 px-4 py-2 rounded-xl bg-white/5 border border-white/10 disabled:opacity-30 hover:border-[#FFDD40]/50 transition-colors">
                       <ChevronLeft className="w-4 h-4" />
                       Previous
@@ -2561,6 +2697,8 @@ const JobAlertsPage: React.FC = () => {
           </button>
         </div>
       )}
+
+      <JobBoardUnlockModal />
 
       <footer className="glass-effect rounded-t-3xl mt-auto py-4 px-4">
         <div className="max-w-7xl mx-auto text-center text-xs text-muted-foreground">

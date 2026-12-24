@@ -1,11 +1,8 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowRight, CalendarCheck } from "lucide-react";
-import { isJobBoardUnlocked, JOB_BOARD_PATH, openJobBoardModal } from "@/lib/jobBoardGate";
-import { useJobBoardUnlocked } from "@/hooks/useJobBoardUnlocked";
+import { JOB_BOARD_PATH } from "@/lib/jobBoardGate";
 
 const HeroSection = () => {
-  const navigate = useNavigate();
-  const unlocked = useJobBoardUnlocked();
 
   return (
     <section className="volumetric-glass rounded-3xl p-5 md:p-12 mb-0 md:mb-8 hero-bokeh relative overflow-hidden mx-2 md:mx-0">
@@ -97,21 +94,12 @@ const HeroSection = () => {
                 <circle cx="91" cy="20" r="1.3" />
               </g>
             </svg>
-            <a
-              href={JOB_BOARD_PATH}
-              onClick={(e) => {
-                e.preventDefault();
-                if (isJobBoardUnlocked()) {
-                  navigate(JOB_BOARD_PATH);
-                } else {
-                  openJobBoardModal();
-                }
-              }}
-              data-unlocked={unlocked ? "true" : "false"}
+            <Link
+              to={JOB_BOARD_PATH}
               className="flex items-center gap-1 text-xs sm:text-sm md:text-base font-semibold text-sky-200 hover:text-[#F2C94C] whitespace-nowrap cursor-pointer transition-colors"
             >
               Browse open contracts <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </a>
+            </Link>
           </div>
         </div>
 
