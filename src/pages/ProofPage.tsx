@@ -5,7 +5,7 @@ import { User, ArrowRight } from "lucide-react";
 
 const TITLE = "Student Results | Zero to PM Consultant";
 const DESC =
-  "Gary went from real estate administration to $11k/mo after tax. Resume first. Recruiters reached out while he was still in the program.";
+  "Shiva landed three $10k/mo PM interviews while still mid-program, and Gary went from real estate administration to $11k/mo after tax.";
 
 const chips = [
   "3 yrs real estate admin",
@@ -50,6 +50,41 @@ const ProofPage = () => {
             </p>
           </header>
 
+          {/* Shiva */}
+          <section className="volumetric-glass rounded-2xl p-6 md:p-8 grid md:grid-cols-2 gap-8">
+            <div>
+              <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-sky-200/20">
+                <iframe
+                  className="absolute inset-0 w-full h-full"
+                  src="https://www.youtube-nocookie.com/embed/3nd0-AwWh2k"
+                  title="Shiva - student result"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <p className="mt-2 text-xs text-slate-300/75">Shiva</p>
+            </div>
+            <div className="space-y-4 md:self-center">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-bold text-white">Shiva</h2>
+                <p className="text-sky-200/85">PM accelerator student -&gt; active interview pipeline</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {shivaChips.map((chip) => (
+                  <span
+                    key={chip}
+                    className="text-xs text-sky-100 px-3 py-1 rounded-md border border-white/25 bg-white/[0.08] backdrop-blur-sm font-medium"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+              <blockquote className="text-lg md:text-xl italic text-[#F2C94C] border-l-2 border-[#F2C94C] pl-4">
+                &ldquo;Three $10k/mo PM interviews - while still mid-program.&rdquo;
+              </blockquote>
+            </div>
+          </section>
+
           {/* Gary */}
           <section className="volumetric-glass rounded-2xl p-6 md:p-8 grid md:grid-cols-2 gap-8">
             <div>
@@ -87,41 +122,6 @@ const ProofPage = () => {
                 <li>PMP and PSM complete; CPMAI in progress</li>
                 <li>Reverse learning: job skills, tools, and portfolio first; certifications after</li>
               </ul>
-            </div>
-          </section>
-
-          {/* Shiva */}
-          <section className="volumetric-glass rounded-2xl p-6 md:p-8 grid md:grid-cols-2 gap-8">
-            <div>
-              <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-sky-200/20">
-                <iframe
-                  className="absolute inset-0 w-full h-full"
-                  src="https://www.youtube-nocookie.com/embed/3nd0-AwWh2k"
-                  title="Shiva - student result"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-              <p className="mt-2 text-xs text-slate-300/75">Shiva</p>
-            </div>
-            <div className="space-y-4 md:self-center">
-              <div>
-                <h2 className="text-2xl md:text-3xl font-bold text-white">Shiva</h2>
-                <p className="text-sky-200/85">PM accelerator student -&gt; active interview pipeline</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {shivaChips.map((chip) => (
-                  <span
-                    key={chip}
-                    className="text-xs text-sky-100 px-3 py-1 rounded-md border border-white/25 bg-white/[0.08] backdrop-blur-sm font-medium"
-                  >
-                    {chip}
-                  </span>
-                ))}
-              </div>
-              <blockquote className="text-lg md:text-xl italic text-[#F2C94C] border-l-2 border-[#F2C94C] pl-4">
-                &ldquo;Three $10k/mo PM interviews - while still mid-program.&rdquo;
-              </blockquote>
             </div>
           </section>
 

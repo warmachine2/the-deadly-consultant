@@ -1,12 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import fallbackProofThumb from "@/assets/proof-tile.png";
+import fallbackProofThumb from "@/assets/proof-tile-shiva.png";
 
 const ProofTile = ({ className }: { className?: string }) => {
   const teaser = {
     title: "Student Results - Real Pivots, Real Contracts",
     excerpt:
-      "Gary went from real estate administration to $11k/mo after tax. Resume first - not studying first. Recruiters reached out while he was still in the program.",
+      "Shiva landed three $10k/mo PM interviews while still mid-program - plus Gary's pivot from real estate admin to $11k/mo after tax. Resume first - not studying first.",
   };
 
   return (
@@ -20,7 +20,7 @@ const ProofTile = ({ className }: { className?: string }) => {
             alt={teaser.title}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-[1.02]"
+            className="w-full h-full object-cover object-[12%_20%] transition-transform duration-300 group-hover:scale-[1.02]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f34]/50 to-transparent" />
         </div>

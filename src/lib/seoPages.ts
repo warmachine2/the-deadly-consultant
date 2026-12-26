@@ -162,9 +162,9 @@ ${nav([
 <p><a href="/ai-bi-fintech-pm-job-alerts-repo">Browse open contracts</a></p>
 </section>
 <section>
-<h2>Student Results &mdash; Real Pivots, Real Contracts</h2>
-<p>Gary went from real estate administration to $11k/mo after tax. Resume first &mdash; not studying first. Recruiters reached out while he was still in the program.</p>
-<p>Shiva: &ldquo;Three $10k/mo PM interviews &mdash; while still mid-program.&rdquo;</p>
+<h2>Student Results - Real Pivots, Real Contracts</h2>
+<p>Shiva: &ldquo;Three $10k/mo PM interviews - while still mid-program.&rdquo;</p>
+<p>Gary went from real estate administration to $11k/mo after tax. Resume first - not studying first. Recruiters reached out while he was still in the program.</p>
 <p>One student&rsquo;s result. Your outcome depends on experience, market, and work inside the program.</p>
 <p><a href="/proof">See Student Results</a></p>
 </section>
@@ -267,19 +267,19 @@ const PROOF_BODY = `<main class="container mx-auto px-4 pt-24">
 <p>Professionals with 3+ years of experience. Same path: Data &amp; AI Orchestration PM work, resume first, then the contracts.</p>
 </header>
 <section>
-<h2>Gary &mdash; real estate administration &rarr; junior PM path</h2>
-<p>3 yrs real estate admin &middot; Resume first &mdash; not studying first &middot; Recruiters while still in the program &middot; $11k/mo after tax</p>
+<h2>Shiva - PM accelerator student &rarr; active interview pipeline</h2>
+<p>Mid-program &middot; 3 PM interviews &middot; $10k/mo opportunities</p>
+<blockquote>&ldquo;Three $10k/mo PM interviews - while still mid-program.&rdquo;</blockquote>
+</section>
+<section>
+<h2>Gary - real estate administration &rarr; junior PM path</h2>
+<p>3 yrs real estate admin &middot; Resume first - not studying first &middot; Recruiters while still in the program &middot; $11k/mo after tax</p>
 <blockquote>&ldquo;We didn&rsquo;t start with studying. We remade my resume to how it would eventually look. Before I knew it, recruiters were reaching out - while I was still working through the program.&rdquo;</blockquote>
 <ul>
 <li>6 months in the accelerator, part-time</li>
 <li>PMP and PSM complete; CPMAI in progress</li>
 <li>Reverse learning: job skills, tools, and portfolio first; certifications after</li>
 </ul>
-</section>
-<section>
-<h2>Shiva &mdash; PM accelerator student &rarr; active interview pipeline</h2>
-<p>Mid-program &middot; 3 PM interviews &middot; $10k/mo opportunities</p>
-<blockquote>&ldquo;Three $10k/mo PM interviews &mdash; while still mid-program.&rdquo;</blockquote>
 </section>
 <section>
 <h2>If you have 3+ years of professional experience</h2>
@@ -363,7 +363,7 @@ export const SEO_PAGES: SeoPage[] = [
     file: "proof.html",
     title: `Student Results | ${BRAND}`,
     description:
-      "Gary went from real estate administration to $11k/mo after tax. Resume first. Recruiters reached out while he was still in the program.",
+      "Shiva landed three $10k/mo PM interviews while still mid-program, and Gary went from real estate administration to $11k/mo after tax.",
     canonical: origin("/proof"),
     body: PROOF_BODY,
   },
